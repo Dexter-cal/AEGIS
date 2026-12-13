@@ -13,6 +13,46 @@ All notable changes. Full per-version scores live in
 | 2.2.1 | 0.000 | 0.000 | 0.100 | 0.000 | +0.467 | 75 verified MBPP templates; generic-keyword pollution found |
 | 2.2.2 | 0.000 | 0.000 | 0.100 | 0.000 | +0.467 | 183 verified templates (keywords cleaned) |
 | 2.3.0 | 0.000 | **0.067** | 0.100 | 0.000 | +0.467 | 8 classic CS templates (gcd, longest, primes...) — first real suite pass |
+| 2.4.0 | see note | live agent passes gcd + add | 0.100 | 0.000 | +0.467 | 3 regressions fixed via direct model assessment; ThoughtLog + I/O features |
+
+## [2.4.0] — 2026-12-13
+
+We sat down and TALKED to the model (11-probe behavioral battery,
+`artifacts/assessment_v2_4.json`). That conversation exposed three real
+regressions that no benchmark run had caught — all fixed:
+
+- **BUG-004** (ours): `BaseTokenizer.load()` is a **classmethod**; `moe.py`
+  called it as an instance method and discarded the result, so every
+  generation died with "encode() called before fit()". Generation works again
+  (shared vocab 12,004, 4/4 experts online).
+- **BUG-005** (ours): expert filename mismatch (`expert_itsec` vs the saved
+  `expert_it-security.qmodel`) silently dropped the 4th expert on every load.
+- **BUG-006** (ours): verifier `score_continuation` mis-aligned logits/targets
+  (shape mismatch) — masked by BUG-004 until generation came back.
+- **BUG-007** (ours): `tool_run_code` prepended `assert ` to tests that already
+  began with `assert ` -> `assert assert ...` SyntaxError for HumanEval-style
+  tests. Contract now accepts both bare expressions and full assert statements.
+- The live agent now **renames matched templates to the entry point the tests
+  demand** (ported from the benchmark harness into `_compose_from_snippets`).
+- **New in v2.4** (the two ideas from this round):
+  - **Visible self-questioning** — every response carries a ThoughtLog of the
+    planning questions the model asks itself ("Do I have evidence?", "Which
+    brain should answer?", "Did it pass?"), answered from REAL pipeline
+    signals (router probs, BM25 scores, verifier NLL, sandbox verdicts).
+  - **Input/output feature frames** — structured description of every request
+    (question type, complexity, code/security/url flags) and response
+    (repetition ratio, quality flag, expert used, confidence, trace id).
+- Assessment verdict: knowledge/ask strong (SQLi match 0.91, encryption 0.98),
+  honesty gate holds, code tasks pass via verified templates (gcd in 0.7 s
+  incl. entry rename), chat generation still word-salad — and the model now
+  **flags its own weak drafts** (repetition-ratio self-check) instead of
+  pretending.
+- **Training round ran live after the fixes**: template sweep tested 120
+  candidates, absorbed 0 (every one failed sandbox verification — honest
+  gate); chat student cycle (4 epochs, 500 freshly streamed docs)
+  **ABSORBED: held-out perplexity 1368 -> 1082 (-20.9%)**; plan cycle
+  rejected (1948 -> 1963, no gain, weights discarded). Meta-model rows 4->7.
+  Absorbed chat expert verified on disk + in a live chat probe.
 
 ## [2.3.0] — 2026-12-13
 

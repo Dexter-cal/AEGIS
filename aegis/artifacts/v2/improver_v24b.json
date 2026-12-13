@@ -1,0 +1,31 @@
+{
+  "ts": "2026-12-13T10:02:54",
+  "cycles": {
+    "chat": {
+      "absorbed": true,
+      "gain": 0.2092,
+      "ppl_before": 1367.96,
+      "ppl_after": 1081.81,
+      "log": [
+        "meta-model heuristic-prior: P(gain)=0.60",
+        "streamed 446 new docs (offset advanced)",
+        "ppl 1368.0 -> 1081.8 (gain +0.209)",
+        "gate PASSED -> new weights absorbed"
+      ],
+      "seconds": 112.7
+    },
+    "plan": {
+      "absorbed": false,
+      "gain": -0.0078,
+      "ppl_before": 1948.03,
+      "ppl_after": 1963.22,
+      "log": [
+        "meta-model heuristic-prior: P(gain)=0.60",
+        "streamed 400 new docs (offset advanced)",
+        "ppl 1948.0 -> 1963.2 (gain -0.008)",
+        "gate FAILED (needs >=1% ppl gain) -> weights discarded"
+      ],
+      "seconds": 60.0
+    }
+  }
+}

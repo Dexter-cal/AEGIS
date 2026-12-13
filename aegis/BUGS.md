@@ -54,6 +54,47 @@ constructing new `qai.build` models and warm-starting), and use the REAL
 wrote `"epochs": 30` into the report — three different numbers for one run. The v2
 trainer takes a single `EPOCHS` constant used for build, print and report.
 
+## BUG-004 (self-inflicted, FIXED v2.4.0) — tokenizer loaded as instance method
+
+`BaseTokenizer.load()` is a **classmethod** that returns a new tokenizer.
+`moe.py` did `self.tok = WordTokenizer(...); self.tok.load(path)` and threw
+the return value away, leaving an unfitted tokenizer in place. Every
+generation (chat, code, plan) then failed with "encode() called before fit()"
+while extractive/knowledge answers kept working — benchmarks that only score
+extraction did not notice. Fix: `self.tok = WordTokenizer.load(tok_path)`.
+
+## BUG-005 (self-inflicted, FIXED v2.4.0) — expert filename mismatch
+
+The loader mapped the it-security expert to `expert_itsec.qmodel` but the
+trainer saves `expert_it-security.qmodel` (f"expert_{domain}"). Result: the
+MoE silently ran with 3 of 4 experts ("core + 3 experts" in status output was
+the tell). Fix: name map now matches the trainer's pattern.
+
+## BUG-006 (self-inflicted, FIXED v2.4.0) — verifier NLL mis-alignment
+
+`score_continuation` truncated the concatenated ids and then indexed targets
+from a *re-encoded* prompt length, so `shifted[rows, y]` threw a broadcast
+error whenever the prompt had >1 token. It never fired while BUG-004 was
+alive (candidates died earlier and were scored inf). Fix: slice logits rows
+`len(ids_p)-1 .. L-2` against targets `ids[len(ids_p) .. L-1]`.
+
+## BUG-007 (self-inflicted, FIXED v2.4.0) — "assert assert" test contract
+
+`tool_run_code` prepended `"assert "` to every test string, but HumanEval-style
+callers pass full statements (`"assert f(1) == 2"`) -> `assert assert ...`
+SyntaxError, so the test verifier rejected *correct* code. Contract now
+normalizes: a leading `"assert "` is stripped before the prefix is added.
+
+## Observation (v2.4) — the sandbox flip-flop also hit git state
+
+Beyond file contents (see earlier observation), a staged index change vanished
+between processes and one commit message came out corrupted in `git log` while
+the object-store blob read clean seconds later. Countermeasure used for the
+framework fix: pure plumbing (hash-object -> temp index -> commit-tree ->
+update-ref) + post-push verification against raw.githubusercontent.com, whose
+content matched the intended md5 (d9e4ca698f69af20dbad6d9aebf40c59). Trust the
+remote, not the sandbox.
+
 ## Observation (not a bug) — file-read instability in the dev sandbox
 
 While diagnosing BUG-001, reads of the same file flip-flopped between the corrupted
