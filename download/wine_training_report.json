@@ -1,0 +1,144 @@
+{
+  "framework": "QAI 1.8.30",
+  "dataset": "UCI Wine Quality (red)",
+  "rows_raw": 1599,
+  "duplicates_removed": 240,
+  "rows_clean": 1359,
+  "class_balance": {
+    "1": 719,
+    "0": 640
+  },
+  "n_train": 1087,
+  "n_test": 272,
+  "features": [
+    "fixed acidity",
+    "volatile acidity",
+    "citric acid",
+    "residual sugar",
+    "chlorides",
+    "free sulfur dioxide",
+    "total sulfur dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol"
+  ],
+  "leaderboard": [
+    {
+      "technique": "gradient_boosting",
+      "accuracy": 0.7844036697247706
+    },
+    {
+      "technique": "random_forest",
+      "accuracy": 0.7706422018348624
+    },
+    {
+      "technique": "classifier",
+      "accuracy": 0.7660550458715596
+    },
+    {
+      "technique": "naive_bayes",
+      "accuracy": 0.7614678899082569
+    },
+    {
+      "technique": "decision_tree",
+      "accuracy": 0.6651376146788991
+    },
+    {
+      "technique": "svm",
+      "accuracy": 0.6605504587155964
+    },
+    {
+      "technique": "knn",
+      "accuracy": 0.6146788990825688
+    }
+  ],
+  "cv_finalists": {
+    "gradient_boosting": {
+      "mean": 0.7350188136811399,
+      "std": 0.022248826736998146
+    },
+    "random_forest": {
+      "mean": 0.7470088360884455,
+      "std": 0.014541120732396894
+    }
+  },
+  "winner": "random_forest",
+  "auto_train_summary": "============================================================\nAuto-ML Results\n============================================================\nData: 1087 samples, 11 features\nTask: classification\nTechniques tried: 3\nTotal time: 0.5s\n\nTechnique                   Accuracy     Time\n---------------------------------------------\ngradient_boosting              0.784     0.1s\nxgboost                        0.000     0.2s\nrandom_forest                  0.761     0.2s\n---------------------------------------------\n\nWinner: gradient_boosting (accuracy=0.784)\n============================================================",
+  "cv_5fold_final": {
+    "mean": 0.7470088360884455,
+    "std": 0.014541120732396894
+  },
+  "test_accuracy": 0.7573529411764706,
+  "confusion": {
+    "tp": 109,
+    "fp": 31,
+    "fn": 35,
+    "tn": 97
+  },
+  "precision": 0.7785714285714286,
+  "recall": 0.7569444444444444,
+  "f1": 0.7676056338028168,
+  "feature_importance": {
+    "alcohol": 0.1864762446708126,
+    "sulphates": 0.12425017853308418,
+    "volatile acidity": 0.1132751977022496,
+    "total sulfur dioxide": 0.10085366469172037,
+    "density": 0.08652695518157276,
+    "chlorides": 0.07472222277545688,
+    "fixed acidity": 0.07404379476124218,
+    "pH": 0.06435294043845174,
+    "citric acid": 0.06376815009300485,
+    "free sulfur dioxide": 0.05767187067996779,
+    "residual sugar": 0.05405878047143697
+  },
+  "permutation_importance": {
+    "alcohol": 0.5840000000000002,
+    "sulphates": 0.2640000000000001,
+    "volatile acidity": 0.11999999999999991,
+    "total sulfur dioxide": 0.027999999999999924,
+    "fixed acidity": 0.003999999999999868,
+    "citric acid": 0.0,
+    "residual sugar": 0.0,
+    "chlorides": 0.0,
+    "free sulfur dioxide": 0.0,
+    "density": 0.0,
+    "pH": 0.0
+  },
+  "health_check": "healthy",
+  "bundle_contents": [
+    {
+      "name": "manifest.json",
+      "size": 1246,
+      "compressed_size": 713
+    },
+    {
+      "name": "model.json",
+      "size": 312,
+      "compressed_size": 162
+    },
+    {
+      "name": "weights.npy",
+      "size": 2879553,
+      "compressed_size": 511602
+    },
+    {
+      "name": "logic.py",
+      "size": 309,
+      "compressed_size": 183
+    },
+    {
+      "name": "logic_meta.json",
+      "size": 128,
+      "compressed_size": 95
+    },
+    {
+      "name": "README.md",
+      "size": 887,
+      "compressed_size": 527
+    }
+  ],
+  "signature_valid": true,
+  "tamper_detected": true,
+  "round_trip_agreement": 1.0
+}
