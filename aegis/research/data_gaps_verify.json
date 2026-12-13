@@ -1,0 +1,366 @@
+{
+  "verified_at": "2026-12-13",
+  "n_ok": 37,
+  "n_total": 46,
+  "groups": {
+    "multi_lang_code": [
+      {
+        "id": "deepmind/code_contests",
+        "ok": true,
+        "gated": false,
+        "downloads": 106456,
+        "likes": 241,
+        "license": "cc-by-4.0"
+      },
+      {
+        "id": "codeparrot/apps",
+        "ok": true,
+        "gated": false,
+        "downloads": 42293,
+        "likes": 213,
+        "license": "mit"
+      },
+      {
+        "id": "nuprl/MultiPL-E",
+        "ok": true,
+        "gated": false,
+        "downloads": 51003,
+        "likes": 71,
+        "license": "mit"
+      },
+      {
+        "id": "bigcode/the-stack-v2",
+        "ok": true,
+        "gated": "auto",
+        "downloads": 15142,
+        "likes": 793,
+        "license": "other"
+      },
+      {
+        "id": "codeparrot/github-code",
+        "ok": true,
+        "gated": false,
+        "downloads": 34363,
+        "likes": 407,
+        "license": "other"
+      },
+      {
+        "id": "code_search_net",
+        "ok": true,
+        "gated": false,
+        "downloads": 121300,
+        "likes": 344,
+        "license": "other"
+      },
+      {
+        "id": "iamtarun/code_instructions_122k",
+        "ok": false,
+        "err": "HTTP 401"
+      },
+      {
+        "id": "Fsoft-AIC/the-vault",
+        "ok": true,
+        "gated": false,
+        "downloads": 3543,
+        "likes": 20,
+        "license": "mit"
+      }
+    ],
+    "test_driven_loop_fuel": [
+      {
+        "id": "nvidia/OpenCodeReasoning",
+        "ok": true,
+        "gated": false,
+        "downloads": 55078,
+        "likes": 567,
+        "license": "cc-by-4.0"
+      },
+      {
+        "id": "moonshotai/KodCode-Light-RL-10K",
+        "ok": false,
+        "err": "HTTP 401"
+      }
+    ],
+    "math_logic_planning": [
+      {
+        "id": "openai/gsm8k",
+        "ok": true,
+        "gated": false,
+        "downloads": 1781959,
+        "likes": 1732,
+        "license": "mit"
+      },
+      {
+        "id": "meta-math/MetaMathQA",
+        "ok": true,
+        "gated": false,
+        "downloads": 103064,
+        "likes": 483,
+        "license": "mit"
+      },
+      {
+        "id": "microsoft/orca-math-word-problems-200k",
+        "ok": true,
+        "gated": false,
+        "downloads": 45005,
+        "likes": 507,
+        "license": "mit"
+      },
+      {
+        "id": "EleutherAI/hendrycks_math",
+        "ok": true,
+        "gated": false,
+        "downloads": 302009,
+        "likes": 117,
+        "license": "mit"
+      },
+      {
+        "id": "lucasmccabe/logiqa",
+        "ok": true,
+        "gated": false,
+        "downloads": 5109,
+        "likes": 42,
+        "license": "not declared"
+      },
+      {
+        "id": "tasksource/proofwriter",
+        "ok": true,
+        "gated": false,
+        "downloads": 4863,
+        "likes": 13,
+        "license": "not declared"
+      },
+      {
+        "id": "tasksource/clutrr",
+        "ok": true,
+        "gated": false,
+        "downloads": 629,
+        "likes": 0,
+        "license": "not declared"
+      },
+      {
+        "id": "dijksterhuis/planbench",
+        "ok": false,
+        "err": "HTTP 401"
+      },
+      {
+        "id": "google/natural-plan",
+        "ok": false,
+        "err": "HTTP 401"
+      },
+      {
+        "id": "google-research-datasets/natural-plan",
+        "ok": false,
+        "err": "HTTP 401"
+      },
+      {
+        "id": "tau/commonsense_qa",
+        "ok": true,
+        "gated": false,
+        "downloads": 115978,
+        "likes": 161,
+        "license": "mit"
+      },
+      {
+        "id": "ChilleD/StrategyQA",
+        "ok": true,
+        "gated": false,
+        "downloads": 16589,
+        "likes": 6,
+        "license": "mit"
+      }
+    ],
+    "nli_contradiction_factcheck": [
+      {
+        "id": "nyu-mll/multi_nli",
+        "ok": true,
+        "gated": false,
+        "downloads": 34091,
+        "likes": 125,
+        "license": "cc-by-3.0,cc-by-sa-3.0,mit,other"
+      },
+      {
+        "id": "stanfordnlp/snli",
+        "ok": true,
+        "gated": false,
+        "downloads": 33390,
+        "likes": 100,
+        "license": "cc-by-sa-4.0"
+      },
+      {
+        "id": "fever/fever",
+        "ok": true,
+        "gated": false,
+        "downloads": 3196,
+        "likes": 52,
+        "license": "cc-by-sa-3.0,gpl-3.0"
+      },
+      {
+        "id": "copenlu/fever_gold_evidence",
+        "ok": true,
+        "gated": false,
+        "downloads": 5913,
+        "likes": 14,
+        "license": "cc-by-sa-3.0,gpl-3.0"
+      },
+      {
+        "id": "tals/vitaminc",
+        "ok": true,
+        "gated": false,
+        "downloads": 12568,
+        "likes": 13,
+        "license": "cc-by-sa-3.0"
+      },
+      {
+        "id": "pietrolesci/nli_fever",
+        "ok": true,
+        "gated": false,
+        "downloads": 4785,
+        "likes": 15,
+        "license": "not declared"
+      }
+    ],
+    "tool_use_agent_traces": [
+      {
+        "id": "NousResearch/hermes-function-calling-v1",
+        "ok": true,
+        "gated": false,
+        "downloads": 27774,
+        "likes": 572,
+        "license": "apache-2.0"
+      },
+      {
+        "id": "Salesforce/xlam-function-calling-60k",
+        "ok": true,
+        "gated": "auto",
+        "downloads": 26891,
+        "likes": 919,
+        "license": "cc-by-4.0"
+      },
+      {
+        "id": "glaiveai/glaive-function-calling-v2",
+        "ok": true,
+        "gated": false,
+        "downloads": 19337,
+        "likes": 544,
+        "license": "apache-2.0"
+      },
+      {
+        "id": "osunlp/AgentInstruct",
+        "ok": false,
+        "err": "HTTP 401"
+      },
+      {
+        "id": "ToolBench/ToolBench",
+        "ok": false,
+        "err": "HTTP 401"
+      }
+    ],
+    "fluency_writing": [
+      {
+        "id": "google-research-datasets/jfleg",
+        "ok": false,
+        "err": "HTTP 401"
+      },
+      {
+        "id": "grammarly/coedit",
+        "ok": true,
+        "gated": false,
+        "downloads": 2337,
+        "likes": 102,
+        "license": "apache-2.0"
+      },
+      {
+        "id": "liweili/c4_200m",
+        "ok": true,
+        "gated": false,
+        "downloads": 563,
+        "likes": 44,
+        "license": "not declared"
+      },
+      {
+        "id": "google-research-datasets/paws",
+        "ok": true,
+        "gated": false,
+        "downloads": 69655,
+        "likes": 44,
+        "license": "other"
+      },
+      {
+        "id": "CohereForAI/aya_dataset",
+        "ok": true,
+        "gated": false,
+        "downloads": 31635,
+        "likes": 378,
+        "license": "apache-2.0"
+      }
+    ],
+    "sql_shell_devops": [
+      {
+        "id": "b-mc2/sql-create-context",
+        "ok": true,
+        "gated": false,
+        "downloads": 12934,
+        "likes": 509,
+        "license": "cc-by-4.0"
+      },
+      {
+        "id": "gretelai/synthetic_text_to_sql",
+        "ok": true,
+        "gated": false,
+        "downloads": 11288,
+        "likes": 669,
+        "license": "apache-2.0"
+      },
+      {
+        "id": "lt-asset/nl2bash",
+        "ok": false,
+        "err": "HTTP 401"
+      }
+    ],
+    "knowledge_linking": [
+      {
+        "id": "hotpotqa/hotpot_qa",
+        "ok": true,
+        "gated": false,
+        "downloads": 126008,
+        "likes": 350,
+        "license": "cc-by-sa-4.0"
+      },
+      {
+        "id": "conceptnet5/conceptnet5",
+        "ok": true,
+        "gated": false,
+        "downloads": 2495,
+        "likes": 26,
+        "license": "cc-by-4.0"
+      }
+    ],
+    "preference_verifier": [
+      {
+        "id": "HuggingFaceH4/ultrafeedback_binarized",
+        "ok": true,
+        "gated": false,
+        "downloads": 21752,
+        "likes": 351,
+        "license": "mit"
+      },
+      {
+        "id": "nvidia/HelpSteer2",
+        "ok": true,
+        "gated": false,
+        "downloads": 47888,
+        "likes": 458,
+        "license": "cc-by-4.0"
+      },
+      {
+        "id": "OpenAssistant/oasst2",
+        "ok": true,
+        "gated": false,
+        "downloads": 44769,
+        "likes": 308,
+        "license": "apache-2.0"
+      }
+    ]
+  }
+}

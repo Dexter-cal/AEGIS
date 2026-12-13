@@ -1,0 +1,72 @@
+{
+  "verified_at": "2026-12-13",
+  "results": [
+    {
+      "id": "iamtarun/code_instructions_122k",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "moonshotai/KodCode-Light-RL-10K",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "dijksterhuis/planbench",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "tasksource/planbench",
+      "ok": true,
+      "gated": false,
+      "downloads": 1334,
+      "license": "not declared"
+    },
+    {
+      "id": "google/natural-plan",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "google-research-datasets/natural-plan",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "osunlp/AgentInstruct",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "xlang-ai/ToolBench",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "google-research-datasets/jfleg",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "lt-asset/nl2bash",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "m-a-p/CodeI/O",
+      "ok": false,
+      "err": "HTTP 404"
+    },
+    {
+      "id": "bigcode/self-oss-instruct-sc2",
+      "ok": false,
+      "err": "HTTP 401"
+    },
+    {
+      "id": "BEE-spoke-data/fineweb-edu-mini-multiple-langs",
+      "ok": false,
+      "err": "HTTP 401"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ All notable changes. Full per-version scores live in
 | 2.3.0 | 0.000 | **0.067** | 0.100 | 0.000 | +0.467 | 8 classic CS templates (gcd, longest, primes...) — first real suite pass |
 | 2.4.0-r | — | — | — | — | +0.467 | research round: 42-dataset verified catalog, framework feature audit, ConsciousLoop design (no behavior change) |
 | 2.4.0 | see note | live agent passes gcd + add | 0.100 | 0.000 | +0.467 | 3 regressions fixed via direct model assessment; ThoughtLog + I/O features |
+| 2.4.1-r | — | — | — | — | +0.467 | data-gap audit: +38 verified datasets (multi-language code, math, NLI, tool-use, planning, GEC, SQL, linking, preferences) — catalog total 80 |
 
 ## [2.4.0] — 2026-12-13
 
@@ -54,6 +55,28 @@ regressions that no benchmark run had caught — all fixed:
   **ABSORBED: held-out perplexity 1368 -> 1082 (-20.9%)**; plan cycle
   rejected (1948 -> 1963, no gain, weights discarded). Meta-model rows 4->7.
   Absorbed chat expert verified on disk + in a live chat probe.
+
+## [Research round 2: data gaps] — 2026-12-13 (no behavior change)
+
+- `research/DATA_GAPS.md` — answer to "we missed coding in multiple
+  languages, language fluency and chatting, planning — what else?":
+  **38 new datasets verified live** (total catalog 80). Biggest real gaps
+  found: multi-language code (catalog was ~95% Python), math *training* data
+  (we gate on GSM8K but never trained on it), NLI/contradiction fuel for the
+  contradiction engine, tool-use traces for the ConsciousLoop, test-bearing
+  problem sets (code_contests/APPS ship executable tests), true planning
+  tasks (planbench/proofwriter), grammar-correction fluency data (coedit),
+  SQL/shell, multi-hop linking (hotpot_qa/conceptnet5), general preference
+  pairs (ultrafeedback/HelpSteer2/oasst2). Chatting was NOT missed (5
+  dialogue datasets already shortlisted).
+- New sections map every dataset to a ConsciousLoop stage (think → propose →
+  code → test → ask itself → try other ideas → link knowledge → prove) and
+  extend the v2.5 data mix with phases F (multi-language), G (tool-use),
+  H (linking).
+- Honest misses logged with primary-source replacements (nl2bash,
+  natural-plan, ToolBench, AgentInstruct on GitHub).
+- Raw verification: `research/data_gaps_verify.json`,
+  `research/data_gaps_verify_retry.json`.
 
 ## [Research round] — 2026-12-13 (no behavior change)
 
