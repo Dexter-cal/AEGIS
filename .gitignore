@@ -2,3 +2,4 @@ skills/
 node_modules/
 aegis-repo/
 .env
+tool-results/
