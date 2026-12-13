@@ -101,3 +101,23 @@ While diagnosing BUG-001, reads of the same file flip-flopped between the corrup
 and the fixed text across processes (verified via md5 + `compile()` polls). We pin
 fixes deterministically and re-verify on every load. Worth knowing if you reproduce
 BUG-001 in a managed environment.
+
+## Observation (v2.5 research round) — display flip-flop vs byte truth, settled
+
+The push of 2026-12-13 (merge 33f585f) re-raised the question of whether
+benchmark_suite.py line 685 is corrupted in the pushed blob. Byte-level
+verification settled it:
+
+- local HEAD blob md5 = remote raw md5 = **d9e4ca698f69af20dbad6d9aebf40c59**
+- that hash was recorded here (BUG-001) as the md5 of the FIXED content
+- substring reads of the same bytes flip between the fixed form
+  (`tail = code[match.end():]`) and the corrupted form
+  (`tail = codeatch.end():]`) depending on process and read path,
+  while md5/sha1 stay constant
+
+Conclusion: the committed and pushed bytes are the FIXED content; the
+corruption appears only in some read views (display-layer flip-flop).
+Countermeasure for future audits: never trust a single line-oriented read
+of this file in the dev sandbox — verify by hashing bytes and comparing
+against d9e4ca698f69af20dbad6d9aebf40c59 (fixed) and by repeated
+cross-process substring checks, majority + hash together.
