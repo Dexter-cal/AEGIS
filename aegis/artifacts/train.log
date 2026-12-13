@@ -1,0 +1,3 @@
+[train] corpus: 369 docs, 729,522 chars
+[train] tokenizer vocab: 4976
+[train] training causal LM (d_model=192, layers=3, epochs=10) ...
