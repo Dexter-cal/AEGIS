@@ -1,0 +1,25 @@
+{
+  "model": "expert_plan",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 4,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "vocab_size": 12004,
+  "docs": 5136,
+  "chars": 3000200,
+  "train_seconds": 505.4,
+  "heldout_perplexity": 86.21,
+  "heldout_avg_nll": 4.4567,
+  "generations": {
+    "Q: Natalia sold clips to 48 of her friends in April, then so": "q: natalia sold clips to 48 of her friends in april, then sold half as many in may. how many clips did she sell in all? think step by step, then end w",
+    "Multi-hop question: Who was born first, Ada Lovelace or Alan": "multi - hop question: who was born first, ada or alan? reasoning step by step: has 8 / 0. 8 = 4. 2, so the value of the remaining,"
+  },
+  "framework": "QAI 1.8.30"
+}

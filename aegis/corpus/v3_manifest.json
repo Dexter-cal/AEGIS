@@ -1,0 +1,91 @@
+{
+  "version": "corpus-v3",
+  "built_at": "2026-12-13T16:37:11",
+  "build_seconds": 132.1,
+  "streaming_backend": "qai.streaming.stream_dataset (QAI 1.8.30)",
+  "v2_base_docs": 3475,
+  "new_sources": {
+    "gsm8k": 3183,
+    "MetaMathQA": 1400,
+    "orca-math": 456,
+    "hotpot_qa": 0,
+    "vitaminc": 0,
+    "py_instructions_offset3000": 2000,
+    "mbpp_offset1200": 0,
+    "multipl-e-javascript": 0,
+    "multipl-e-java": 0,
+    "multipl-e-cpp": 0,
+    "multipl-e-go": 0,
+    "multipl-e-rust": 0,
+    "multipl-e-php": 0,
+    "multipl-e-ruby": 0,
+    "multipl-e-swift": 0,
+    "sql-create-context": 300,
+    "no_robots_offset4500": 800,
+    "oasst2": 800,
+    "aya_dataset": 400,
+    "ultrafeedback": 242,
+    "glaive": 0,
+    "hermes": 1,
+    "multipl-e-patch": {
+      "javascript": 0,
+      "java": 0,
+      "cpp": 0,
+      "go": 0,
+      "rust": 0,
+      "php": 0,
+      "ruby": 0,
+      "swift": 0,
+      "lua": 0,
+      "typescript": 0
+    },
+    "tool-use-patch": {
+      "glaive": 196,
+      "hermes": 0
+    },
+    "codealpaca-tooluse-patch": {
+      "codealpaca_multi_lang": 0,
+      "codealpaca_py": 0,
+      "hermes": 250
+    }
+  },
+  "docs": 16003,
+  "docs_by_domain": {
+    "it-security": 201,
+    "chat": 2771,
+    "code": 6926,
+    "plan": 5657,
+    "tool-use": 448
+  },
+  "total_chars": 9697773,
+  "chars_by_domain": {
+    "it-security": 701244,
+    "chat": 2199986,
+    "code": 2835824,
+    "plan": 3327947,
+    "tool-use": 632772
+  },
+  "retrieval_chunks": 23563,
+  "router_samples": 5149,
+  "domains": [
+    "chat",
+    "code",
+    "it-security",
+    "plan",
+    "tool-use"
+  ],
+  "gsm8k_aligned_format": "Think step by step, then end with a line of the form 'Answer: <number>'.",
+  "multilingual_languages": [
+    "cpp",
+    "go",
+    "java",
+    "javascript",
+    "lua",
+    "php",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "notes_multipl_e": "nuprl/MultiPL-E is eval-only (test split, no reference completions) \u2014 kept as future multilingual benchmark, NOT training data"
+}

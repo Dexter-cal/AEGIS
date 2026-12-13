@@ -1,0 +1,28 @@
+{
+  "model": "core",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 192,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 4,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "vocab_size": 12004,
+  "docs": 14723,
+  "chars": 8864379,
+  "train_seconds": 2596.3,
+  "heldout_perplexity": 186.31,
+  "heldout_avg_nll": 5.2274,
+  "generations": {
+    "sql injection is": "sql injection is the: select id from the < / / id > < body > < / body > < / html > < /",
+    "a firewall filters": "a firewall filters to read the. it can be divisible by 2, or not it. 2.:,",
+    "Q: Natalia sold clips to 48 of her friends in April and sold": "q: natalia sold clips to 48 of her friends in april and sold half as many in may. how many clips did she sell in all? think step by step, then end wit",
+    "Instruction: write a function that adds two numbers": "instruction: write a function that adds two numbers between 1 and 2. solution: def( n): = len( n) if len( n)",
+    "USER: how do I keep my passwords safe": "user: how do i keep my passwords safe? do you need to use a random number of words and provide you with the code. use the python function to identify"
+  },
+  "framework": "QAI 1.8.30"
+}

@@ -85,6 +85,7 @@ class _RoPE:
         assert head_dim % 2 == 0, f"RoPE head_dim must be even, got {head_dim}"
         self.head_dim = head_dim
         self.max_seq_len = max_seq_len
+        self.base = base
         # Compute frequencies: theta_i = base^(-2i/d) for i in [0, d/2)
         half = head_dim // 2
         freqs = 1.0 / (base ** (torch.arange(0, half).float() / half))
@@ -111,9 +112,26 @@ class _RoPE:
                 not position 0). Default 0 = no offset.
         """
         seq_len = x.shape[-2]
-        # Slice cos/sin starting at position_offset, for seq_len positions
-        cos = self.cos[position_offset : position_offset + seq_len].unsqueeze(0).unsqueeze(0)
-        sin = self.sin[position_offset : position_offset + seq_len].unsqueeze(0).unsqueeze(0)
+        start, end = position_offset, position_offset + seq_len
+        if end <= self.max_seq_len:
+            cos = self.cos[start:end]
+            sin = self.sin[start:end]
+        else:
+            # BUG-002b FIX: RoPE is analytic — cos/sin exist for ANY position.
+            # The old code silently truncated the precomputed table beyond
+            # max_seq_len (shape mismatch 127 vs 126 during long generations).
+            # Compute the table slice on the fly for arbitrary ranges.
+            # getattr default keeps models pickled before .base existed loadable.
+            base = float(getattr(self, "base", 10000.0))
+            half = self.head_dim // 2
+            freqs = 1.0 / (base ** (torch.arange(0, half).float() / half))
+            positions = torch.arange(start, end).float()
+            angles = torch.outer(positions, freqs)
+            full = torch.cat([angles, angles], dim=-1)
+            cos = torch.cos(full)
+            sin = torch.sin(full)
+        cos = cos.to(x.device).unsqueeze(0).unsqueeze(0)
+        sin = sin.to(x.device).unsqueeze(0).unsqueeze(0)
         # rotate_half([x1, x2, x3, x4]) = [-x2, x1, -x4, x3]
         x1 = x[..., : x.shape[-1] // 2]
         x2 = x[..., x.shape[-1] // 2 :]
@@ -1071,13 +1089,29 @@ class Transformer(Technique):
             generated.append(next_id)
 
             # Forward one more step
-            if use_cache and kv_caches is not None:
+            if use_cache and kv_caches is not None and \
+                    len(generated) <= self.max_seq_len:
                 # New token's absolute position = current length - 1
                 # (generated already includes the new token we just appended)
                 pos_offset = len(generated) - 1
                 with torch.no_grad():
                     ids_t = torch.tensor([[next_id]], device=self.device, dtype=torch.long)
                     logits = self.net(ids_t, use_causal_mask=True, kv_caches=kv_caches,
+                                      position_offset=pos_offset)
+                    next_logits = logits[0, -1, :]
+            elif use_cache and kv_caches is not None:
+                # BUG-002 FIX: once the KV cache reaches max_seq_len, the cached
+                # step returned an EMPTY logits tensor (T_k exceeded max_seq_len
+                # inside attention) and generation crashed with
+                # "index -1 is out of bounds for dimension 1 with size 0".
+                # Fall back to the sliding-window recompute path beyond the
+                # window, exactly like use_cache=False does.
+                truncated = generated[-(self.max_seq_len - 1):]
+                pos_offset = len(generated) - len(truncated)
+                with torch.no_grad():
+                    ids_t = torch.tensor([truncated], device=self.device,
+                                         dtype=torch.long)
+                    logits = self.net(ids_t, use_causal_mask=True,
                                       position_offset=pos_offset)
                     next_logits = logits[0, -1, :]
             else:

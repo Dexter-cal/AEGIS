@@ -1,0 +1,25 @@
+{
+  "model": "expert_chat",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 4,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "vocab_size": 12004,
+  "docs": 2566,
+  "chars": 2026228,
+  "train_seconds": 258.3,
+  "heldout_perplexity": 260.84,
+  "heldout_avg_nll": 5.5639,
+  "generations": {
+    "USER: how do I stay motivated learning to code": "user: how do i stay motivated learning to code and. how it is the of the and the), i can be to a,",
+    "USER: what are good ways to practice a new language?": "user: what are good ways to practice a new language? aegis: aegis: the of the of. are not to the."
+  },
+  "framework": "QAI 1.8.30"
+}

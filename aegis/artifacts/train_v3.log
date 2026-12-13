@@ -1,0 +1,56 @@
+[train] corpus v3: 16003 docs, 9,697,773 chars
+[train] shared tokenizer vocab: 12004
+
+=== [core] training: 14723 docs, 8,864,379 chars, d_model=192, layers=3, epochs=4 ===
+[qai] Training complete. technique=transformer n_samples=14723 time=2596.038s
+[core] held-out perplexity: 186.3 (NLL 5.227) in 2596s
+[core] gen 'sql injection is' -> 'sql injection is the: select id from the < / / id > < body > < / body > < / html > < /'
+[core] gen 'a firewall filters' -> 'a firewall filters to read the. it can be divisible by 2, or not it. 2.:,'
+[core] gen 'Q: Natalia sold clips to 48 of her friends in Ap' -> 'q: natalia sold clips to 48 of her friends in april and sold half as many in may. how many clips did'
+[core] gen 'Instruction: write a function that adds two numb' -> 'instruction: write a function that adds two numbers between 1 and 2. solution: def( n): = len( n) if'
+[core] gen 'USER: how do I keep my passwords safe' -> 'user: how do i keep my passwords safe? do you need to use a random number of words and provide you w'
+[core] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v3/core.qmodel (32.9 MB)
+
+=== [expert_code] training: 6394 docs, 2,616,754 chars, d_model=128, layers=2, epochs=4 ===
+[qai] Training complete. technique=transformer n_samples=6394 time=453.282s
+[expert_code] held-out perplexity: 35.7 (NLL 3.574) in 453s
+[expert_code] gen 'Task: write a python function to reverse a strin' -> 'task: write a python function to reverse a string and returns the model of the given number. input("'
+[expert_code] gen 'Instruction: write a javascript function that ch' -> 'instruction: write a javascript function that checks if a number is even is an array of a list. inpu'
+[expert_code] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v3/expert_code.qmodel (13.7 MB)
+
+=== [expert_chat] training: 2566 docs, 2,026,228 chars, d_model=128, layers=2, epochs=4 ===
+[qai] Training complete. technique=transformer n_samples=2566 time=258.268s
+[expert_chat] held-out perplexity: 260.8 (NLL 5.564) in 258s
+[expert_chat] gen 'USER: how do I stay motivated learning to code' -> 'user: how do i stay motivated learning to code and. how it is the of the and the), i can be to a,'
+[expert_chat] gen 'USER: what are good ways to practice a new langu' -> 'user: what are good ways to practice a new language? aegis: aegis: the of the of. are not to the.'
+[expert_chat] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v3/expert_chat.qmodel (11.7 MB)
+
+=== [expert_plan] training: 5136 docs, 3,000,200 chars, d_model=128, layers=3, epochs=4 ===
+[qai] Training complete. technique=transformer n_samples=5136 time=505.368s
+[expert_plan] held-out perplexity: 86.2 (NLL 4.457) in 505s
+[expert_plan] gen 'Q: Natalia sold clips to 48 of her friends in Ap' -> 'q: natalia sold clips to 48 of her friends in april, then sold half as many in may. how many clips d'
+[expert_plan] gen 'Multi-hop question: Who was born first, Ada Love' -> 'multi - hop question: who was born first, ada or alan? reasoning step by step: has 8 / 0. 8 = 4. 2, '
+[expert_plan] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v3/expert_plan.qmodel (15.2 MB)
+
+=== [expert_tool-use] training: 402 docs, 566,761 chars, d_model=96, layers=2, epochs=4 ===
+[qai] Training complete. technique=transformer n_samples=402 time=60.986s
+[expert_tool-use] held-out perplexity: 353.6 (NLL 5.868) in 61s
+[expert_tool-use] gen 'SYSTEM: You are a helpful assistant with access ' -> 'system: you are a helpful assistant with access to functions) the. for, user: function / or is - nee'
+[expert_tool-use] gen "USER: what's the weather in Nairobi" -> 'user: what\'s the weather in nairobi" in. in type" my) this,\': on can - that type assistant to[: assi'
+[expert_tool-use] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v3/expert_tool-use.qmodel (6.9 MB)
+
+=== [expert_it-security] training: 170 docs, 627,661 chars, d_model=128, layers=2, epochs=4 ===
+[qai] Training complete. technique=transformer n_samples=170 time=61.396s
+[expert_it-security] held-out perplexity: 812.9 (NLL 6.701) in 61s
+[expert_it-security] gen 'A firewall filters' -> 'a firewall filters can. to -:. are to or and to\'" - -" can"\'(:(" >'
+[expert_it-security] gen 'SQL injection is' -> "sql injection is this to,, and as), if is use the'.', and the to that an >"
+[expert_it-security] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v3/expert_it-security.qmodel (9.2 MB)
+
+[train] SUMMARY (per-domain holds for experts)
+  core                   ppl=   186.3   2596.3s  8,864,379 chars
+  expert_code            ppl=    35.7    453.3s  2,616,754 chars
+  expert_chat            ppl=   260.8    258.3s  2,026,228 chars
+  expert_plan            ppl=    86.2    505.4s  3,000,200 chars
+  expert_tool-use        ppl=   353.6     61.0s  566,761 chars
+  expert_it-security     ppl=   812.9     61.4s  627,661 chars
+[train] total 3940.2s

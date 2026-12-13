@@ -1,0 +1,160 @@
+{
+  "epochs": 4,
+  "max_seq_len": 128,
+  "models": {
+    "core": {
+      "model": "core",
+      "technique": "transformer causal_lm",
+      "config": {
+        "d_model": 192,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 4,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+      "vocab_size": 12004,
+      "docs": 14723,
+      "chars": 8864379,
+      "train_seconds": 2596.3,
+      "heldout_perplexity": 186.31,
+      "heldout_avg_nll": 5.2274,
+      "generations": {
+        "sql injection is": "sql injection is the: select id from the < / / id > < body > < / body > < / html > < /",
+        "a firewall filters": "a firewall filters to read the. it can be divisible by 2, or not it. 2.:,",
+        "Q: Natalia sold clips to 48 of her friends in April and sold": "q: natalia sold clips to 48 of her friends in april and sold half as many in may. how many clips did she sell in all? think step by step, then end wit",
+        "Instruction: write a function that adds two numbers": "instruction: write a function that adds two numbers between 1 and 2. solution: def( n): = len( n) if len( n)",
+        "USER: how do I keep my passwords safe": "user: how do i keep my passwords safe? do you need to use a random number of words and provide you with the code. use the python function to identify"
+      },
+      "framework": "QAI 1.8.30"
+    },
+    "expert_code": {
+      "model": "expert_code",
+      "technique": "transformer causal_lm",
+      "config": {
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "max_seq_len": 128,
+        "epochs": 4,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+      "vocab_size": 12004,
+      "docs": 6394,
+      "chars": 2616754,
+      "train_seconds": 453.3,
+      "heldout_perplexity": 35.67,
+      "heldout_avg_nll": 3.5744,
+      "generations": {
+        "Task: write a python function to reverse a string": "task: write a python function to reverse a string and returns the model of the given number. input(\") # print the data of the list of integers,\"",
+        "Instruction: write a javascript function that checks if a nu": "instruction: write a javascript function that checks if a number is even is an array of a list. input:[ 1, 7, 7, 8, 4, 3, 9,"
+      },
+      "framework": "QAI 1.8.30"
+    },
+    "expert_chat": {
+      "model": "expert_chat",
+      "technique": "transformer causal_lm",
+      "config": {
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "max_seq_len": 128,
+        "epochs": 4,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+      "vocab_size": 12004,
+      "docs": 2566,
+      "chars": 2026228,
+      "train_seconds": 258.3,
+      "heldout_perplexity": 260.84,
+      "heldout_avg_nll": 5.5639,
+      "generations": {
+        "USER: how do I stay motivated learning to code": "user: how do i stay motivated learning to code and. how it is the of the and the), i can be to a,",
+        "USER: what are good ways to practice a new language?": "user: what are good ways to practice a new language? aegis: aegis: the of the of. are not to the."
+      },
+      "framework": "QAI 1.8.30"
+    },
+    "expert_plan": {
+      "model": "expert_plan",
+      "technique": "transformer causal_lm",
+      "config": {
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 4,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+      "vocab_size": 12004,
+      "docs": 5136,
+      "chars": 3000200,
+      "train_seconds": 505.4,
+      "heldout_perplexity": 86.21,
+      "heldout_avg_nll": 4.4567,
+      "generations": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": "q: natalia sold clips to 48 of her friends in april, then sold half as many in may. how many clips did she sell in all? think step by step, then end w",
+        "Multi-hop question: Who was born first, Ada Lovelace or Alan": "multi - hop question: who was born first, ada or alan? reasoning step by step: has 8 / 0. 8 = 4. 2, so the value of the remaining,"
+      },
+      "framework": "QAI 1.8.30"
+    },
+    "expert_tool-use": {
+      "model": "expert_tool-use",
+      "technique": "transformer causal_lm",
+      "config": {
+        "d_model": 96,
+        "n_heads": 4,
+        "n_layers": 2,
+        "max_seq_len": 128,
+        "epochs": 4,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+      "vocab_size": 12004,
+      "docs": 402,
+      "chars": 566761,
+      "train_seconds": 61.0,
+      "heldout_perplexity": 353.61,
+      "heldout_avg_nll": 5.8682,
+      "generations": {
+        "SYSTEM: You are a helpful assistant with access to functions": "system: you are a helpful assistant with access to functions) the. for, user: function / or is - need,?.,\" object{}",
+        "USER: what's the weather in Nairobi": "user: what's the weather in nairobi\" in. in type\" my) this,': on can - that type assistant to[: assistant{ the"
+      },
+      "framework": "QAI 1.8.30"
+    },
+    "expert_it-security": {
+      "model": "expert_it-security",
+      "technique": "transformer causal_lm",
+      "config": {
+        "d_model": 128,
+        "n_heads": 4,
+        "n_layers": 2,
+        "max_seq_len": 128,
+        "epochs": 4,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+      "vocab_size": 12004,
+      "docs": 170,
+      "chars": 627661,
+      "train_seconds": 61.4,
+      "heldout_perplexity": 812.87,
+      "heldout_avg_nll": 6.7006,
+      "generations": {
+        "A firewall filters": "a firewall filters can. to -:. are to or and to'\" - -\" can\"'(:(\" >",
+        "SQL injection is": "sql injection is this to,, and as), if is use the'.', and the to that an >"
+      },
+      "framework": "QAI 1.8.30"
+    }
+  },
+  "total_seconds": 3940.2
+}

@@ -43,14 +43,31 @@ import torch
 from qai.tokenizers import WordTokenizer
 
 AEGIS_DIR = "/home/z/my-project/aegis"
-ARTIFACTS_DIR = os.path.join(AEGIS_DIR, "artifacts", "v2")
 CORPUS_DIR = os.path.join(AEGIS_DIR, "corpus")
 
-DOMAINS = ["code", "chat", "plan", "it-security"]
-# NOTE: filenames must match what train_v2.py saves (f"expert_{domain}") —
+# v3 weights directory, with automatic rollback to v2 when v3 is missing
+# (a broken/absent v3 artifact must never brick the brain).
+def _pick_artifacts_dir() -> str:
+    v3 = os.path.join(AEGIS_DIR, "artifacts", "v3")
+    if os.path.exists(os.path.join(v3, "core.qmodel")):
+        return v3
+    return os.path.join(AEGIS_DIR, "artifacts", "v2")
+
+ARTIFACTS_DIR = _pick_artifacts_dir()
+
+
+def _default_router_data() -> str:
+    v3 = os.path.join(CORPUS_DIR, "router_data_v3.jsonl")
+    if os.path.exists(v3):
+        return v3
+    return os.path.join(CORPUS_DIR, "router_data.jsonl")
+
+DOMAINS = ["code", "chat", "plan", "it-security", "tool-use"]
+# NOTE: filenames must match what train_v3.py saves (f"expert_{domain}") —
 # the old "expert_itsec" name here silently dropped the 4th expert on load.
 EXPERT_OF = {"code": "expert_code", "chat": "expert_chat",
-             "plan": "expert_plan", "it-security": "expert_it-security"}
+             "plan": "expert_plan", "it-security": "expert_it-security",
+             "tool-use": "expert_tool-use"}
 
 
 class Router:
@@ -61,7 +78,7 @@ class Router:
         from sklearn.linear_model import LogisticRegression
         from sklearn.pipeline import make_pipeline
 
-        data_path = data_path or os.path.join(CORPUS_DIR, "router_data.jsonl")
+        data_path = data_path or _default_router_data()
         texts, labels = [], []
         with open(data_path, encoding="utf-8") as f:
             for line in f:
@@ -128,12 +145,16 @@ class AEGISMoE:
             # return value (the old code) left self.tok unfitted -> every
             # generation died with "encode() called before fit()".
             self.tok = WordTokenizer.load(tok_path)
-        else:  # cold start: fit from corpus v2 (same recipe as the trainer)
+        else:  # cold start: fit from corpus v3 (same recipe as the trainer)
+            corpus_file = os.path.join(CORPUS_DIR, "corpus_v3.jsonl")
+            if not os.path.exists(corpus_file):
+                corpus_file = os.path.join(CORPUS_DIR, "corpus_v2.jsonl")
             self.tok = WordTokenizer(lowercase=True, min_freq=2, max_vocab=12000)
-            texts = [json.loads(ln)["text"]
-                     for ln in open(os.path.join(CORPUS_DIR, "corpus_v2.jsonl"),
-                                    encoding="utf-8")]
+            texts = [json.loads(ln)["text"] for ln in open(corpus_file,
+                                                           encoding="utf-8")]
             self.tok.fit(texts)
+        self.snippet_library = self._load_library()
+        self.library_hits = 0
         self.core = qai.load_model(os.path.join(ARTIFACTS_DIR, "core.qmodel"))
         self.experts = {}
         self.expert_files = {}
@@ -147,17 +168,77 @@ class AEGISMoE:
         self.trace = []
 
     # ------------------------------------------------------------------ util
+    @staticmethod
+    def _load_library() -> dict:
+        """Verified snippet library (sandbox-proven MBPP templates, maintained
+        by the improver). Shared state in artifacts/v2/."""
+        lib_path = os.path.join(AEGIS_DIR, "artifacts", "v2",
+                                "snippet_library.json")
+        if os.path.exists(lib_path):
+            try:
+                return json.load(open(lib_path))
+            except Exception:
+                return {}
+        return {}
+
+    def _library_code(self, description: str, relaxed: bool = False) -> str | None:
+        """Retrieval-augmented code reuse: find the best-matching VERIFIED
+        template, rename its entry point, re-prove it in the sandbox against
+        its own tests. Only sandbox-passing code ever leaves this path.
+        relaxed=True (caller supplies real tests that will judge the answer)
+        lowers the keyword threshold to 2; otherwise 3 is required."""
+        import re as _re
+        from tools import tool_run_code
+        entry_m = _re.search(r"def\s+(\w+)\s*\(", description)
+        if not entry_m or not self.snippet_library:
+            return None
+        entry = entry_m.group(1)
+        kws = set(_re.findall(r"[a-z]{4,}", description.lower()))
+        best, best_ov = None, 0
+        for snip in self.snippet_library.values():
+            ov = len(kws & set(snip.get("keywords", [])))
+            if ov > best_ov:
+                best, best_ov = snip, ov
+        min_ov = 2 if relaxed else 3
+        if best is None or best_ov < min_ov:
+            return None
+        code = best["code"]
+        m = _re.search(r"def\s+(\w+)\s*\(", code)
+        if m and m.group(1) != entry:
+            code = _re.sub(rf"\b{re.escape(m.group(1))}\b", entry, code)
+        tests = best.get("tests", [])
+        if tests:
+            run = tool_run_code(code, tests=tests, timeout=6.0)
+            if not run.get("all_tests_passed"):
+                return None
+        self.library_hits += 1
+        self._log("library", f"matched {best.get('description','?')[:60]!r} "
+                             f"(overlap {best_ov})")
+        return code
+
     def _log(self, what: str, detail: str) -> None:
         self.trace.append({"step": what, "detail": detail[:200]})
 
     def _gen(self, model, prompt: str, max_new_tokens: int = 48,
              temperature: float = 0.7, top_k: int = 40) -> str:
         try:
-            return model.technique.generate(prompt, max_new_tokens=max_new_tokens,
-                                            tokenizer=self.tok,
-                                            temperature=temperature, top_k=top_k)
+            out = model.technique.generate(prompt, max_new_tokens=max_new_tokens,
+                                           tokenizer=self.tok,
+                                           temperature=temperature, top_k=top_k)
         except Exception as e:
             return f"[generation error: {e}]"
+        # NOTE: technique.generate() returns the FULL text including the prompt
+        # echo. We KEEP the echo here — completion-style tasks (HumanEval) need
+        # the prompt (function signature) in the returned text. The verifier
+        # strips the echo itself when scoring continuations.
+        return out
+
+    @staticmethod
+    def _strip_echo(prompt: str, out: str) -> str:
+        pl = prompt.lower()
+        if out.lower().startswith(pl):
+            return out[len(pl):].strip()
+        return out
 
     # -------------------------------------------------------------- routing
     def route(self, query: str) -> dict:
@@ -167,7 +248,8 @@ class AEGISMoE:
         return r
 
     # ------------------------------------------------------------- generation
-    def generate(self, query: str, max_new_tokens: int = 48) -> dict:
+    def generate(self, query: str, max_new_tokens: int = 48,
+                 temperature: float | None = None) -> dict:
         """Router-gated MoE generation with verifier selection."""
         self.trace = []
         r = self.route(query)
@@ -175,14 +257,18 @@ class AEGISMoE:
         conf = r["top_confidence"]
 
         prompt = query.strip()
+        temp = temperature if temperature is not None else 0.7
         candidates = {}
-        core_out = self._gen(self.core, prompt, max_new_tokens)
+        core_out = self._gen(self.core, prompt, max_new_tokens, temperature=temp)
         candidates["core"] = core_out
-        expert_name = EXPERT_OF.get(top_dom)
-        expert_out = None
-        if expert_name and expert_name in self.experts and conf >= 0.45:
-            expert_out = self._gen(self.experts[expert_name], prompt, max_new_tokens)
-            candidates[expert_name] = expert_out
+        # BUG FIX (was: expert_name in self.experts): EXPERT_OF maps domains to
+        # FILE names ("plan" -> "expert_plan"), but self.experts is keyed by
+        # DOMAIN. The old check never matched, so experts were silently never
+        # consulted in generate() — every answer since v2 was core-only.
+        if top_dom in self.experts and conf >= 0.45:
+            expert_out = self._gen(self.experts[top_dom], prompt, max_new_tokens,
+                                   temperature=temp)
+            candidates[EXPERT_OF.get(top_dom, top_dom)] = expert_out
 
         # verifier: router-weighted NLL across top-2 domains' experts + core
         weights = {}
@@ -194,6 +280,12 @@ class AEGISMoE:
             if not out or out.startswith("[generation error"):
                 scores[name] = float("inf")
                 continue
+            # score only the ACTUAL continuation (echoing the prompt must not
+            # lower a candidate's NLL — prompt text is trivially predictable)
+            cont = self._strip_echo(prompt, out)
+            if not cont:
+                scores[name] = float("inf")
+                continue
             dom = NAME_TO_DOMAIN.get(name, "it-security")
             # weighted NLL under the two most probable domains
             top2 = [d for d, _ in sorted(weights.items(), key=lambda t: -t[1])[:2]]
@@ -201,8 +293,8 @@ class AEGISMoE:
             for d in top2:
                 m = self.experts.get(d)
                 if m is not None:
-                    nlls.append(score_continuation(m, self.tok, prompt, out))
-            base = score_continuation(self.core, self.tok, prompt, out)
+                    nlls.append(score_continuation(m, self.tok, prompt, cont))
+            base = score_continuation(self.core, self.tok, prompt, cont)
             w = weights.get(top_dom, 0.25)
             scores[name] = (0.6 * (min(nlls) if nlls else base) + 0.4 * base) \
                 if nlls else base
@@ -221,16 +313,34 @@ class AEGISMoE:
 
     # ------------------------------------------------------------- code path
     def generate_code(self, description: str, tests: list | None = None,
-                      max_new_tokens: int = 64) -> dict:
-        """Code queries: router picks expert_code; tests decide the winner."""
+                      max_new_tokens: int = 96) -> dict:
+        """Code queries: verified-library first (sandbox-proven reuse), then
+        router picks expert_code at low temperature; tests decide the winner."""
         from tools import tool_run_code
         self.trace = []
         r = self.route(description)
         self._log("router", f"top={r['top_domain']} ({r['top_confidence']})")
         prompt = description.strip()
+
+        # honest capability lever: reuse only sandbox-VERIFIED templates
+        lib_code = self._library_code(prompt, relaxed=tests is not None)
+        if lib_code:
+            if tests:
+                run = tool_run_code(lib_code, tests=tests, timeout=6.0)
+                if run.get("all_tests_passed"):
+                    self._log("library-proved", "template passed the given tests")
+                    return {"answer": lib_code, "winner": "library",
+                            "router": r, "candidates": {"library": lib_code[:160]},
+                            "trace": list(self.trace)}
+            else:
+                return {"answer": lib_code, "winner": "library",
+                        "router": r, "candidates": {"library": lib_code[:160]},
+                        "trace": list(self.trace)}
+
         outs = {"expert_code": self._gen(self.experts.get("code", self.core), prompt,
-                                         max_new_tokens),
-                "core": self._gen(self.core, prompt, max_new_tokens)}
+                                         max_new_tokens, temperature=0.25),
+                "core": self._gen(self.core, prompt, max_new_tokens,
+                                  temperature=0.25)}
         if tests:
             verdicts = {}
             for name, out in outs.items():

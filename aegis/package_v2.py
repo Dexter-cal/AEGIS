@@ -30,7 +30,14 @@ for p in (FRAMEWORK_DIR, AEGIS_DIR):
 import qai
 from qai.tokenizers import WordTokenizer
 
-V2_ARTIFACTS = os.path.join(AEGIS_DIR, "artifacts", "v2")
+def _artifacts_dir() -> str:
+    v3 = os.path.join(AEGIS_DIR, "artifacts", "v3")
+    if os.path.exists(os.path.join(v3, "core.qmodel")):
+        return v3
+    return os.path.join(AEGIS_DIR, "artifacts", "v2")
+
+ARTIFACTS_DIR = _artifacts_dir()
+V2_ARTIFACTS = ARTIFACTS_DIR
 RELEASES = os.path.join(AEGIS_DIR, "releases")
 os.makedirs(RELEASES, exist_ok=True)
 
@@ -146,7 +153,8 @@ def main() -> None:
         "bundle": bundle,
         "bundle_mb": round(os.path.getsize(bundle) / 1e6, 1),
         "unbundled_workdir": AEGIS_DIR,
-        "v2_artifacts": sorted(os.listdir(V2_ARTIFACTS)),
+        "weights_dir": ARTIFACTS_DIR,
+        "artifacts": sorted(os.listdir(ARTIFACTS_DIR)),
         "sign_key_hint": "HMAC-SHA256, key held by the builder (not committed)",
     }
     with open(os.path.join(RELEASES, f"release_v{version}_manifest.json"), "w") as f:

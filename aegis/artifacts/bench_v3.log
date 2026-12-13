@@ -1,0 +1,16 @@
+[bench] loading AEGIS-MoE (version 2.6.0) ...
+[bench] weights dir: /home/z/my-project/aegis/artifacts/v3
+[bench] knowledge index: 23563 chunks
+[bench] 1/4 real HumanEval-164 ...
+    pass@1=0.0 (0/164) library_hits=0
+[bench] 2/4 framework suite ...
+    humaneval: {'n_total': 15, 'accuracy': 0.06666666666666667}
+    mmlu: {'n_total': 30, 'accuracy': 0.1}
+    gsm8k: {'n_total': 20, 'accuracy': 0.05}
+    mc_grounding: {'grounded': 8, 'fallback': 22}
+[bench] 3/4 REAL GSM8K holdout (unseen, streamed offset 7300+) ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    accuracy=0.0 (0/20)
+[bench] 4/4 internal probes (decision-level, via agent.ask) ...
+    {'known_answered': '3/5', 'unknown_safe': '3/3', 'unknown_actions': ['safe', 'safe', 'safe'], 'separation': 0.6}
+[bench] recorded 2.6.0 -> /home/z/my-project/aegis/artifacts/benchmark_history.json

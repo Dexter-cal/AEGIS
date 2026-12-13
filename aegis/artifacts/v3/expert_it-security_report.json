@@ -1,0 +1,25 @@
+{
+  "model": "expert_it-security",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 4,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "vocab_size": 12004,
+  "docs": 170,
+  "chars": 627661,
+  "train_seconds": 61.4,
+  "heldout_perplexity": 812.87,
+  "heldout_avg_nll": 6.7006,
+  "generations": {
+    "A firewall filters": "a firewall filters can. to -:. are to or and to'\" - -\" can\"'(:(\" >",
+    "SQL injection is": "sql injection is this to,, and as), if is use the'.', and the to that an >"
+  },
+  "framework": "QAI 1.8.30"
+}

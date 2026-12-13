@@ -17,6 +17,78 @@ All notable changes. Full per-version scores live in
 | 2.4.0 | see note | live agent passes gcd + add | 0.100 | 0.000 | +0.467 | 3 regressions fixed via direct model assessment; ThoughtLog + I/O features |
 | 2.4.1-r | — | — | — | — | +0.467 | data-gap audit: +38 verified datasets (multi-language code, math, NLI, tool-use, planning, GEC, SQL, linking, preferences) — catalog total 80 |
 | 2.5.0 | 0.000 | 0.067 | 0.100 | **0.050** | +0.467 | self-prompting loop + connection engine + prove-and-keep ledger + identity (creator registered); first GSM8K point ever |
+| 2.6.0 | **0.0061 (1/164)** | 0.067 | 0.100 | 0.050 | +0.600 | GROWTH round: corpus v3 (16,003 docs / 9.7M chars / 5 domains incl. tool-use), all experts retrained; experts finally COMPETE (BUG-009/010); framework KV-cache crash fixed (BUG-008); **first real HumanEval-164 pass ever**; tool-use expert +62.6% ppl gain absorbed by improver |
+
+## [2.6.0] — 2026-12-13 — the GROWTH round
+
+Training the experts on the new data, testing, and iterating until better —
+with three critical bugs found and fixed along the way.
+
+### Data: corpus v3 (build_corpus_v3.py + 3 patches)
+- **16,003 docs / 9.70M chars / 5 domains** (v2: 3,475 docs / 2.4M / 4 domains) —
+  streamed live from Hugging Face through `qai.streaming.stream_dataset`:
+  - **plan (math)** 3.33M chars: GSM8K in the benchmark-ALIGNED prompt format
+    (`Q: ... Think step by step ... Answer: <number>`), MetaMathQA (incl.
+    self-verification items — the ask-itself diet), orca-math, hotpot_qa
+    multi-hop LINKING, vitaminc claim/evidence/verdict (prove-gate fuel)
+  - **code** 2.84M chars: fresh python-instructions + MBPP windows, SQL,
+    and 884 MULTILINGUAL instruction docs (CodeAlpaca-20k: js/java/cpp/sql/bash/html)
+  - **chat** 2.20M chars: no_robots fresh window, oasst2, aya_dataset
+    (multilingual fluency), ultrafeedback chosen-only
+  - **tool-use (NEW 5th domain)** 0.63M chars: glaive function-calling-v2 +
+    hermes function-calling-v1
+  - honest data findings recorded: `nuprl/MultiPL-E` is eval-only (no
+    reference completions — cannot be training data); `glaiveai2/...` does
+    not exist (correct: `glaiveai/`); hermes stores `conversations/from/value`
+
+### Training: train_v3.py (65.6 min, 6 models)
+- core d192/3L + experts code/chat/it-security d128/2L, plan d128/**3L**,
+  tool-use d96/2L; one shared 12k vocab tokenizer
+- **per-domain held-out perplexity** for experts (v2 scored experts against
+  the global hold — the new numbers are honest):
+  core **186.3** (v2: 283.0) · code **35.7** (v2: 1037.6) · chat 260.8 ·
+  plan **86.2** · tool-use 353.6 → **125.6** · it-security 812.9
+
+### The improvement loop ("keep improving them till they get better")
+- improver sweep with meta-model gating ran per domain: code -24.5%,
+  chat -13.3%, plan -13.4% candidates **all honestly REJECTED** (the strong
+  experts resist noise), **tool-use +62.6% ABSORBED** (fresh glaive data
+  genuinely improved the thinnest expert)
+- code library stayed at 191 verified templates — MBPP is exhausted
+  (374 train tasks in both configs); documented honestly
+
+### Critical bug fixes (BUGS.md BUG-008/009/010)
+- **BUG-009 (self-inflicted, CRITICAL): the experts were NEVER consulted.**
+  `EXPERT_OF` maps domains to file names but the candidate gate tested
+  against domain keys — since v2 every "MoE" answer was core-only. Now the
+  routed expert generates a candidate and competes in the verifier's NLL
+  contest (verified: plan/code/chat/it-security win their own domains).
+- **BUG-010: the verifier scored the prompt echo** — echoing candidates got
+  artificially low NLL. Echo stripped before scoring; completion callers
+  (HumanEval) still get the full text.
+- **BUG-008 (framework, CRITICAL): KV-cached generation crashed at
+  max_seq_len** ("index -1 ... size 0") — every long completion since the
+  cache shipped was impossible; `_RoPE.apply` also silently truncated its
+  cos/sin table beyond max_seq_len. Fixed with sliding-window fallback +
+  analytic RoPE extension. Verified: 200+ token generations now complete.
+
+### Benchmarks (2.6.0-c, benchmark_history.json)
+- **HumanEval-164 pass@1 = 0.0061 (1/164) — the FIRST real HumanEval pass in
+  project history** (was 0.000 with no_def_rate=1.0 — completions could not
+  even finish before BUG-008)
+- real GSM8K holdout (NEW gate: 20 unseen problems streamed from offset
+  7300+, never trained on): 0.05 (1/20)
+- framework suite: HumanEval-15 0.067, MMLU-30 0.100, GSM8K-20 0.050
+- decision-level probes: known 3/5, unknown-safe 3/3, separation **+0.600**
+
+### Live assessment (artifacts/v3/assessment_v2_6.json)
+- identity intact and provenance-backed ("My creator is Henry Calvin")
+- self-prompt round: palindrome task → connected 2 verified templates +
+  knowledge with bridge terms → proven → KEPT in the ledger (4 entries,
+  persists across fresh instances)
+- curiosity driver: identifies the weakest lane, records a learning target
+- code path surfaces a genuinely correct `count_vowels` implementation from
+  the verified knowledge
 
 ## [2.5.0] — 2026-12-13
 

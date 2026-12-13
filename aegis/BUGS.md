@@ -102,6 +102,77 @@ and the fixed text across processes (verified via md5 + `compile()` polls). We p
 fixes deterministically and re-verify on every load. Worth knowing if you reproduce
 BUG-001 in a managed environment.
 
+## BUG-008 (framework, CRITICAL, FIXED v2.6.0) — KV-cached generation crashes at max_seq_len
+
+**Where:** `qai/techniques/transformer.py`, `TransformerTechnique.generate()` step loop.
+
+**Symptom:** any generation whose total length (prompt + new tokens) reached
+`max_seq_len` crashed with
+
+```
+IndexError: index -1 is out of bounds for dimension 1 with size 0
+```
+
+The cached step forward fed 1 token while the KV cache had grown to
+`max_seq_len`; the attention path returned an **empty** logits tensor
+`(1, 0, vocab)` and `logits[0, -1, :]` blew up. Deterministic and silent
+until the boundary — short prompts (<= ~30 tokens, e.g. our smoke tests)
+never hit it, while HumanEval prompts (~113 tokens) crashed every 96-token
+completion. This is why HumanEval-164 `no_def_rate` was 1.0 in v2.6.0-a/b.
+
+**Impact:** every long completion since the KV cache feature shipped was
+impossible. Also masked behind it: `_RoPE.apply` silently truncated its
+precomputed cos/sin table beyond `max_seq_len` (127 vs 126 shape mismatch
+when the sliding-window fallback ran).
+
+**Fix applied (two parts):**
+1. `generate()` — once `len(generated) > max_seq_len`, the loop falls back to
+   the sliding-window recompute path (same as `use_cache=False`) instead of
+   the exhausted cache.
+2. `_RoPE.apply` — RoPE is analytic: when `position_offset + seq_len` exceeds
+   the precomputed table, cos/sin are computed on the fly for the exact
+   position range (`getattr(self, "base", 10000.0)` keeps old pickles loadable).
+
+**Verified:** 96-token completion on a 113-token HumanEval prompt now
+completes (206 tokens total); 200-token generation on a short prompt works.
+
+**Discovered:** 2026-12-13, during the v2.6.0 benchmark round.
+
+## BUG-009 (self-inflicted, CRITICAL, FIXED v2.6.0) — experts were never consulted
+
+**Where:** `aegis/moe.py`, `AEGISMoE.generate()`.
+
+**Symptom:** `EXPERT_OF` maps domains to *file names* (`"plan" ->
+"expert_plan"`), but the candidate gate tested `expert_name in self.experts`
+— and `self.experts` is keyed by *domain*. The membership test never
+matched, so the router picked an expert, and then the MoE generated with the
+core only. Every "MoE" answer since v2 was core-only; the verifier had a
+single candidate and the experts were dead weight on disk.
+
+**Fix:** `if top_dom in self.experts and conf >= 0.45:` — the routed expert
+now actually generates a candidate and competes in the verifier's NLL
+contest (smoke test: plan/code/chat/it-security all win their own domains).
+
+## BUG-010 (self-inflicted, FIXED v2.6.0) — verifier scored the prompt echo
+
+`technique.generate()` returns the FULL text including the echoed prompt.
+The verifier scored that whole string as the "continuation": an echoing
+candidate got artificially low NLL (prompt text is trivially predictable)
+and could beat the domain expert. Fix: `AEGISMoE._strip_echo()` strips the
+prompt echo before NLL scoring; completion-style callers (HumanEval) still
+receive the full prompt+continuation text they need.
+
+## Observation (v2.6 corpus rounds) — stale dataset IDs on the Hub
+
+`glaiveai2/glaive-function-calling-v2` does not exist (correct: `glaiveai/`);
+`NousResearch/hermes-function-calling-v1` stores turns under
+`conversations` with `from`/`value` keys (not `messages`/`role`/`content`);
+`nuprl/MultiPL-E` is an EVAL harness (test split only, no reference
+completions — it cannot be training data); legacy `code_search_net` is no
+longer resolvable (no namespace). Dedupe keys built from the first 180 chars
+also silently collapse hermes docs (identical system boilerplate at the
+head) — sample the tail for the dedupe key.
+
 ## Observation (v2.5 research round) — display flip-flop vs byte truth, settled
 
 The push of 2026-12-13 (merge 33f585f) re-raised the question of whether

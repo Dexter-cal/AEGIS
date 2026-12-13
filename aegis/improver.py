@@ -44,20 +44,64 @@ from qai.streaming import stream_dataset
 
 AEGIS_DIR = "/home/z/my-project/aegis"
 CORPUS_DIR = os.path.join(AEGIS_DIR, "corpus")
-ARTIFACTS_DIR = os.path.join(AEGIS_DIR, "artifacts", "v2")
-HISTORY = os.path.join(ARTIFACTS_DIR, "improver_history.jsonl")
+ARTIFACTS_DIR = os.path.join(AEGIS_DIR, "artifacts", "v3")
+os.makedirs(ARTIFACTS_DIR, exist_ok=True)
+HISTORY = os.path.join(AEGIS_DIR, "artifacts", "improver_history.jsonl")
 OFFSETS = os.path.join(ARTIFACTS_DIR, "study_offsets.json")
 
-DOMAINS = ["code", "chat", "plan", "it-security"]
-SOURCE_OF = {
-    "code": ("iamtarun/python_code_instructions_18k_alpaca", None, "train",
-             lambda s: f"Instruction: {s.get('instruction','')}\nPython solution:\n{s.get('output','')}"),
-    "chat": ("HuggingFaceH4/no_robots", None, "train",
-             lambda s: "\n".join(f"{'USER' if m.get('role') in ('user','system') else 'AEGIS'}: {m.get('content','')}"
-                                 for m in (s.get("messages") or []))),
-    "plan": ("openai/gsm8k", "main", "train",
-             lambda s: f"Problem: {s.get('question','')}\nReasoning step by step:\n" +
-                       re.sub(r"<<[^>]*>>", "", str(s.get("answer",""))).replace("####", "Final answer:")),
+DOMAINS = ["code", "chat", "plan", "it-security", "tool-use"]
+
+# candidate architectures MUST match the v3-trained experts (train_v3.py)
+ARCH_BY_DOMAIN = {"plan": (128, 3), "tool-use": (96, 2)}
+
+# Multiple fresh-data sources per domain, each with its own streaming offset.
+# Sources are tried in order until the requested doc count is reached.
+SOURCES_OF = {
+    "code": [
+        ("iamtarun/python_code_instructions_18k_alpaca", None, "train",
+         lambda s: f"Instruction: {s.get('instruction','')}\nPython solution:\n{s.get('output','')}",
+         "code_pyinstr"),
+        ("google-research-datasets/mbpp", "sanitized", "train",
+         lambda s: f"Task: {s.get('prompt','')}\nPython solution:\n{s.get('code','')}\nTest cases: {str(s.get('test_list',''))[:220]}",
+         "code_mbpp"),
+        ("b-mc2/sql-create-context", None, "train",
+         lambda s: f"Instruction: {s.get('question','')}\nSchema: {str(s.get('context',''))[:300]}\nSQL:\n{s.get('answer','')}",
+         "code_sql"),
+    ],
+    "chat": [
+        ("HuggingFaceH4/no_robots", None, "train",
+         lambda s: "\n".join(f"{'USER' if m.get('role') in ('user','system') else 'AEGIS'}: {m.get('content','')}"
+                             for m in (s.get("messages") or [])),
+         "chat_norobots"),
+        ("OpenAssistant/oasst2", None, "train",
+         lambda s: f"{'USER' if s.get('role') == 'user' else 'AEGIS'}: {s.get('text','')}",
+         "chat_oasst2"),
+        ("CohereForAI/aya_dataset", None, "train",
+         lambda s: f"[language: {s.get('language','?')}]\nUSER: {s.get('inputs','')}\nAEGIS: {s.get('targets','')}",
+         "chat_aya"),
+    ],
+    "plan": [
+        ("openai/gsm8k", "main", "train",
+         lambda s: f"Problem: {s.get('question','')}\nReasoning step by step:\n" +
+                   re.sub(r"<<[^>]*>>", "", str(s.get("answer",""))).replace("####", "Final answer:"),
+         "plan_gsm8k"),
+        ("meta-math/MetaMathQA", None, "train",
+         lambda s: f"Problem: {s.get('query','')}\nReasoning step by step:\n{s.get('response','')}",
+         "plan_metamath"),
+        ("microsoft/orca-math-word-problems-200k", None, "train",
+         lambda s: f"Problem: {s.get('question','')}\nReasoning step by step:\n{s.get('answer','')}",
+         "plan_orca"),
+    ],
+    "tool-use": [
+        ("glaiveai/glaive-function-calling-v2", None, "train",
+         lambda s: (str(s.get("system", ""))[:700] + "\n" + str(s.get("chat", "")))[:2000],
+         "tool_glaive"),
+        (("NousResearch/hermes-function-calling-v1"), None, "train",
+         lambda s: "\n".join(f"{m.get('from', m.get('role', '')).upper()}: {m.get('value', m.get('content', ''))}"
+                             for m in (s.get("conversations") or s.get("messages") or [])
+                             if isinstance(m, dict)),
+         "tool_hermes"),
+    ],
 }
 
 
@@ -155,31 +199,35 @@ def _domain_eval(model, tok, hold_texts) -> float:
 
 
 def stream_new(domain: str, n: int, offsets: dict) -> list[str]:
-    """Pull fresh streamed docs for a domain, advancing its offset."""
-    key = f"offset_{domain}"
-    start = int(offsets.get(key, 0))
+    """Pull fresh streamed docs for a domain from its source list, advancing
+    each source's own offset until n docs are collected."""
     out = []
     if domain == "it-security":
         return out   # v1 base is fetched, not streamed; skip study for now
-    name, config, split, fmt = SOURCE_OF[domain]
-    seen = 0
-    try:
-        for batch in stream_dataset(name, config=config, split=split,
-                                    batch_size=32, max_samples=start + n):
-            for s in batch["batch"]:
-                seen += 1
-                if seen <= start:
-                    continue
-                t = re.sub(r"[ \t]+", " ", fmt(s)).strip()
-                if 120 < len(t) < 2200:
-                    out.append(t)
+    sources = SOURCES_OF[domain]
+    for name, config, split, fmt, off_key in sources:
+        start = int(offsets.get(f"offset_{off_key}", 0))
+        seen = 0
+        try:
+            for batch in stream_dataset(name, config=config, split=split,
+                                        batch_size=32, max_samples=start + n):
+                for s in batch["batch"]:
+                    seen += 1
+                    if seen <= start:
+                        continue
+                    t = re.sub(r"[ \t]+", " ", fmt(s)).strip()
+                    if 120 < len(t) < 2200:
+                        out.append(t)
+                    if len(out) >= n:
+                        break
                 if len(out) >= n:
                     break
-            if len(out) >= n:
-                break
-    except Exception as e:
-        print(f"[improver] stream {domain} failed: {type(e).__name__}: {str(e)[:100]}")
-    offsets[key] = start + seen
+        except Exception as e:
+            print(f"[improver] stream {domain}/{off_key} failed: "
+                  f"{type(e).__name__}: {str(e)[:100]}")
+        offsets[f"offset_{off_key}"] = start + seen
+        if len(out) >= n:
+            break
     return out
 
 
@@ -188,17 +236,23 @@ def study_cycle(domain: str, epochs: int = 3, n_new: int = 400) -> dict:
     t0 = time.time()
     log = []
 
-    corpus_path = os.path.join(CORPUS_DIR, "corpus_v2.jsonl")
+    corpus_path = os.path.join(CORPUS_DIR, "corpus_v3.jsonl")
+    if not os.path.exists(corpus_path):
+        corpus_path = os.path.join(CORPUS_DIR, "corpus_v2.jsonl")
     recs = [json.loads(l) for l in open(corpus_path, encoding="utf-8")]
     texts_all = [r["text"] for r in recs]
     hold_idx, _ = _split_hold(texts_all)
-    hold_texts = [texts_all[i] for i in hold_idx]
 
     # shared tokenizer
     tok = WordTokenizer(lowercase=True, min_freq=2, max_vocab=12000)
     tok.fit(texts_all)
 
-    old_docs = [r["text"] for r in recs if r["domain"] == domain]
+    # per-domain hold (honest expert gate; falls back to global hold)
+    hold_domain = [texts_all[i] for i in hold_idx
+                   if r2domain(recs, i) == domain]
+    hold_texts = hold_domain if len(hold_domain) >= 25 else \
+        [texts_all[i] for i in hold_idx]
+
     old_docs = [t for i, t in enumerate(texts_all)
                 if r2domain(recs, i) == domain and i not in hold_idx]
 
@@ -236,11 +290,13 @@ def study_cycle(domain: str, epochs: int = 3, n_new: int = 400) -> dict:
                         "ts": time.time()})
         return {"absorbed": False, "reason": "no fresh data available"}
 
-    # 4. train candidate on old + new
+    # 4. train candidate on old + new (candidate architecture MATCHES the
+    #    live expert so the ppl comparison is fair)
     candidate_docs = old_docs + new_docs
+    d_model, n_layers = ARCH_BY_DOMAIN.get(domain, (128, 2))
     model = qai.build(technique="transformer", task_type="causal_lm",
-                      d_model=128, n_heads=4, n_layers=2, max_seq_len=128,
-                      epochs=epochs, lr=3e-4, dropout=0.1)
+                      d_model=d_model, n_heads=4, n_layers=n_layers,
+                      max_seq_len=128, epochs=epochs, lr=3e-4, dropout=0.1)
     model.train(candidate_docs, tokenizer=tok)
     ppl_after = _domain_eval(model, tok, hold_texts)
     gain = (ppl_before - ppl_after) / ppl_before   # positive = better
@@ -286,7 +342,7 @@ def r2domain(recs: list[dict], i: int) -> str:
         return "?"
 
 
-def improve_code_library(snippets: dict, max_templates: int = 12) -> dict:
+def improve_code_library(snippets: dict, max_templates: int = 30) -> dict:
     """Student cycle for the CODE CAPABILITY itself: pull MBPP solutions,
     verify each template by running its tests in the sandbox, absorb only
     verified ones. This is what raises HumanEval-style pass rates honestly."""
@@ -301,10 +357,15 @@ def improve_code_library(snippets: dict, max_templates: int = 12) -> dict:
     added, tested = [], 0
     seen = 0
     try:
-        for batch in stream_dataset("google-research-datasets/mbpp", config="sanitized",
-                                    split="train", batch_size=20, max_samples=900):
+        # fresh window: sanitized train (~427) is exhausted by earlier rounds,
+        # so advance into the FULL config which has more tasks
+        for batch in stream_dataset("google-research-datasets/mbpp", config="full",
+                                    split="train", batch_size=20,
+                                    max_samples=900 + max_templates * 8):
             for s in batch["batch"]:
                 seen += 1
+                if seen <= 430:
+                    continue   # sanitized window already absorbed earlier
                 code = str(s.get("code", "")).strip()
                 tests = [t for t in (s.get("test_list") or []) if isinstance(t, str)]
                 # MBPP test_list items already start with "assert " —

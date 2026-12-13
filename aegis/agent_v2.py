@@ -56,10 +56,12 @@ class AEGIS2:
     def __init__(self):
         self.moe = AEGISMoE()
         self.index = KnowledgeIndex()
+        v3 = os.path.join(AEGIS_DIR, "corpus", "chunks_v3.jsonl")
         clean = os.path.join(AEGIS_DIR, "corpus", "chunks_v2_clean.jsonl")
-        if os.path.exists(clean):
-            _n_id = ensure_identity_corpus(clean)
-        n = self.index.build_from_corpus(clean if os.path.exists(clean) else None)
+        use = v3 if os.path.exists(v3) else clean
+        if os.path.exists(use):
+            _n_id = ensure_identity_corpus(use)
+        n = self.index.build_from_corpus(use if os.path.exists(use) else None)
         self.snippets = _load_library()
         self.ledger = InsightLedger()
         self.connections = ConnectionEngine(self, self.ledger)

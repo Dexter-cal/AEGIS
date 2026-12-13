@@ -1,0 +1,25 @@
+{
+  "model": "expert_tool-use",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 96,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 4,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "vocab_size": 12004,
+  "docs": 402,
+  "chars": 566761,
+  "train_seconds": 61.0,
+  "heldout_perplexity": 353.61,
+  "heldout_avg_nll": 5.8682,
+  "generations": {
+    "SYSTEM: You are a helpful assistant with access to functions": "system: you are a helpful assistant with access to functions) the. for, user: function / or is - need,?.,\" object{}",
+    "USER: what's the weather in Nairobi": "user: what's the weather in nairobi\" in. in type\" my) this,': on can - that type assistant to[: assistant{ the"
+  },
+  "framework": "QAI 1.8.30"
+}

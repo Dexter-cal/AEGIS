@@ -368,5 +368,266 @@
       ],
       "separation": 0.467
     }
+  },
+  {
+    "version": "2.6.0",
+    "ts": "2026-12-13T18:16:59",
+    "humaneval164": {
+      "benchmark": "humaneval-164",
+      "n_problems": 164,
+      "n_run": 164,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "no_def_rate": 1.0,
+      "seconds": 0.0,
+      "generation_seconds": 37.0
+    },
+    "framework_suite": {
+      "humaneval": {
+        "n_total": 15,
+        "accuracy": 0.06666666666666667
+      },
+      "mmlu": {
+        "n_total": 30,
+        "accuracy": 0.1
+      },
+      "gsm8k": {
+        "n_total": 20,
+        "accuracy": 0.05
+      },
+      "mc_grounding": {
+        "grounded": 8,
+        "fallback": 22
+      }
+    },
+    "real_gsm8k_holdout": {
+      "n_total": 20,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "stream_offset": 7300,
+      "generation_seconds": 5.1,
+      "samples": [
+        {
+          "q": "John's neighbor tells him to walk his dog for 1 hour each day for a to",
+          "expected": 160.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Holly gets 26 paychecks per year.  If she puts $100.00 from every payc",
+          "expected": 2756.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Linda is painting her bedroom. Her bedroom has 4 walls, with the room ",
+          "expected": 560.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in storage and",
+          "expected": 20.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Elmer has a pond that initially contained 2400 pollywogs, but these po",
+          "expected": 44.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "If the number of dogs in the neighborhood was originally half the numb",
+          "expected": 40.0,
+          "predicted": 0.0,
+          "correct": false
+        }
+      ]
+    },
+    "probes": {
+      "known_answered": "3/5",
+      "unknown_safe": "3/3",
+      "unknown_actions": [
+        "safe",
+        "safe",
+        "safe"
+      ],
+      "separation": 0.6
+    }
+  },
+  {
+    "version": "2.6.0-b",
+    "ts": "2026-12-13T18:38:47",
+    "humaneval164": {
+      "benchmark": "humaneval-164",
+      "n_problems": 164,
+      "n_run": 164,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "no_def_rate": 1.0,
+      "seconds": 0.0,
+      "generation_seconds": 35.1
+    },
+    "framework_suite": {
+      "humaneval": {
+        "n_total": 15,
+        "accuracy": 0.06666666666666667
+      },
+      "mmlu": {
+        "n_total": 30,
+        "accuracy": 0.1
+      },
+      "gsm8k": {
+        "n_total": 20,
+        "accuracy": 0.05
+      },
+      "mc_grounding": {
+        "grounded": 8,
+        "fallback": 22
+      }
+    },
+    "real_gsm8k_holdout": {
+      "n_total": 20,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "stream_offset": 7300,
+      "generation_seconds": 5.8,
+      "samples": [
+        {
+          "q": "John's neighbor tells him to walk his dog for 1 hour each day for a to",
+          "expected": 160.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Holly gets 26 paychecks per year.  If she puts $100.00 from every payc",
+          "expected": 2756.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Linda is painting her bedroom. Her bedroom has 4 walls, with the room ",
+          "expected": 560.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in storage and",
+          "expected": 20.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "Elmer has a pond that initially contained 2400 pollywogs, but these po",
+          "expected": 44.0,
+          "predicted": 0.0,
+          "correct": false
+        },
+        {
+          "q": "If the number of dogs in the neighborhood was originally half the numb",
+          "expected": 40.0,
+          "predicted": 0.0,
+          "correct": false
+        }
+      ]
+    },
+    "probes": {
+      "known_answered": "3/5",
+      "unknown_safe": "3/3",
+      "unknown_actions": [
+        "safe",
+        "safe",
+        "safe"
+      ],
+      "separation": 0.6
+    }
+  },
+  {
+    "version": "2.6.0-c",
+    "ts": "2026-12-13T19:05:50",
+    "humaneval164": {
+      "benchmark": "humaneval-164",
+      "n_problems": 164,
+      "n_run": 164,
+      "n_passed": 1,
+      "pass_at_1": 0.0061,
+      "no_def_rate": 0.7805,
+      "seconds": 0.5,
+      "generation_seconds": 226.2
+    },
+    "framework_suite": {
+      "humaneval": {
+        "n_total": 15,
+        "accuracy": 0.06666666666666667
+      },
+      "mmlu": {
+        "n_total": 30,
+        "accuracy": 0.1
+      },
+      "gsm8k": {
+        "n_total": 20,
+        "accuracy": 0.05
+      },
+      "mc_grounding": {
+        "grounded": 8,
+        "fallback": 22
+      }
+    },
+    "real_gsm8k_holdout": {
+      "n_total": 20,
+      "n_correct": 1,
+      "accuracy": 0.05,
+      "stream_offset": 7300,
+      "generation_seconds": 16.2,
+      "samples": [
+        {
+          "q": "John's neighbor tells him to walk his dog for 1 hour each day for a to",
+          "expected": 160.0,
+          "predicted": 5.0,
+          "correct": false
+        },
+        {
+          "q": "Holly gets 26 paychecks per year.  If she puts $100.00 from every payc",
+          "expected": 2756.0,
+          "predicted": 20.0,
+          "correct": false
+        },
+        {
+          "q": "Linda is painting her bedroom. Her bedroom has 4 walls, with the room ",
+          "expected": 560.0,
+          "predicted": 3.0,
+          "correct": false
+        },
+        {
+          "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in storage and",
+          "expected": 20.0,
+          "predicted": 30.0,
+          "correct": false
+        },
+        {
+          "q": "Elmer has a pond that initially contained 2400 pollywogs, but these po",
+          "expected": 44.0,
+          "predicted": 10.0,
+          "correct": false
+        },
+        {
+          "q": "If the number of dogs in the neighborhood was originally half the numb",
+          "expected": 40.0,
+          "predicted": 8.0,
+          "correct": false
+        }
+      ]
+    },
+    "probes": {
+      "known_answered": "3/5",
+      "unknown_safe": "3/3",
+      "unknown_actions": [
+        "safe",
+        "safe",
+        "safe"
+      ],
+      "separation": 0.6
+    }
   }
 ]

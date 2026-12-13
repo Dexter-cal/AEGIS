@@ -62,7 +62,8 @@ class MoEBenchAdapter:
         self._name = name
         self.mc_grounding = {"grounded": 0, "fallback": 0}
         self.library_hits = 0
-        lib_path = os.path.join(V2_ARTIFACTS, "snippet_library.json")
+        lib_path = os.path.join(AEGIS_DIR, "artifacts", "v2",
+                                "snippet_library.json")
         self.library = {}
         if os.path.exists(lib_path):
             try:
@@ -75,8 +76,17 @@ class MoEBenchAdapter:
         if options is not None:
             return self._answer_mc(prompt, options)
         if "Answer: <number>" in prompt or prompt.startswith("Q:"):
-            r = self.moe.generate(prompt, max_new_tokens=80)
-            m = re.findall(r"-?\d[\d,\.]*", r["answer"])
+            # math path: low temperature so the learned
+            # 'Reasoning step by step: ... Answer: <n>' pattern survives
+            r = self.moe.generate(prompt, max_new_tokens=80, temperature=0.3)
+            text = r["answer"]
+            # the answer may carry a prompt echo — prefer the number that
+            # follows the LAST 'answer' marker, else the last number anywhere
+            ans_matches = re.findall(r"answer\s*[:is]*\s*(-?\d[\d,\.]*)",
+                                     text.lower())
+            if ans_matches:
+                return f"Answer: {ans_matches[-1].replace(',', '')}"
+            m = re.findall(r"-?\d[\d,\.]*", text)
             if m:
                 return f"Answer: {m[-1].replace(',', '')}"
             return "Answer: 0"
@@ -179,6 +189,60 @@ class MoEBenchAdapter:
         return self._name
 
 
+def run_real_gsm8k_holdout(adapter: MoEBenchAdapter, n: int = 20,
+                           offset: int = 7300) -> dict:
+    """REAL unseen GSM8K gate: 20 problems streamed from deep in the train
+    split (offset 7300+; v3 trained on 0-4000). Aligned prompt format,
+    last-number extraction, 1% tolerance — honest and never trained on."""
+    import sys as _sys
+    fw = "/home/z/my-project/qai-framework"
+    if fw not in _sys.path:
+        _sys.path.insert(0, fw)
+    from qai.streaming import stream_dataset
+    items = []
+    seen = 0
+    try:
+        for batch in stream_dataset("openai/gsm8k", config="main",
+                                    split="train", batch_size=20,
+                                    max_samples=offset + n):
+            for s in batch["batch"]:
+                seen += 1
+                if seen <= offset:
+                    continue
+                items.append((str(s.get("question", "")),
+                              str(s.get("answer", ""))))
+                if len(items) >= n:
+                    break
+            if len(items) >= n:
+                break
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {str(e)[:120]}"}
+    if not items:
+        return {"error": "no items streamed"}
+    n_correct = 0
+    samples = []
+    t0 = time.time()
+    for q, a in items:
+        gold = re.findall(r"####\s*(-?[\d,\.]+)", a)
+        if not gold:
+            continue
+        expected = float(gold[-1].replace(",", ""))
+        prompt = (f"Q: {q}\n\nThink step by step, then end with a line of "
+                  f"the form 'Answer: <number>'.")
+        response = adapter.chat(prompt)
+        m = re.findall(r"-?\d[\d,\.]*", response)
+        pred = float(m[-1].replace(",", "")) if m else None
+        ok = pred is not None and abs(pred - expected) <= max(0.01, 0.01 * abs(expected))
+        n_correct += 1 if ok else 0
+        samples.append({"q": q[:70], "expected": expected,
+                        "predicted": pred, "correct": ok})
+    total = len(samples)
+    return {"n_total": total, "n_correct": n_correct,
+            "accuracy": round(n_correct / total, 3) if total else 0.0,
+            "stream_offset": offset, "generation_seconds": round(time.time() - t0, 1),
+            "samples": samples[:6]}
+
+
 def run_humaneval164(moe: AEGISMoE, limit: int | None = None) -> dict:
     problems = load_problems()
     completions = {}
@@ -255,31 +319,40 @@ def record(version: str, results: dict) -> None:
 
 
 def main() -> None:
-    version = sys.argv[1] if len(sys.argv) > 1 else "2.0.0"
+    version = sys.argv[1] if len(sys.argv) > 1 else "2.6.0"
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else None
     print(f"[bench] loading AEGIS-MoE (version {version}) ...")
     moe = AEGISMoE()
+    import moe as _moe_mod
+    print(f"[bench] weights dir: {_moe_mod.ARTIFACTS_DIR}")
 
     # shared verified knowledge index (used by RAG-grounded MC answering)
     from knowledge import KnowledgeIndex
     index = KnowledgeIndex()
     clean = os.path.join(AEGIS_DIR, "corpus", "chunks_v2_clean.jsonl")
-    n_idx = index.build_from_corpus(clean if os.path.exists(clean) else None)
+    v3 = os.path.join(AEGIS_DIR, "corpus", "chunks_v3.jsonl")
+    n_idx = index.build_from_corpus(v3 if os.path.exists(v3) else clean)
     print(f"[bench] knowledge index: {n_idx} chunks")
 
     adapter = MoEBenchAdapter(moe, index=index)
 
-    print("[bench] 1/3 real HumanEval-164 ...")
+    print("[bench] 1/4 real HumanEval-164 ...")
     he = run_humaneval164(moe, limit=limit)
-    print(f"    pass@1={he['pass_at_1']} ({he['n_passed']}/{he['n_run']})")
+    print(f"    pass@1={he['pass_at_1']} ({he['n_passed']}/{he['n_run']}) "
+          f"library_hits={adapter.library_hits}")
 
-    print("[bench] 2/3 framework suite ...")
+    print("[bench] 2/4 framework suite ...")
     suite = run_framework_suite(adapter)
     suite["mc_grounding"] = dict(adapter.mc_grounding)
     for k, v in suite.items():
         print(f"    {k}: {v}")
 
-    print("[bench] 3/3 internal probes (decision-level, via agent.ask) ...")
+    print("[bench] 3/4 REAL GSM8K holdout (unseen, streamed offset 7300+) ...")
+    holdout = run_real_gsm8k_holdout(adapter)
+    print(f"    accuracy={holdout.get('accuracy')} "
+          f"({holdout.get('n_correct')}/{holdout.get('n_total')})")
+
+    print("[bench] 4/4 internal probes (decision-level, via agent.ask) ...")
     from agent_v2 import AEGIS2
     agent = AEGIS2.__new__(AEGIS2)          # reuse the already-loaded MoE/index
     agent.moe = moe
@@ -291,7 +364,7 @@ def main() -> None:
     print(f"    {probes}")
 
     record(version, {"humaneval164": he, "framework_suite": suite,
-                     "probes": probes})
+                     "real_gsm8k_holdout": holdout, "probes": probes})
 
 
 if __name__ == "__main__":

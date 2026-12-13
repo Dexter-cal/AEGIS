@@ -1,0 +1,43 @@
+[v3] v2 base kept: 3475 docs
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[v3] gsm8k kept 3183
+[v3] MetaMathQA kept 1400
+[v3] orca-math kept 456
+[v3] hotpot_qa kept 0
+[v3] vitaminc kept 0
+[v3] py-instructions (offset 3000+) kept 2000
+[v3] mbpp (offset 1200+) kept 0
+[v3] MultiPL-E mbpp-javascript failed: ValueError: BuilderConfig 'mbpp-javascript' not found. Available: ['humaneval-adb', 'humaneval-clj', 'humaneval-
+[v3] MultiPL-E javascript: 0
+[v3] MultiPL-E mbpp-java failed: ValueError: Bad split: train. Available splits: ['test']
+[v3] MultiPL-E java: 0
+[v3] MultiPL-E mbpp-cpp failed: ValueError: Bad split: train. Available splits: ['test']
+[v3] MultiPL-E cpp: 0
+[v3] MultiPL-E mbpp-go failed: ValueError: Bad split: train. Available splits: ['test']
+[v3] MultiPL-E go: 0
+[v3] MultiPL-E mbpp-rust failed: ValueError: BuilderConfig 'mbpp-rust' not found. Available: ['humaneval-adb', 'humaneval-clj', 'humaneval-cpp', 
+[v3] MultiPL-E rust: 0
+[v3] MultiPL-E mbpp-php failed: ValueError: Bad split: train. Available splits: ['test']
+[v3] MultiPL-E php: 0
+[v3] MultiPL-E mbpp-ruby failed: ValueError: BuilderConfig 'mbpp-ruby' not found. Available: ['humaneval-adb', 'humaneval-clj', 'humaneval-cpp', 
+[v3] MultiPL-E ruby: 0
+[v3] MultiPL-E mbpp-swift failed: ValueError: Bad split: train. Available splits: ['test']
+[v3] MultiPL-E swift: 0
+[v3] MultiPL-E total: 0
+[v3] sql kept 300
+[v3] no_robots (offset 4500+) kept 800
+[v3] oasst2 kept 800
+[v3] aya kept 400
+[v3] ultrafeedback kept 242
+[v3] glaive failed: DatasetNotFoundError: Dataset 'glaiveai2/glaive-function-calling-v2' doesn't exist on the Hub or cannot be accessed.
+[v3] glaive kept 0
+[v3] hermes kept 1
+
+[v3] corpus_v3.jsonl: 13057 docs, 8,283,390 chars
+      chat: 2771 docs, 2,199,986 chars
+      code: 4427 docs, 2,052,592 chars
+      it-security: 201 docs, 701,244 chars
+      plan: 5657 docs, 3,327,947 chars
+      tool-use: 1 docs, 1,621 chars
+[v3] chunks 19634, router samples 4702
+[v3] build done in 132.1s
