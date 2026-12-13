@@ -16,6 +16,45 @@ All notable changes. Full per-version scores live in
 | 2.4.0-r | — | — | — | — | +0.467 | research round: 42-dataset verified catalog, framework feature audit, ConsciousLoop design (no behavior change) |
 | 2.4.0 | see note | live agent passes gcd + add | 0.100 | 0.000 | +0.467 | 3 regressions fixed via direct model assessment; ThoughtLog + I/O features |
 | 2.4.1-r | — | — | — | — | +0.467 | data-gap audit: +38 verified datasets (multi-language code, math, NLI, tool-use, planning, GEC, SQL, linking, preferences) — catalog total 80 |
+| 2.5.0 | 0.000 | 0.067 | 0.100 | **0.050** | +0.467 | self-prompting loop + connection engine + prove-and-keep ledger + identity (creator registered); first GSM8K point ever |
+
+## [2.5.0] — 2026-12-13
+
+The three abilities the creator asked for, all real and all visible:
+
+- **Self-prompting loop** (`selfprompt.py` `SelfPromptEngine`): the model
+  sends prompts back to itself — it decomposes a task into probing questions
+  ("What is this really about?", "What do I already know?", "What is this
+  similar to?", "Can I prove it?", "Do I keep it?") and answers every one
+  from REAL pipeline signals (BM25 scores, template keywords, sandbox
+  verdicts), never an external model. Wired into `code_task` automatically
+  and exposed as `think_about(task)`.
+- **Connection engine** ("this is similar to this"):
+  `ConnectionEngine.propose` ranks analogies against (1) previously proven
+  insights, (2) the 197-template verified library, (3) knowledge chunks —
+  each analogy exposes its BRIDGE terms so the model can reason about WHY
+  two things are similar.
+- **Prove-and-keep** (`InsightLedger`): every proposed connection carries a
+  proof obligation — code connections must PASS the task's tests in the
+  sandbox; knowledge connections need BM25 evidence >= 0.30 with no polarity
+  conflict (reuses contradiction-engine rules). Proven connections are
+  persisted to `artifacts/v2/insight_ledger.jsonl` with provenance and are
+  consulted on every future task (fresh instances recall them — verified).
+  Refuted ideas are kept as negative knowledge. Assessment:
+  `artifacts/v2/assessment_v2_5.json` — identity 2/2, prove-and-keep PASS,
+  persistence across restart PASS.
+- **Curiosity** (`curiosity()`): the morale to learn alone — finds the
+  weakest lane from real index statistics, records a learning target in the
+  ledger, and states the verification-gated plan to close the gap.
+- **Identity**: AEGIS knows its creator — **Henry Calvin**
+  (github.com/Dexter-cal) — registered as a provenance-backed fact in the
+  identity card AND in the verified corpus (3 curated chunks, so retrieval
+  and the contradiction engine both see it). Identity questions are
+  answered from the card before routing; `status()` shows the identity line.
+- **Benchmarks**: GSM8K-20 0.000 -> **0.050** (first GSM8K point ever,
+  via retrieval grounding); HumanEval-15 1/15, MMLU-30 0.100, honesty
+  separation +0.467 held. No weights retrained — everything above is
+  scaffolding around the same brain.
 
 ## [2.4.0] — 2026-12-13
 

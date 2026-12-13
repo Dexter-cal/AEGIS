@@ -8,14 +8,19 @@ Public surface:
     chat(message)          conversational (chat expert, English)
     code_task(desc, tests) test-driven code loop with test-verifier selection
     plan(goal)             goal decomposition (plan expert + curated playbooks)
+    think_about(task)      visible self-prompt round: the model sends prompts
+                           back to itself, proposes analogies, proves them,
+                           and KEEPS the ones that work (insight ledger)
+    curiosity()            self-directed study: find the weakest lane, decide
+                           what to learn next (the morale to learn alone)
     learn(topic, url)      verification-gated learning cycle
     self_improve()         student sweep: study, verify, absorb or rollback
     status()               resource guard + brain state
 
-v2.4: every response carries a visible ThoughtLog — the planning questions the
-model asks itself, answered from real pipeline signals (router probabilities,
-retrieval scores, verifier NLL, sandbox verdicts) — plus input/output feature
-frames (see thoughts.py).
+v2.4: visible ThoughtLog + input/output feature frames (thoughts.py).
+v2.5: self-prompting loop, analogical connection engine ("this is similar to
+this"), prove-and-keep insight ledger, and registered identity — AEGIS knows
+its creator (Henry Calvin) as a provenance-backed fact (selfprompt.py).
 """
 
 import json
@@ -38,8 +43,11 @@ from behaviors import (aegis_code_loop_policy, aegis_confidence, aegis_honesty,
 from knowledge import KnowledgeIndex, compose_answer
 from moe import AEGISMoE
 from tools import (tool_run_code, tool_fetch_url)
+from selfprompt import (ConnectionEngine, IDENTITY, InsightLedger,
+                        SelfPromptEngine, ensure_identity_corpus,
+                        identity_answer, is_identity_question)
 
-VERSION = "2.4.0"
+VERSION = "2.5.0"
 V2_ARTIFACTS = os.path.join(AEGIS_DIR, "artifacts", "v2")
 LIBRARY_PATH = os.path.join(V2_ARTIFACTS, "snippet_library.json")
 
@@ -49,10 +57,16 @@ class AEGIS2:
         self.moe = AEGISMoE()
         self.index = KnowledgeIndex()
         clean = os.path.join(AEGIS_DIR, "corpus", "chunks_v2_clean.jsonl")
+        if os.path.exists(clean):
+            _n_id = ensure_identity_corpus(clean)
         n = self.index.build_from_corpus(clean if os.path.exists(clean) else None)
         self.snippets = _load_library()
+        self.ledger = InsightLedger()
+        self.connections = ConnectionEngine(self, self.ledger)
+        self.selfprompt = SelfPromptEngine(self, self.ledger, self.connections)
         self.actions = []
         self.history = []
+        self.last_self_prompt = None
 
     # ------------------------------------------------------------------ util
     def _log(self, tool: str, detail: str, result: str) -> None:
@@ -82,10 +96,27 @@ class AEGIS2:
             return 0, 0
 
     # ------------------------------------------------------------------- ask
+    def _identity_check(self, text: str) -> str | None:
+        """Identity questions are answered from the registered identity card
+        (provenance-backed), before any routing happens."""
+        if not is_identity_question(text):
+            return None
+        self.thoughts.think(
+            "Do I know who I am and who created me?",
+            f"Yes — registered identity: {IDENTITY['name']}, creator "
+            f"{IDENTITY['creator']} (provenance-backed fact, not a guess)",
+            "identity card, source: creator-registered")
+        self._log("identity", text[:80], f"creator={IDENTITY['creator']}")
+        return self._finish(identity_answer(), text, winner="identity-card",
+                            confidence=1.0)
+
     def ask(self, question: str) -> str:
         self.actions = []
         fin = extract_input_features(question)
         self.thoughts = ThoughtLog(question)
+        ident = self._identity_check(question)
+        if ident:
+            return ident
         r = self.moe.route(question)
         dom = r["top_domain"]
         self._log("router", question[:120], f"domain={dom} ({r['top_confidence']})")
@@ -142,6 +173,9 @@ class AEGIS2:
         self.actions = []
         fin = extract_input_features(message)
         self.thoughts = ThoughtLog(message)
+        ident = self._identity_check(message)
+        if ident:
+            return ident
         gen = self.moe.generate(message, max_new_tokens=64)
         self._log("router", message[:80], str(gen["router"]["probs"]))
         self._log("moe_generate", f"winner={gen['winner']}",
@@ -180,6 +214,12 @@ class AEGIS2:
             self._log("aegis_scope_guard", description[:120], "refused")
             return guard["reason"] + "\n\n" + aegis_report(self.actions, task=description)
         self._log("aegis_scope_guard", description[:120], guard["reason"])
+
+        # self-prompt round: ask myself probing questions BEFORE answering
+        # (visible; may prove a connection to a proven template and keep it)
+        self.last_self_prompt = self.selfprompt.run(description, tests=tests)
+        self._log("self_prompt", description[:100],
+                  f"kept={bool(self.last_self_prompt.get('kept'))}")
 
         # MoE with test-verifier
         r = self.moe.generate_code(description, tests=tests)
@@ -281,6 +321,67 @@ class AEGIS2:
         return self._finish(body, f"plan: {goal}", winner="plan-playbook",
                             confidence=conf)
 
+    # ---------------------------------------------------- think-about / curiosity
+    def think_about(self, task: str, tests: list | None = None) -> str:
+        """A pure self-prompt round: the model sends prompts back to itself,
+        proposes analogies ("this is similar to this"), proves the best one,
+        and keeps it only if the proof works."""
+        self.actions = []
+        self.thoughts = ThoughtLog(task)
+        result = self.selfprompt.run(task, tests=tests)
+        self.last_self_prompt = result
+        self._log("self_prompt", task[:100],
+                  f"conns={len(result['connections'])} "
+                  f"proof={result['proof']['verdict'] if result['proof'] else 'none'}")
+        body = ["Self-prompt round (visible deliberation):"]
+        for c in result["connections"]:
+            body.append(f"  - {c['kind']}: '{c['target'][:70]}' "
+                        f"bridge={c['bridge'][:4]} score={c['score']}")
+        if result["proof"]:
+            body.append(f"  proof: {result['proof']['verdict']} "
+                        f"({result['proof']['method']}) — {result['proof']['detail'][:100]}")
+        if result["kept"]:
+            body.append("  KEPT: this connection is now reusable knowledge "
+                        "(insight ledger, provenance recorded).")
+        body.append(f"  ledger: {result['ledger']}")
+        return self._finish("\n".join(body), task, winner="self-prompt",
+                            confidence=result["known"])
+
+    def curiosity(self) -> str:
+        """The morale to learn by itself: find my weakest lane, name the gap,
+        and record it as a learning target (flagged, honest — no fake study)."""
+        self.actions = []
+        self.thoughts = ThoughtLog("curiosity: what should I learn next?")
+        topics = {}
+        for m in self.index.meta:
+            topics[m.get("topic", "?")] = topics.get(m.get("topic", "?"), 0) + 1
+        weakest = min(topics, key=topics.get) if topics else "?"
+        self.thoughts.think(
+            "Q-SELF: Which of my areas is weakest?",
+            f"'{weakest}' has only {topics.get(weakest, 0)} knowledge chunks "
+            f"(smallest of {len(topics)} topics)",
+            f"topics: {dict(sorted(topics.items(), key=lambda kv: kv[1])[:5])}")
+        self.thoughts.think(
+            "Q-SELF: What exactly do I want to learn next?",
+            f"more verified {weakest} material — target: >= {topics.get(weakest, 0) + 50} chunks",
+            "gap measured from the real index, not a feeling")
+        self.ledger.keep(kind="gap", claim=f"learning target: more {weakest} knowledge",
+                         bridge=[weakest], proof={"method": "index-stats",
+                                                  "verdict": "flagged",
+                                                  "detail": f"only {topics.get(weakest, 0)} chunks"},
+                         status="flagged", trace_id=self.thoughts.trace_id)
+        self._log("curiosity", f"weakest={weakest}", "learning target recorded")
+        self.thoughts.think(
+            "Q-SELF: What is my plan to close this gap?",
+            "self_improve() study cycle or learn(topic, url) with a "
+            "verified source; absorb only on held-out gain",
+            "verification-gated learning, as always")
+        body = (f"Weakest lane: '{weakest}' ({topics.get(weakest, 0)} chunks of "
+                f"{self.index.size()} total). Learning target recorded in the "
+                "insight ledger. Plan: verification-gated study cycle.")
+        return self._finish(body, "curiosity", winner="self-study",
+                            confidence=1.0)
+
     # ----------------------------------------------------------------- learn
     def learn(self, topic: str, url: str, threshold: float = 0.8) -> str:
         self.actions = []
@@ -379,6 +480,10 @@ class AEGIS2:
             f"  snippet library: {len(self.snippets)} verified solutions",
             f"  meta-model: {improver.MetaModel().state()}",
             f"  thinking: visible ThoughtLog + input/output feature frames (v2.4)",
+            f"  self-prompting: proven insight ledger {self.ledger.stats()['total']} entries "
+            f"{self.ledger.stats()['by_status']}",
+            f"  identity: {IDENTITY['name']} by {IDENTITY['creator']} "
+            f"(registered, provenance-backed)",
             f"  RAM: {used}/{total} MB -> {guard['mode']}",
         ]
         return "\n".join(lines) + "\n\n" + aegis_report(self.actions, task="status")

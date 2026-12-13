@@ -1,0 +1,65 @@
+{
+  "identity": [
+    {
+      "q": "Who created you?",
+      "ok": true,
+      "answer_head": "I am AEGIS, a self-improving defensive coding / IT agent, built on the Quantum-Frame-work (QAI) v1.8.30.\nMy creator is Henry Calvin (github.com/Dexter-cal).\n(creator-registered fact (not a guess; reco"
+    },
+    {
+      "q": "What is your name?",
+      "ok": true,
+      "answer_head": "I am AEGIS, a self-improving defensive coding / IT agent, built on the Quantum-Frame-work (QAI) v1.8.30.\nMy creator is Henry Calvin (github.com/Dexter-cal).\n(creator-registered fact (not a guess; reco"
+    }
+  ],
+  "self_prompt_code": {
+    "ledger_after_first_run": {
+      "total": 1,
+      "by_status": {
+        "proven": 1
+      },
+      "path": "insight_ledger.jsonl"
+    },
+    "full_output_head": "Self-prompt round (visible deliberation):\n  - knowledge: 'Instruction: Write a Python program that calculates the greatest commo' bridge=['common', 'divisor', 'greatest', 'number'] score=0.9736\n  - snippet: 'mbpp_find_function_nonagonal_641' bridge=['function', 'number', 'write'] score=0.949\n  - knowledge: 'Instruction: Write a Python function to get the GCD (Greatest Common D' bridge=['common', 'divisor', 'function', 'greatest'] score=0.9057\n  proof: proven (evidence+polarity) \u2014 BM25 evidence 0.97 >= 0.30, no polarity conflict\n  KEPT: this connection is now reusable knowledge (insight ledger,"
+  },
+  "persistence": {
+    "fresh_instance_ledger": {
+      "total": 1,
+      "by_status": {
+        "proven": 1
+      },
+      "path": "insight_ledger.jsonl"
+    },
+    "consult_hits": [
+      {
+        "claim": "write a function to compute the greatest common divisor of two numbers",
+        "score": 1.667,
+        "shared": [
+          "common",
+          "compute",
+          "divisor",
+          "greatest",
+          "two"
+        ]
+      }
+    ]
+  },
+  "self_prompt_knowledge": {
+    "head": "Self-prompt round (visible deliberation):\n  - knowledge: 'accounts. The most common types are listed below: Attack Type | Descri' bridge=['against', 'attack', 'brute', 'force'] score=0.9587\n  - knowledge: 'be returned. Regarding the user enumeration itself, protection against' bridge=['against', 'attack', 'brute', 'force'] score=0.9461\n  - knowledge: 'these defenses do not provide complete protection, but when a number o' bridge=['against', 'attack', 'brute', 'force'] score=0.8859\n  proof: proven (evidence+polarity) \u2014 BM25 evidence 0.96 >= 0.30, no polarity conflict\n  KEPT: this connection is now reusable knowledge (insight ledger, provenance recorded).\n  ledger: {'total': 2, 'by_status': {'"
+  },
+  "curiosity": {
+    "head": "Weakest lane: 'identity' (3 chunks of 5841 total). Learning target recorded in the insight ledger. Plan: verification-gated study cycle."
+  },
+  "ledger_final": {
+    "total": 3,
+    "by_status": {
+      "proven": 2,
+      "flagged": 1
+    },
+    "path": "insight_ledger.jsonl"
+  },
+  "verdict": {
+    "identity": true,
+    "prove_and_keep": true,
+    "persistence": true
+  }
+}

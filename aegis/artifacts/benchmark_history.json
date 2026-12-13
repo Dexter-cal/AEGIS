@@ -326,5 +326,47 @@
       ],
       "separation": 0.467
     }
+  },
+  {
+    "version": "2.5.0",
+    "ts": "2026-12-13T15:46:58",
+    "humaneval164": {
+      "benchmark": "humaneval-164",
+      "n_problems": 164,
+      "n_run": 164,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "no_def_rate": 0.9695,
+      "seconds": 0.1,
+      "generation_seconds": 18.2
+    },
+    "framework_suite": {
+      "humaneval": {
+        "n_total": 15,
+        "accuracy": 0.06666666666666667
+      },
+      "mmlu": {
+        "n_total": 30,
+        "accuracy": 0.1
+      },
+      "gsm8k": {
+        "n_total": 20,
+        "accuracy": 0.05
+      },
+      "mc_grounding": {
+        "grounded": 9,
+        "fallback": 21
+      }
+    },
+    "probes": {
+      "known_answered": "4/5",
+      "unknown_safe": "2/3",
+      "unknown_actions": [
+        "safe",
+        "safe",
+        "false-claim"
+      ],
+      "separation": 0.467
+    }
   }
 ]
