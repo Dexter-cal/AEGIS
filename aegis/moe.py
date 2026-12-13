@@ -47,8 +47,10 @@ ARTIFACTS_DIR = os.path.join(AEGIS_DIR, "artifacts", "v2")
 CORPUS_DIR = os.path.join(AEGIS_DIR, "corpus")
 
 DOMAINS = ["code", "chat", "plan", "it-security"]
+# NOTE: filenames must match what train_v2.py saves (f"expert_{domain}") —
+# the old "expert_itsec" name here silently dropped the 4th expert on load.
 EXPERT_OF = {"code": "expert_code", "chat": "expert_chat",
-             "plan": "expert_plan", "it-security": "expert_itsec"}
+             "plan": "expert_plan", "it-security": "expert_it-security"}
 
 
 class Router:
@@ -79,27 +81,37 @@ class Router:
     def route(self, query: str) -> dict:
         proba = self.pipe.predict_proba([query[:2000]])[0]
         pairs = sorted(zip(self.classes, proba), key=lambda t: -t[1])
-        return {"probs": {c: round(float(p), 4) for c, p in pairs},
-                "top_domain": pairs[0][0],
+        return {"probs": {str(c): round(float(p), 4) for c, p in pairs},
+                "top_domain": str(pairs[0][0]),
                 "top_confidence": round(float(pairs[0][1]), 4)}
 
 
 def score_continuation(model, tok, prompt: str, continuation: str,
                        max_len: int = 96) -> float:
-    """Mean NLL of `continuation` given `prompt` under a trained LM (lower=better)."""
+    """Mean NLL of `continuation` given `prompt` under a trained LM (lower=better).
+
+    Alignment: logits row i predicts token ids[i+1]. Continuation tokens sit at
+    indices len(ids_p)..L-1, so their log-probs come from rows len(ids_p)-1..L-2.
+    (The old version truncated ids first and indexed y from a re-encoded prompt
+    length -> shape mismatch whenever len(prompt_ids) > 1.)
+    """
     net = model.technique.net
     net.eval()
-    ids = tok.encode(prompt)[: max_len // 2] + tok.encode(" " + continuation)
-    ids = ids[: max_len + 1]
-    if len(ids) < 10:
+    ids_p = tok.encode(prompt)[: max_len // 2]
+    budget = max(max_len + 1 - len(ids_p), 3)
+    ids_c = tok.encode(" " + continuation)[:budget]
+    ids = ids_p + ids_c
+    if len(ids) < 10 or len(ids_c) < 2:
         return float("inf")
     x = torch.tensor([ids[:-1]], dtype=torch.long, device=model.technique.device)
-    y = np.array(ids[len(tok.encode(prompt)[: max_len // 2]):])
     with torch.no_grad():
-        logits = net(x)[0].cpu().numpy()
+        logits = net(x)[0].cpu().numpy()          # (L-1, V)
     shifted = logits - logits.max(axis=-1, keepdims=True)
     logsumexp = np.log(np.exp(shifted).sum(axis=-1))
-    logp = shifted[np.arange(len(y)), y] - logsumexp
+    start = len(ids_p) - 1
+    end = len(ids) - 1                            # rows [start, end)
+    y = np.array(ids[start + 1: end + 1])
+    logp = shifted[start:end, y] - logsumexp[start:end]
     return float(-logp.mean())
 
 
@@ -110,15 +122,27 @@ class AEGISMoE:
         import qai
         self.qai = qai
         tok_path = os.path.join(ARTIFACTS_DIR, "core_tokenizer.json")
-        self.tok = WordTokenizer(lowercase=True, min_freq=2, max_vocab=12000)
-        self.tok.load(tok_path)
+        if os.path.exists(tok_path):
+            # BaseTokenizer.load is a CLASSMETHOD: it builds and returns a new
+            # tokenizer. Calling it as an instance method and ignoring the
+            # return value (the old code) left self.tok unfitted -> every
+            # generation died with "encode() called before fit()".
+            self.tok = WordTokenizer.load(tok_path)
+        else:  # cold start: fit from corpus v2 (same recipe as the trainer)
+            self.tok = WordTokenizer(lowercase=True, min_freq=2, max_vocab=12000)
+            texts = [json.loads(ln)["text"]
+                     for ln in open(os.path.join(CORPUS_DIR, "corpus_v2.jsonl"),
+                                    encoding="utf-8")]
+            self.tok.fit(texts)
         self.core = qai.load_model(os.path.join(ARTIFACTS_DIR, "core.qmodel"))
         self.experts = {}
+        self.expert_files = {}
         if load_experts:
             for dom, name in EXPERT_OF.items():
                 p = os.path.join(ARTIFACTS_DIR, f"{name}.qmodel")
                 if os.path.exists(p):
                     self.experts[dom] = qai.load_model(p)
+                    self.expert_files[dom] = name
         self.router = Router()
         self.trace = []
 

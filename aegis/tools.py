@@ -35,7 +35,14 @@ def tool_run_code(code: str, tests: list = None, timeout: float = 10.0) -> dict:
     test_results = []
     if tests:
         for assertion in tests:
-            combined = code + "\n\nassert " + str(assertion)
+            expr = str(assertion).strip()
+            # Accept both contracts: bare expressions ("gcd(48, 18) == 6")
+            # and full assert statements ("assert gcd(48, 18) == 6").
+            # The old code blindly prepended "assert " -> "assert assert ..."
+            # SyntaxError for HumanEval-style tests.
+            if expr.startswith("assert "):
+                expr = expr[len("assert "):].strip()
+            combined = code + "\n\nassert " + expr
             r = qai.security.sandbox_run(combined, timeout=float(timeout))
             ok = (r.get("error") is None and (r.get("exit_code", 1) == 0))
             test_results.append({"assertion": str(assertion)[:120],
