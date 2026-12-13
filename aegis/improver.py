@@ -293,15 +293,23 @@ def improve_code_library(snippets: dict, max_templates: int = 12) -> dict:
     import subprocess, tempfile
     from tools import tool_run_code
 
+    # generic words that pollute template matching — never store them
+    GENERIC = {"write", "python", "function", "given", "find", "program",
+               "returns", "return", "using", "test", "tests", "that", "this",
+               "with", "from", "which", "should", "https", "geeksforgeeks"}
+
     added, tested = [], 0
     seen = 0
     try:
         for batch in stream_dataset("google-research-datasets/mbpp", config="sanitized",
-                                    split="train", batch_size=20, max_samples=260):
+                                    split="train", batch_size=20, max_samples=900):
             for s in batch["batch"]:
                 seen += 1
                 code = str(s.get("code", "")).strip()
                 tests = [t for t in (s.get("test_list") or []) if isinstance(t, str)]
+                # MBPP test_list items already start with "assert " —
+                # tool_run_code prepends its own "assert ", so strip it here
+                tests = [t[7:] if t.strip().startswith("assert ") else t for t in tests]
                 prompt = str(s.get("prompt", ""))
                 if not code or not tests or len(code) > 600 or len(tests) < 2:
                     continue
@@ -310,7 +318,8 @@ def improve_code_library(snippets: dict, max_templates: int = 12) -> dict:
                 if not run.get("all_tests_passed"):
                     continue
                 # second gate: can it solve a held-out phrasing? (prompt keywords)
-                kws = sorted(set(re.findall(r"[a-z]{4,}", prompt.lower())))[:6]
+                kws = [w for w in sorted(set(re.findall(r"[a-z]{3,}", prompt.lower())))
+                       if w not in GENERIC][:8]
                 name = "mbpp_" + "_".join(kws[:3]) + f"_{s.get('task_id','x')}"
                 if name in snippets:
                     continue

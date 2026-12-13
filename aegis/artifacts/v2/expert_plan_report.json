@@ -1,0 +1,25 @@
+{
+  "model": "expert_plan",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 5,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v2",
+  "vocab_size": 12004,
+  "docs": 569,
+  "chars": 298380,
+  "train_seconds": 54.7,
+  "heldout_perplexity": 2593.47,
+  "heldout_avg_nll": 7.8608,
+  "generations": {
+    "Problem: Natalia sold clips to 48 of her friends in April": "problem: natalia sold clips to 48 of her friends in april of 3 she she total $ 4? $ so: / of = 12 of",
+    "Goal: deploy a web service with HTTPS": "goal: deploy a web service with https are that / 5 = in are of $ to 8 final - the * of"
+  },
+  "framework": "QAI 1.8.30"
+}

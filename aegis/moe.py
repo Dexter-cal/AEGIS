@@ -165,12 +165,12 @@ class AEGISMoE:
         for dom in DOMAINS:
             weights[dom] = r["probs"].get(dom, 0.0)
         scores = {}
+        NAME_TO_DOMAIN = {v: k for k, v in EXPERT_OF.items()}   # expert_code -> code
         for name, out in candidates.items():
             if not out or out.startswith("[generation error"):
                 scores[name] = float("inf")
                 continue
-            dom = "it-security" if name == "core" else name
-            dom = name if name in DOMAINS else dom
+            dom = NAME_TO_DOMAIN.get(name, "it-security")
             # weighted NLL under the two most probable domains
             top2 = [d for d, _ in sorted(weights.items(), key=lambda t: -t[1])[:2]]
             nlls = []
@@ -216,8 +216,8 @@ class AEGISMoE:
             winner = passed[0] if passed else ("expert_code" if verdicts.get("expert_code") is not None else "core")
             self._log("test-verifier", f"verdicts={verdicts}, winner={winner}")
         else:
-            winner = "expert_code" if r["probs"].get("code", 0) >= 0.5 else \
-                max(r["probs"], key=r["probs"].get)
+            # no tests: router decides between the two candidate keys
+            winner = "expert_code" if r["probs"].get("code", 0) >= 0.5 else "core"
             self._log("router-only", f"no tests given; winner={winner}")
         return {"answer": outs[winner], "winner": winner, "router": r,
                 "candidates": {k: v[:160] for k, v in outs.items()},

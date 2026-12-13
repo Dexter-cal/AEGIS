@@ -1,0 +1,31 @@
+{
+  "version": "2.3.0",
+  "packaged_at": "2026-12-13T09:08:05",
+  "bundle": "/home/z/my-project/aegis/releases/aegis_v2.3.0.qmodel",
+  "bundle_mb": 22.1,
+  "unbundled_workdir": "/home/z/my-project/aegis",
+  "v2_artifacts": [
+    "contradiction_report_v2.json",
+    "core.qmodel",
+    "core_report.json",
+    "core_tokenizer.json",
+    "expert_chat.qmodel",
+    "expert_chat_report.json",
+    "expert_chat_tokenizer.json",
+    "expert_code.qmodel",
+    "expert_code_report.json",
+    "expert_code_tokenizer.json",
+    "expert_it-security.qmodel",
+    "expert_it-security_report.json",
+    "expert_it-security_tokenizer.json",
+    "expert_plan.qmodel",
+    "expert_plan_report.json",
+    "expert_plan_tokenizer.json",
+    "improver_history.jsonl",
+    "improver_sweep_v2.json",
+    "snippet_library.json",
+    "study_offsets.json",
+    "train_v2_summary.json"
+  ],
+  "sign_key_hint": "HMAC-SHA256, key held by the builder (not committed)"
+}

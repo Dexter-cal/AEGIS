@@ -1,0 +1,27 @@
+{
+  "model": "core",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 192,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 5,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v2",
+  "vocab_size": 12004,
+  "docs": 3197,
+  "chars": 2371418,
+  "train_seconds": 667.9,
+  "heldout_perplexity": 283.03,
+  "heldout_avg_nll": 5.6456,
+  "generations": {
+    "sql injection is": "sql injection is: - - - -. - - - - - - - - - -",
+    "a firewall filters": "a firewall filters with the first path is as a single time, they has a given object from",
+    "Instruction: write a function that adds two numbers": "instruction: write a function that adds two numbers in python. input: def( n): # calculate the first the",
+    "USER: how do I keep my passwords safe": "user: how do i keep my passwords safe to your.\". i can see all on a list of and"
+  },
+  "framework": "QAI 1.8.30"
+}

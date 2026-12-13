@@ -1,0 +1,25 @@
+{
+  "model": "expert_code",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 5,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v2",
+  "vocab_size": 12004,
+  "docs": 1963,
+  "chars": 967705,
+  "train_seconds": 191.5,
+  "heldout_perplexity": 1037.64,
+  "heldout_avg_nll": 6.9447,
+  "generations": {
+    "Task: write a python function to reverse a string": "task: write a python function to reverse a string for in a - - the list of the list in python solution: import result",
+    "Instruction: create a function that checks if a number is even": "instruction: create a function that checks if a number is even in the'): the a - / /],.\" a\""
+  },
+  "framework": "QAI 1.8.30"
+}

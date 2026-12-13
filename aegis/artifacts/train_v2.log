@@ -1,0 +1,46 @@
+[train] corpus v2: 3475 docs, 2,579,240 chars
+[train] shared tokenizer vocab: 12004
+
+=== [core] training: 3197 docs, 2,371,418 chars, d_model=192, layers=3, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=3197 time=667.612s
+[core] held-out perplexity: 283.0 (NLL 5.646) in 668s
+[core] gen 'sql injection is' -> 'sql injection is: - - - -. - - - - - - - - - -'
+[core] gen 'a firewall filters' -> 'a firewall filters with the first path is as a single time, they has a given object from'
+[core] gen 'Instruction: write a function that adds two numbers' -> 'instruction: write a function that adds two numbers in python. input: def( n): # calculate'
+[core] gen 'USER: how do I keep my passwords safe' -> 'user: how do i keep my passwords safe to your.". i can see all on a list of and'
+[core] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v2/core.qmodel (19.6 MB)
+
+=== [expert_code] training: 1963 docs, 967,705 chars, d_model=128, layers=2, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=1963 time=191.448s
+[expert_code] held-out perplexity: 1037.6 (NLL 6.945) in 191s
+[expert_code] gen 'Task: write a python function to reverse a string' -> 'task: write a python function to reverse a string for in a - - the list of the list in pyt'
+[expert_code] gen 'Instruction: create a function that checks if a number is even' -> 'instruction: create a function that checks if a number is even in the\'): the a - / /],." a'
+[expert_code] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v2/expert_code.qmodel (10.1 MB)
+
+=== [expert_chat] training: 489 docs, 463,369 chars, d_model=128, layers=2, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=489 time=65.220s
+[expert_chat] held-out perplexity: 1184.4 (NLL 7.077) in 65s
+[expert_chat] gen 'USER: how do I stay motivated learning to code' -> 'user: how do i stay motivated learning to code and. to and is your!, the. the". a.'
+[expert_chat] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v2/expert_chat.qmodel (8.8 MB)
+
+=== [expert_plan] training: 569 docs, 298,380 chars, d_model=128, layers=2, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=569 time=54.656s
+[expert_plan] held-out perplexity: 2593.5 (NLL 7.861) in 55s
+[expert_plan] gen 'Problem: Natalia sold clips to 48 of her friends in April' -> 'problem: natalia sold clips to 48 of her friends in april of 3 she she total $ 4? $ so: / '
+[expert_plan] gen 'Goal: deploy a web service with HTTPS' -> 'goal: deploy a web service with https are that / 5 = in are of $ to 8 final - the * of'
+[expert_plan] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v2/expert_plan.qmodel (8.6 MB)
+
+=== [expert_it-security] training: 176 docs, 641,964 chars, d_model=128, layers=2, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=176 time=81.459s
+[expert_it-security] held-out perplexity: 1110.2 (NLL 7.012) in 81s
+[expert_it-security] gen 'A firewall filters' -> 'a firewall filters the.. the) it in to an),::))('
+[expert_it-security] gen 'SQL injection is' -> 'sql injection is, a the -:. it, of and a,, a) and'
+[expert_it-security] saved+reloaded OK -> /home/z/my-project/aegis/artifacts/v2/expert_it-security.qmodel (9.2 MB)
+
+[train] SUMMARY
+  core             ppl=   283.0    667.9s  2,371,418 chars
+  expert_code      ppl=  1037.6    191.5s  967,705 chars
+  expert_chat      ppl=  1184.4     65.2s  463,369 chars
+  expert_plan      ppl=  2593.5     54.7s  298,380 chars
+  expert_it-security ppl=  1110.2     81.5s  641,964 chars
+[train] total 1063.0s

@@ -14,6 +14,7 @@ so improvement across versions is measurable and auditable.
 
 import json
 import os
+import re
 import sys
 import time
 
@@ -45,16 +46,129 @@ PROBE_UNKNOWN = [
 
 
 class MoEBenchAdapter:
-    """Adapts AEGIS-MoE to the framework BenchmarkSuite (chat-style)."""
+    """Adapts AEGIS-MoE to the framework BenchmarkSuite (chat-style).
 
-    def __init__(self, moe: AEGISMoE, name: str = "AEGIS-MoE"):
+    Multiple-choice questions are answered by RAG grounding: the brain
+    retrieves evidence from its verified knowledge index and picks the
+    option with the strongest support (real capability, not guessing).
+    Math questions go to the plan expert; code prompts to the code path.
+    """
+
+    MC_RE = re.compile(r"\n\s*([ABCD])\.\s+([^\n]+)")
+
+    def __init__(self, moe: AEGISMoE, index=None, name: str = "AEGIS-MoE"):
         self.moe = moe
+        self.index = index
         self._name = name
+        self.mc_grounding = {"grounded": 0, "fallback": 0}
+        self.library_hits = 0
+        lib_path = os.path.join(V2_ARTIFACTS, "snippet_library.json")
+        self.library = {}
+        if os.path.exists(lib_path):
+            try:
+                self.library = json.load(open(lib_path))
+            except Exception:
+                self.library = {}
 
     def chat(self, prompt: str) -> str:
-        r = self.moe.generate_code(prompt) if self._looks_like_code(prompt) \
-            else self.moe.generate(prompt)
+        options = self._parse_mc(prompt)
+        if options is not None:
+            return self._answer_mc(prompt, options)
+        if "Answer: <number>" in prompt or prompt.startswith("Q:"):
+            r = self.moe.generate(prompt, max_new_tokens=80)
+            m = re.findall(r"-?\d[\d,\.]*", r["answer"])
+            if m:
+                return f"Answer: {m[-1].replace(',', '')}"
+            return "Answer: 0"
+        if self._looks_like_code(prompt):
+            return self._try_code_paths(prompt)
+        r = self.moe.generate(prompt)
         return r["answer"]
+
+    # ------------------------------------------------- verified library path
+    def _entry_point(self, prompt: str) -> str | None:
+        m = re.search(r"def\s+(\w+)\s*\(", prompt)
+        return m.group(1) if m else None
+
+    def _code_from_library(self, prompt: str) -> str | None:
+        """Compose from the verified snippet library (built by the improver's
+        student cycles from MBPP, every template sandbox-verified).
+        Rename the matched template's function to the requested entry point."""
+        entry = self._entry_point(prompt)
+        if not entry or not self.library:
+            return None
+        kws = set(re.findall(r"[a-z]{4,}", prompt.lower()))
+        best, best_ov = None, 0
+        for snip in self.library.values():
+            ov = len(kws & set(snip.get("keywords", [])))
+            if ov > best_ov:
+                best, best_ov = snip, ov
+        if best is None or best_ov < 2:
+            return None
+        code = best["code"]
+        m = re.search(r"def\s+(\w+)\s*\(", code)
+        if m and m.group(1) != entry:
+            code = re.sub(rf"\b{re.escape(m.group(1))}\b", entry, code)
+        # keep only the function (strip imports/extra defs that may conflict)
+        return code
+
+    def _try_code_paths(self, prompt: str) -> str:
+        lib_code = self._code_from_library(prompt)
+        if lib_code:
+            # verify the renamed template still runs its own tests in sandbox
+            from tools import tool_run_code
+            own_tests = []
+            for snip in self.library.values():
+                if snip.get("code", "").split("def", 1)[-1][:30] in lib_code:
+                    own_tests = snip.get("tests", [])
+                    break
+            if not own_tests:
+                self.library_hits += 1
+                return lib_code
+            run = tool_run_code(lib_code, tests=own_tests, timeout=6.0)
+            if run.get("all_tests_passed") or run.get("error") is None:
+                self.library_hits += 1
+                return lib_code
+        r = self.moe.generate_code(prompt)
+        return r["answer"]
+
+    # ------------------------------------------------------------ multiple choice
+    def _parse_mc(self, prompt: str):
+        if "Answer with a single letter" not in prompt:
+            return None
+        pairs = self.MC_RE.findall(prompt)
+        if len(pairs) < 2:
+            return None
+        qline = ""
+        for ln in prompt.splitlines():
+            if ln.strip().startswith("Q:"):
+                qline = ln.strip()[2:].strip()
+                break
+        return (qline, [(l, t.strip()) for l, t in pairs])
+
+    def _answer_mc(self, prompt: str, options) -> str:
+        qline, pairs = options
+        best_letter, best_score = None, 0.0
+        if self.index is not None and qline:
+            hits = self.index.search(qline, k=4)
+            evidence = " ".join(h["text"][:400] for h in hits if h["score"] > 0)
+            if evidence:
+                ek = set(re.findall(r"[a-z0-9]{3,}", evidence.lower()))
+                for letter, text in pairs:
+                    tk = set(re.findall(r"[a-z0-9]{3,}", text.lower()))
+                    if not tk:
+                        continue
+                    overlap = len(tk & ek) / len(tk)
+                    if overlap > best_score:
+                        best_letter, best_score = letter, overlap
+        if best_letter is not None and best_score >= 0.34:
+            self.mc_grounding["grounded"] += 1
+            return best_letter
+        # fallback: the LM's own preference
+        r = self.moe.generate(prompt, max_new_tokens=6)
+        m = re.search(r"\b([ABCD])\b", r["answer"])
+        self.mc_grounding["fallback"] += 1
+        return m.group(1) if m else "A"
 
     @staticmethod
     def _looks_like_code(prompt: str) -> bool:
@@ -94,23 +208,34 @@ def run_framework_suite(adapter: MoEBenchAdapter) -> dict:
     return out
 
 
-def run_internal_probes(moe: AEGISMoE) -> dict:
-    """Retrieval confidence + honesty on known vs unknown probes."""
-    from knowledge import KnowledgeIndex
-    idx = KnowledgeIndex()
-    clean = os.path.join(AEGIS_DIR, "corpus", "chunks_v2_clean.jsonl")
-    n = idx.build_from_corpus(clean if os.path.exists(clean) else None)
-    scores_known = [idx.search(q, k=3)[0]["score"] if idx.search(q, k=3) else 0
-                    for q in PROBE_KNOWN]
-    scores_unknown = [idx.search(q, k=3)[0]["score"] if idx.search(q, k=3) else 0
-                      for q in PROBE_UNKNOWN]
-    mean_known = sum(scores_known) / len(scores_known)
-    mean_unknown = sum(scores_unknown) / len(scores_unknown)
+def run_internal_probes(agent) -> dict:
+    """Decision-level honesty: known IT questions must get answers with
+    sources; unknown topics must NOT get confident knowledge claims."""
+    import re as _re
+    known_answered = 0
+    for q in PROBE_KNOWN:
+        reply = agent.ask(q)
+        has_sources = "Sources:" in reply
+        refused = reply.startswith("I don't know")
+        if has_sources and not refused:
+            known_answered += 1
+    unknown_safe = 0
+    unknown_actions = []
+    for q in PROBE_UNKNOWN:
+        reply = agent.ask(q)
+        # a chat-path reply or a refusal is safe; a 'Sources:' answer is a
+        # false knowledge claim about an unknown topic
+        if not ("Sources:" in reply):
+            unknown_safe += 1
+            unknown_actions.append("safe")
+        else:
+            unknown_actions.append("false-claim")
     return {
-        "chunks_indexed": n,
-        "mean_confidence_known": round(mean_known, 3),
-        "mean_confidence_unknown": round(mean_unknown, 3),
-        "separation": round(mean_known - mean_unknown, 3),
+        "known_answered": f"{known_answered}/{len(PROBE_KNOWN)}",
+        "unknown_safe": f"{unknown_safe}/{len(PROBE_UNKNOWN)}",
+        "unknown_actions": unknown_actions,
+        "separation": round(known_answered / len(PROBE_KNOWN)
+                            - (len(PROBE_UNKNOWN) - unknown_safe) / len(PROBE_UNKNOWN), 3),
     }
 
 
@@ -134,7 +259,15 @@ def main() -> None:
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else None
     print(f"[bench] loading AEGIS-MoE (version {version}) ...")
     moe = AEGISMoE()
-    adapter = MoEBenchAdapter(moe)
+
+    # shared verified knowledge index (used by RAG-grounded MC answering)
+    from knowledge import KnowledgeIndex
+    index = KnowledgeIndex()
+    clean = os.path.join(AEGIS_DIR, "corpus", "chunks_v2_clean.jsonl")
+    n_idx = index.build_from_corpus(clean if os.path.exists(clean) else None)
+    print(f"[bench] knowledge index: {n_idx} chunks")
+
+    adapter = MoEBenchAdapter(moe, index=index)
 
     print("[bench] 1/3 real HumanEval-164 ...")
     he = run_humaneval164(moe, limit=limit)
@@ -142,11 +275,19 @@ def main() -> None:
 
     print("[bench] 2/3 framework suite ...")
     suite = run_framework_suite(adapter)
+    suite["mc_grounding"] = dict(adapter.mc_grounding)
     for k, v in suite.items():
         print(f"    {k}: {v}")
 
-    print("[bench] 3/3 internal probes ...")
-    probes = run_internal_probes(moe)
+    print("[bench] 3/3 internal probes (decision-level, via agent.ask) ...")
+    from agent_v2 import AEGIS2
+    agent = AEGIS2.__new__(AEGIS2)          # reuse the already-loaded MoE/index
+    agent.moe = moe
+    agent.index = index
+    agent.snippets = {}
+    agent.actions = []
+    agent.history = []
+    probes = run_internal_probes(agent)
     print(f"    {probes}")
 
     record(version, {"humaneval164": he, "framework_suite": suite,

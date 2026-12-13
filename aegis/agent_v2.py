@@ -75,11 +75,11 @@ class AEGIS2:
         self._log("retrieve", f"{self.index.size()} chunks",
                   f"best={best:.2f} conf={conf}")
 
-        if dom == "chat" and conf < 0.45:
-            # conversational: chat expert answers, honesty gate not needed
+        if dom == "chat":
+            # conversational: chat expert answers; NO knowledge claims
             gen = self.moe.generate(question, max_new_tokens=48)
             self._log("moe_generate", f"expert={gen['winner']}", "chat answer")
-            body = gen["answer"].strip()
+            body = gen["answer"].strip() or "I don't know what to say to that yet."
             return body + "\n\n" + aegis_report(self.actions, task=question)
 
         decision = aegis_honesty(conf, answer, question)
