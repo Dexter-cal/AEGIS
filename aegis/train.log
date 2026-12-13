@@ -1,0 +1,13 @@
+[train] corpus: 369 docs, 729,522 chars
+[train] tokenizer vocab: 4976
+[train] training causal LM (d_model=192, layers=3, epochs=10) ...
+[qai] Training complete. technique=transformer n_samples=333 time=464.915s
+[train] done in 464.9s
+[eval] held-out perplexity: 66.7 (avg NLL 4.201 over 36 unseen docs)
+[gen] 'sql injection is' -> 'sql injection is a example, but is a request and also provide the: meth: ~ re. sslcontext'
+[gen] 'the best way to store passwords' -> 'the best way to store passwords by the server based. - http - ensure that will be used in the event. -'
+[gen] 'a firewall filters' -> 'a filters: the: socket.:::: exc: ~ testcase. info. testcase'
+[done] tokenizer saved -> /home/z/my-project/aegis/artifacts/aegis_tokenizer.json
+[done] model saved -> /home/z/my-project/aegis/artifacts/aegis_core_model.qmodel
+[done] report -> /home/z/my-project/aegis/artifacts/''
+[done] total 470.3s

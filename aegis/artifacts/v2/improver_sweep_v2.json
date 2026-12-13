@@ -1,0 +1,45 @@
+{
+  "code": {
+    "absorbed": false,
+    "gain": -0.4231,
+    "ppl_before": 181.05,
+    "ppl_after": 257.64,
+    "log": [
+      "meta-model heuristic-prior: P(gain)=0.61",
+      "streamed 400 new docs (offset advanced)",
+      "ppl 181.0 -> 257.6 (gain -0.423)",
+      "gate FAILED (needs >=1% ppl gain) -> weights discarded"
+    ],
+    "seconds": 153.5
+  },
+  "chat": {
+    "absorbed": true,
+    "gain": 0.217,
+    "ppl_before": 1746.99,
+    "ppl_after": 1367.96,
+    "log": [
+      "meta-model heuristic-prior: P(gain)=0.60",
+      "streamed 364 new docs (offset advanced)",
+      "ppl 1747.0 -> 1368.0 (gain +0.217)",
+      "gate PASSED -> new weights absorbed"
+    ],
+    "seconds": 75.1
+  },
+  "plan": {
+    "absorbed": true,
+    "gain": 0.0937,
+    "ppl_before": 2149.53,
+    "ppl_after": 1948.03,
+    "log": [
+      "meta-model heuristic-prior: P(gain)=0.60",
+      "streamed 400 new docs (offset advanced)",
+      "ppl 2149.5 -> 1948.0 (gain +0.094)",
+      "gate PASSED -> new weights absorbed"
+    ],
+    "seconds": 60.3
+  },
+  "it-security": {
+    "absorbed": false,
+    "reason": "no fresh data available"
+  }
+}

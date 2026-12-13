@@ -1,0 +1,25 @@
+{
+  "model": "expert_it-security",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 5,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v2",
+  "vocab_size": 12004,
+  "docs": 176,
+  "chars": 641964,
+  "train_seconds": 81.5,
+  "heldout_perplexity": 1110.23,
+  "heldout_avg_nll": 7.0123,
+  "generations": {
+    "A firewall filters": "a firewall filters the.. the) it in to an),::))(",
+    "SQL injection is": "sql injection is, a the -:. it, of and a,, a) and"
+  },
+  "framework": "QAI 1.8.30"
+}

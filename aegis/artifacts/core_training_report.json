@@ -1,0 +1,21 @@
+{
+  "model": "AEGIS-1 language core",
+  "technique": "transformer causal_lm",
+  "config": {
+    "d_model": 192,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 30,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000)",
+  "vocab_size": 4976,
+  "corpus_docs": 369,
+  "corpus_chars": 729522,
+  "train_seconds": 464.9,
+  "heldout_perplexity": 66.73,
+  "heldout_avg_nll": 4.2007,
+  "framework": "QAI 1.8.30"
+}
