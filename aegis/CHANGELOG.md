@@ -13,6 +13,7 @@ All notable changes. Full per-version scores live in
 | 2.2.1 | 0.000 | 0.000 | 0.100 | 0.000 | +0.467 | 75 verified MBPP templates; generic-keyword pollution found |
 | 2.2.2 | 0.000 | 0.000 | 0.100 | 0.000 | +0.467 | 183 verified templates (keywords cleaned) |
 | 2.3.0 | 0.000 | **0.067** | 0.100 | 0.000 | +0.467 | 8 classic CS templates (gcd, longest, primes...) — first real suite pass |
+| 2.4.0-r | — | — | — | — | +0.467 | research round: 42-dataset verified catalog, framework feature audit, ConsciousLoop design (no behavior change) |
 | 2.4.0 | see note | live agent passes gcd + add | 0.100 | 0.000 | +0.467 | 3 regressions fixed via direct model assessment; ThoughtLog + I/O features |
 
 ## [2.4.0] — 2026-12-13
@@ -53,6 +54,27 @@ regressions that no benchmark run had caught — all fixed:
   **ABSORBED: held-out perplexity 1368 -> 1082 (-20.9%)**; plan cycle
   rejected (1948 -> 1963, no gain, weights discarded). Meta-model rows 4->7.
   Absorbed chat expert verified on disk + in a live chat probe.
+
+## [Research round] — 2026-12-13 (no behavior change)
+
+- `research/data_catalog.json` — 252 candidate datasets discovered live on
+  the HF Hub across 10 domains (code errors/bugs, SWE, IT ops, CS,
+  networking, cybersecurity, books, chat, reasoning, misconceptions).
+- `research/shortlist.json` — 42 shortlisted datasets verified one-by-one
+  against the HF API with license + gate status.
+- `research/DATASETS.md` — curated catalog with roles, licenses, gated-access
+  notes, non-HF primary sources (Gutenberg, NVD CVE API, MITRE ATT&CK STIX,
+  OWASP CheatSheets, Stack Exchange dumps) and the proposed v2.5 data mix.
+- `research/FRAMEWORK_FEATURES.md` — docs deep-read: found the native
+  `model.input()` / `model.output()` / `io_summary()` accessors + chainable
+  `ModelOutput`, `qai.reasoning` (ChainOfThought/SelfConsistency/BestOfN/
+  BudgetForcing/StepVerifier/trainable ProcessRewardModel), `qai.mind`
+  (QuantumMind think/dream/self_diagnose, CodeAgent.evolve_code),
+  DPO/GRPO trainers, retrieval-memory conflict detection at add time,
+  active-learning queue, train_until_target, EMA/SWA training enhancements.
+- `research/DESIGN_PROPOSALS.md` — ConsciousLoop (visible self-questioning:
+  understand → propose → mix → decide → prove), framework I/O binding,
+  idea-mixing with per-lane proof obligations, ranked feature backlog.
 
 ## [2.3.0] — 2026-12-13
 

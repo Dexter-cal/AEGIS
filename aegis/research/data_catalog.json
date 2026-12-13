@@ -1,0 +1,3772 @@
+{
+  "generated": "2026-12-13 10:26:59",
+  "authenticated": false,
+  "note": "metadata only, nothing downloaded; verified live against huggingface.co API",
+  "datasets": [
+    {
+      "id": "Salesforce/wikitext",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 3879502,
+      "likes": 761,
+      "gated": false,
+      "lastModified": "2024-01-04T16:49:18.000Z",
+      "license": [
+        "cc-by-sa-3.0",
+        "gfdl"
+      ],
+      "size_hint": null
+    },
+    {
+      "id": "cais/mmlu",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 1008451,
+      "likes": 808,
+      "gated": false,
+      "lastModified": "2024-03-08T20:36:26.000Z",
+      "license": [
+        "mit"
+      ],
+      "size_hint": null
+    },
+    {
+      "id": "HuggingFaceFW/fineweb-edu",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb",
+        "known-list"
+      ],
+      "downloads": 637787,
+      "likes": 1425,
+      "gated": false,
+      "lastModified": "2025-07-11T20:16:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "anisoleai/fineweb-tokenized",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 637243,
+      "likes": 22,
+      "gated": false,
+      "lastModified": "2026-05-29T12:35:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "applied-ai-018/pretraining_v1-omega_books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 614697,
+      "likes": 12,
+      "gated": false,
+      "lastModified": "2024-08-05T19:01:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "wikimedia/wikipedia",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 490565,
+      "likes": 1713,
+      "gated": false,
+      "lastModified": "2024-01-09T09:40:51.000Z",
+      "license": [
+        "cc-by-sa-3.0",
+        "gfdl"
+      ],
+      "size_hint": null
+    },
+    {
+      "id": "google-research-datasets/mbpp",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 481755,
+      "likes": 254,
+      "gated": false,
+      "lastModified": "2024-01-04T14:26:37.000Z",
+      "license": [
+        "cc-by-4.0"
+      ],
+      "size_hint": null
+    },
+    {
+      "id": "HuggingFaceFW/fineweb",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 462877,
+      "likes": 3707,
+      "gated": false,
+      "lastModified": "2025-07-11T20:16:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "TIGER-Lab/MMLU-Pro",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 349686,
+      "likes": 581,
+      "gated": false,
+      "lastModified": "2026-05-02T06:26:05.000Z",
+      "license": "mit",
+      "size_hint": null
+    },
+    {
+      "id": "HuggingFaceFW/fineweb-2",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 335766,
+      "likes": 962,
+      "gated": false,
+      "lastModified": "2025-10-27T18:32:07.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "openai/openai_humaneval",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 328404,
+      "likes": 407,
+      "gated": false,
+      "lastModified": "2024-01-04T16:08:05.000Z",
+      "license": [
+        "mit"
+      ],
+      "size_hint": null
+    },
+    {
+      "id": "Helsinki-NLP/fineweb-edu-translated",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 245503,
+      "likes": 9,
+      "gated": false,
+      "lastModified": "2026-04-22T12:12:47.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "epfml/FineWeb-HQ",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 201222,
+      "likes": 17,
+      "gated": false,
+      "lastModified": "2025-09-30T10:12:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "princeton-nlp/SWE-bench_Verified",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "known-list",
+        "swe-bench"
+      ],
+      "downloads": 186733,
+      "likes": 362,
+      "gated": false,
+      "lastModified": "2025-02-18T23:48:55.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Vyber07/cyber-security",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 160401,
+      "likes": 3234,
+      "gated": "auto",
+      "lastModified": "2026-08-31T17:57:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CS26/Computer-Science",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 126755,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-11-30T17:18:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "HuggingFaceH4/ultrachat_200k",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 116845,
+      "likes": 803,
+      "gated": false,
+      "lastModified": "2024-10-16T11:52:27.000Z",
+      "license": "mit",
+      "size_hint": null
+    },
+    {
+      "id": "SWE-bench/SWE-bench_Verified",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "swe-bench"
+      ],
+      "downloads": 114135,
+      "likes": 195,
+      "gated": false,
+      "lastModified": "2026-08-16T04:23:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Mingyi-Hong/fineweb350B-gpt2",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 97351,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-08-13T09:56:48.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "IFM/Code-Reasoning",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 88641,
+      "likes": 81,
+      "gated": false,
+      "lastModified": "2026-09-02T07:01:01.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Beifengdo/Electronic-Books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 86460,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-22T03:25:49.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "IFM/Math-Reasoning",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 79736,
+      "likes": 40,
+      "gated": false,
+      "lastModified": "2026-09-02T07:01:02.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Qdrant/FineWeb-10B",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "fineweb"
+      ],
+      "downloads": 75635,
+      "likes": 25,
+      "gated": false,
+      "lastModified": "2026-09-19T02:00:52.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ibarbelo/sales-conversations-sample",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 58292,
+      "likes": 1,
+      "gated": "manual",
+      "lastModified": "2026-12-08T20:54:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "MohamedRashad/arabic-books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 56759,
+      "likes": 5,
+      "gated": false,
+      "lastModified": "2024-11-28T17:47:50.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SWE-bench/SWE-smith",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "swe-bench"
+      ],
+      "downloads": 52807,
+      "likes": 62,
+      "gated": false,
+      "lastModified": "2025-12-14T19:30:19.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "simplescaling/s1K-1.1",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 46390,
+      "likes": 157,
+      "gated": false,
+      "lastModified": "2025-02-27T18:09:26.000Z",
+      "license": "mit",
+      "size_hint": null
+    },
+    {
+      "id": "princeton-nlp/SWE-bench_Lite",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "known-list",
+        "swe-bench"
+      ],
+      "downloads": 44305,
+      "likes": 73,
+      "gated": false,
+      "lastModified": "2025-03-03T05:29:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SWE-bench/SWE-bench_Multilingual",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "swe-bench"
+      ],
+      "downloads": 41776,
+      "likes": 23,
+      "gated": false,
+      "lastModified": "2026-08-17T00:45:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SWE-bench/SWE-smith-trajectories",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "swe-bench"
+      ],
+      "downloads": 40650,
+      "likes": 83,
+      "gated": false,
+      "lastModified": "2025-07-19T01:18:16.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "sedthh/gutenberg_english",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 39396,
+      "likes": 41,
+      "gated": false,
+      "lastModified": "2023-03-17T09:50:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "HuggingFaceH4/no_robots",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 39339,
+      "likes": 599,
+      "gated": false,
+      "lastModified": "2024-04-18T08:40:39.000Z",
+      "license": "cc-by-nc-4.0",
+      "size_hint": null
+    },
+    {
+      "id": "klieret/swe-bench-dummy-test-dataset",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "swe-bench"
+      ],
+      "downloads": 37983,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-07-01T18:35:40.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "m-a-p/CodeFeedback-Filtered-Instruction",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 33794,
+      "likes": 215,
+      "gated": false,
+      "lastModified": "2024-02-26T09:25:26.000Z",
+      "license": "apache-2.0",
+      "size_hint": null
+    },
+    {
+      "id": "SWE-bench/SWE-bench_Lite",
+      "domains": [
+        "software_engineering"
+      ],
+      "matched_terms": [
+        "swe-bench"
+      ],
+      "downloads": 33108,
+      "likes": 35,
+      "gated": false,
+      "lastModified": "2026-08-16T04:19:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "wanglab/BioReasonCell-ReasoningData",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 32933,
+      "likes": 4,
+      "gated": "manual",
+      "lastModified": "2026-11-23T00:56:18.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "manu/project_gutenberg",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 30184,
+      "likes": 78,
+      "gated": false,
+      "lastModified": "2023-09-07T15:33:32.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "princeton-nlp/SWE-bench",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 27403,
+      "likes": 150,
+      "gated": false,
+      "lastModified": "2025-03-03T05:28:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "fka/awesome-chatgpt-prompts",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 26809,
+      "likes": 9892,
+      "gated": false,
+      "lastModified": "2026-11-30T03:15:29.000Z",
+      "license": "cc0-1.0",
+      "size_hint": null
+    },
+    {
+      "id": "ise-uiuc/Magicoder-Evol-Instruct-110K",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 25791,
+      "likes": 194,
+      "gated": false,
+      "lastModified": "2023-12-28T03:23:17.000Z",
+      "license": "apache-2.0",
+      "size_hint": null
+    },
+    {
+      "id": "FreedomIntelligence/medical-o1-reasoning-SFT",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 25106,
+      "likes": 1192,
+      "gated": false,
+      "lastModified": "2025-04-22T15:11:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "teknium/OpenHermes-2.5",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 24636,
+      "likes": 899,
+      "gated": false,
+      "lastModified": "2024-04-15T08:18:12.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "hozifa1/islamic_books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 22492,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-09-05T23:08:59.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "hozifa1/noor-platform-books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 22381,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-14T02:00:00.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "institutional/institutional-books-hl",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 22040,
+      "likes": 306,
+      "gated": "auto",
+      "lastModified": "2026-08-19T20:10:57.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "demystifying-interleave-visual-reasoning/result",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 20044,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-12-13T10:25:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Ever2after/3d-spatial-reasoning-1",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 17803,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-10-27T02:05:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "witfoo/precinct6-cybersecurity",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 17240,
+      "likes": 69,
+      "gated": false,
+      "lastModified": "2026-09-22T10:50:16.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Ever2after/3d-spatial-reasoning-2",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 16230,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-05-11T07:17:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "unileon-robotics/malware-samples",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 15724,
+      "likes": 8,
+      "gated": false,
+      "lastModified": "2026-08-13T14:11:05.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LANA-CyberSecurity/organized-pretrain-cyber-640k",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 15653,
+      "likes": 2,
+      "gated": "manual",
+      "lastModified": "2026-11-28T08:38:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LANA-CyberSecurity/cvefixes",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 15350,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-11-28T22:44:11.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "chcaa/kb-books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 15161,
+      "likes": 5,
+      "gated": false,
+      "lastModified": "2026-10-30T10:03:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LANA-CyberSecurity/redsage-cfw",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 15159,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-11-29T00:27:27.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "multimodal-reasoning-lab/Zebra-CoT",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "reasoning"
+      ],
+      "downloads": 14288,
+      "likes": 73,
+      "gated": false,
+      "lastModified": "2026-01-30T22:59:20.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LANA-CyberSecurity/re-code-o0-x64",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 13282,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-11-28T14:33:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LANA-CyberSecurity/morefixes",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 12608,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-11-28T21:38:13.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "common-pile/project_gutenberg",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 11910,
+      "likes": 7,
+      "gated": false,
+      "lastModified": "2025-06-06T03:59:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "witfoo/precinct6-cybersecurity-100m",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "cybersecurity"
+      ],
+      "downloads": 11592,
+      "likes": 7,
+      "gated": false,
+      "lastModified": "2026-09-22T11:33:16.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Helsinki-NLP/opus_books",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "books"
+      ],
+      "downloads": 9400,
+      "likes": 104,
+      "gated": false,
+      "lastModified": "2024-03-29T16:50:29.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "basis-ai/basis-conversations-1500",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 8558,
+      "likes": 94,
+      "gated": "manual",
+      "lastModified": "2026-09-23T17:00:19.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "common-pile/project_gutenberg_filtered",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 8407,
+      "likes": 8,
+      "gated": false,
+      "lastModified": "2025-06-06T03:59:35.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "archit11/complete-conversations-dataset",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 7536,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-12-01T09:45:59.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ciscoriordan/open-greek-corpus-annotations",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 6967,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-02T16:49:00.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "whitney-ai/code-review-rl",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 6762,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-10T23:19:24.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "bookcorpus/bookcorpus",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 6422,
+      "likes": 366,
+      "gated": false,
+      "lastModified": "2024-05-03T13:48:33.000Z",
+      "license": [
+        "unknown"
+      ],
+      "size_hint": null
+    },
+    {
+      "id": "langswap/dialogs-ru-emotional-conversations",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 6284,
+      "likes": 177,
+      "gated": false,
+      "lastModified": "2026-12-03T09:18:32.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Eurong2/storydream-illustrated-stories",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 6271,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-08-28T17:35:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-thoughts/OpenThoughts2-1M",
+      "domains": [],
+      "matched_terms": [
+        "known-list"
+      ],
+      "downloads": 5205,
+      "likes": 153,
+      "gated": false,
+      "lastModified": "2025-06-05T16:27:27.000Z",
+      "license": "apache-2.0",
+      "size_hint": null
+    },
+    {
+      "id": "demelin/moral_stories",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 5185,
+      "likes": 38,
+      "gated": false,
+      "lastModified": "2022-07-17T15:29:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Trendyol/Trendyol-Cybersecurity-Instruction-Tuning-Dataset",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 5037,
+      "likes": 182,
+      "gated": false,
+      "lastModified": "2025-07-30T13:08:11.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "pranay5255/smart-contract-vulnerability-benchmarks",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 4491,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-24T16:10:17.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "nisten/opus5-5-doctor-patient-conversations-all-human-diseases",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 4323,
+      "likes": 285,
+      "gated": false,
+      "lastModified": "2026-09-27T16:02:46.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SaylorTwift/the_pile_books3_minus_gutenberg",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 4042,
+      "likes": 15,
+      "gated": false,
+      "lastModified": "2023-03-03T19:46:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "zhagaramlabs/tamil-conversational-speech",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 3893,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-11-03T09:58:59.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "HuggingFaceTB/everyday-conversations-llama3.1-2k",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 3785,
+      "likes": 150,
+      "gated": false,
+      "lastModified": "2025-01-29T23:16:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-llm-leaderboard/Triangle104__Pans_Gutenbergum_V0.2-details",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 3747,
+      "likes": 0,
+      "gated": "auto",
+      "lastModified": "2025-02-13T16:44:44.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "lmsys/chatbot_arena_conversations",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "conversation"
+      ],
+      "downloads": 3718,
+      "likes": 516,
+      "gated": "auto",
+      "lastModified": "2023-09-30T01:04:44.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Thcrull/win-exe-malware-analysis",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 3543,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-02T20:33:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Darito/spanish_spear_phishing",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 3166,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2024-12-30T01:31:05.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "vidore/vidore_v3_computer_science",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 3146,
+      "likes": 6,
+      "gated": false,
+      "lastModified": "2026-01-15T07:49:20.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ChristophSchuhmann/1-sentence-level-gutenberg-en_arxiv_pubmed_soda",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 3129,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2023-04-30T09:30:25.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CyberNative/Code_Vulnerability_Security_DPO",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 3069,
+      "likes": 185,
+      "gated": false,
+      "lastModified": "2026-11-27T03:17:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "multimodal-reasoning-lab/Graph-Algorithms",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 2774,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-07-08T23:43:29.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mecha-org/linux-command-dataset",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 2720,
+      "likes": 16,
+      "gated": false,
+      "lastModified": "2025-08-13T16:32:40.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "the-malware-files/pentimento-core",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 2683,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-25T11:10:15.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "zefang-liu/phishing-email-dataset",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 2644,
+      "likes": 42,
+      "gated": false,
+      "lastModified": "2024-01-17T23:48:20.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "AnchorSR/ErrorAnalysis",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 2388,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-10T08:30:50.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "jescy525/cypher-malware-research-cc-by-nc",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 2369,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-05-23T19:14:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "shresthsamyak/phishing-website-screenshots",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 2185,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-17T06:35:16.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "argilla/gutenberg_spacy-ner",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "gutenberg"
+      ],
+      "downloads": 2005,
+      "likes": 4,
+      "gated": false,
+      "lastModified": "2023-06-28T06:34:37.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "unileon-robotics/community-malware-samples",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 1932,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2026-12-12T15:32:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "gpm123/phishing-website-screenshots",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 1905,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-08-28T16:33:38.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Alvaro2812/malware-tfg",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 1893,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-11T13:07:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "tasksource/it-support-tickets",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 1889,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-23T15:56:17.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "PhucInAI/code-review-comment-generation",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 1835,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-10T23:44:44.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "DataoceanAI/University-level_Mathematics_Physics_Chemistry_Computer_Science_Reasoning_Corpus",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 1759,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-04-03T10:37:24.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "vidore/vidore_v3_computer_science_mteb_format",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 1759,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-11-05T17:25:14.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "danielrosehill/Linux-Admin-Sentences",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1731,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-09T15:20:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mjbommar/linux-cve-dossiers",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1644,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2026-04-22T00:20:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ealvaradob/phishing-dataset",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 1507,
+      "likes": 65,
+      "gated": false,
+      "lastModified": "2024-01-31T07:00:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "tmskss/linux-man-pages-tldr-summarized",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1393,
+      "likes": 12,
+      "gated": false,
+      "lastModified": "2023-08-29T13:36:33.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "cw1521/ember2018-malware",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 1368,
+      "likes": 11,
+      "gated": false,
+      "lastModified": "2024-08-29T14:30:28.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "collyer12/opensora-planning-h5p5",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 1334,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-10-20T02:16:13.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Romit2004/LinuxCommands",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1294,
+      "likes": 31,
+      "gated": false,
+      "lastModified": "2024-03-22T13:37:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "missvector/linux-commands",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1237,
+      "likes": 86,
+      "gated": false,
+      "lastModified": "2026-01-12T17:56:30.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 1228,
+      "likes": 13,
+      "gated": false,
+      "lastModified": "2025-08-25T02:45:18.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CIRCL/vulnerability-scores",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 1200,
+      "likes": 12,
+      "gated": false,
+      "lastModified": "2026-12-08T09:39:13.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "hfpengmi0041/cl-planning",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 1167,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-10T13:49:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "wza/roc_stories",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 1163,
+      "likes": 6,
+      "gated": false,
+      "lastModified": "2022-05-03T06:19:34.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Beifengdo/Unix-Linux-Operating-Systems",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1154,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-25T17:00:35.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "storagestuffnobody/stories-semantic-long",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 1122,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-28T10:27:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "nanote/algebra_misconceptions",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 1117,
+      "likes": 6,
+      "gated": false,
+      "lastModified": "2024-12-09T18:45:54.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "BanglishRev/bangla-english-and-code-mixed-ecommerce-review-dataset",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 1115,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2024-12-18T05:44:34.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ronantakizawa/github-codereview",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 1102,
+      "likes": 66,
+      "gated": false,
+      "lastModified": "2026-03-10T00:59:34.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "anonymouslinuxarena/linuxarena-public",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "linux"
+      ],
+      "downloads": 1095,
+      "likes": 4,
+      "gated": false,
+      "lastModified": "2026-11-17T18:41:50.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "notrichardren/misconceptions_tf",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 1080,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2023-06-28T12:58:13.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "emirsoyturk/ethereum-vulnerability-dataset",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 1067,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2024-02-29T17:30:45.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mourinhan/malware-project-data",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "malware"
+      ],
+      "downloads": 1051,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-24T03:20:28.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "detain/literotica-stories",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 1042,
+      "likes": 5,
+      "gated": false,
+      "lastModified": "2024-11-02T09:57:32.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CodeReclaimers/spar-planning-temporal-manifolds-activations",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 1003,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-01T13:48:39.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "pirocheto/phishing-url",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 985,
+      "likes": 14,
+      "gated": false,
+      "lastModified": "2024-02-25T13:53:18.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SciReason/SciLM-Instruction_Tuning",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 919,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2025-09-26T07:35:36.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Eedi/Eedi-Misconceptions-Graph",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 835,
+      "likes": 13,
+      "gated": false,
+      "lastModified": "2026-11-03T15:48:39.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ssbuild/alaca_chain-of-thought",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 805,
+      "likes": 5,
+      "gated": false,
+      "lastModified": "2023-07-09T06:08:39.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "openaudit/code-review-sycophancy",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 788,
+      "likes": 0,
+      "gated": "auto",
+      "lastModified": "2026-11-21T02:29:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SabaPivot/KMMLU-Summarized-Chain_of_Thought",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 738,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2024-12-28T16:12:37.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "reactive-labs/operations-planning",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 727,
+      "likes": 37,
+      "gated": false,
+      "lastModified": "2026-12-10T21:56:35.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Chat-stories/Chat-stories",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 720,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-07T10:11:55.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "kdcyberdude/cosmopedia_stories_wikihow_filtered_shards_en",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 718,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2024-04-02T09:35:15.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "BoltzmachineQ/brain-instruction-tuning",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 703,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2025-07-15T06:41:19.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ChongkaiGao/planning_extra",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 702,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-29T00:06:09.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CIRCL/vulnerability-cwe-patch",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 670,
+      "likes": 6,
+      "gated": false,
+      "lastModified": "2026-07-13T09:29:36.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ShuaiYang03/VLA_Instruction_Tuning",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 664,
+      "likes": 4,
+      "gated": false,
+      "lastModified": "2025-09-11T13:14:40.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "psymon/Tiny-Ko-Stories",
+      "domains": [
+        "books_longtext"
+      ],
+      "matched_terms": [
+        "stories"
+      ],
+      "downloads": 658,
+      "likes": 6,
+      "gated": false,
+      "lastModified": "2026-06-13T17:17:28.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "introvoyz041/tesseract_planning",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 655,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-02T04:31:25.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "puyang2025/seven-phishing-email-datasets",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 649,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-01-15T01:21:20.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "marx90/fhevm-vulnerability-dataset",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 648,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-05-13T06:29:38.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "nyuuzyou/phishing-snapshots",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "phishing"
+      ],
+      "downloads": 618,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2026-03-12T02:03:38.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "rmems/code-review-preference-pairs",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 592,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-21T07:47:57.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CyberNative/Code_Vulnerability_Security_DPO_v2",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 590,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-18T15:23:28.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "fasterinnerlooper/codereviewer",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 557,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2024-03-13T17:44:13.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LANA-CyberSecurity/circl-vulnerability",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "vulnerability"
+      ],
+      "downloads": 546,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-11-28T06:07:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Vikhrmodels/tool-plannings-v0.2",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 510,
+      "likes": 21,
+      "gated": false,
+      "lastModified": "2025-04-08T13:11:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "yfan1997/room-layout-planning-curated-v1",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "planning"
+      ],
+      "downloads": 509,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-22T23:57:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "emgena/deepseek_r1_self_correction_rollback_guard_teaser",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 501,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-25T07:11:14.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "yannelli/js-ts-code-review-decisions",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code review"
+      ],
+      "downloads": 492,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2026-10-19T15:46:28.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "netop/Telco-Troubleshooting-Agentic-Challenge",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 480,
+      "likes": 25,
+      "gated": "manual",
+      "lastModified": "2026-05-20T09:57:25.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "instruction-tuning-sd/cartoonization",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 459,
+      "likes": 21,
+      "gated": false,
+      "lastModified": "2023-05-11T15:16:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ndavidson/sat-math-chain-of-thought",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 458,
+      "likes": 10,
+      "gated": false,
+      "lastModified": "2024-09-26T05:54:49.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "JudyStar/cisco-mod-sync",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 429,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-30T06:16:05.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-misconceptions/miscon-data",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 419,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-07T09:34:14.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "iamplus/Instruction_Tuning",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 415,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2023-05-22T09:13:04.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mattwesney/General_Inquiry_Thinking-Chain-Of-Thought",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 414,
+      "likes": 12,
+      "gated": "auto",
+      "lastModified": "2026-11-07T13:05:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "vovantuan/Fractal_Chain-Of-Thought",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 411,
+      "likes": 2,
+      "gated": "manual",
+      "lastModified": "2026-05-01T18:00:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mbzuai-ugrip-statement-tuning/sib200_instruction",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "instruction tuning"
+      ],
+      "downloads": 400,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-01-19T09:16:49.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "HumynLabs/Handwritten-Computer-Science-Notes-Dataset",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 389,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2025-10-23T06:03:20.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "TheMrguiller/Qwen3-30B-A3B-Instruct-2507-FP8_detoxificability_annotation_error_analysis",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 360,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-02-07T17:36:22.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Hebrish/Self-Correction-Sentences",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 337,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-25T15:17:28.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SP109/sysadmin-Kali",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "sysadmin"
+      ],
+      "downloads": 331,
+      "likes": 1,
+      "gated": "auto",
+      "lastModified": "2026-12-09T11:45:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/synthetic-misconceptions-conversations",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 315,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-01T18:43:19.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "chips4/vidore_v3_computer_science_english_multi-hop_Infographic",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 278,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-02-09T17:24:04.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/glm52-datagen-r11-38-stack-pytest-large-v2-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 266,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-07-28T02:07:25.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "gabrieljimenez/epfl-computer-science-mcqa",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 265,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-06-10T18:46:42.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "chips4/vidore_v3_computer_science_english_multi-hop",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "computer science"
+      ],
+      "downloads": 258,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-02-09T17:08:00.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ameau01/synthetic-it-support-tickets",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 243,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-15T04:13:32.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "DineshAI/repro-accelerating-regression-tasks-with-quantum-algorithms-traces",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 236,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-31T15:00:40.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SalutefaceAAC/chain-of-thought-reasoning-traces",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 223,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2026-10-30T19:10:54.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "sbussiso/synthetic-self-correction-and-thinking-samples",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 213,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-08-19T21:51:03.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "vovantuan/BrigeV2_Chain-Of-Thought",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 192,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-05-01T18:03:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/glm52-datagen-r11-82-stack-php-large-v6-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 189,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-08-15T22:48:14.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ciscoriordan/open-greek-corpus-annotation-exports",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 186,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-08-01T02:19:18.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Beifengdo/Data-Structures",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 180,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-25T17:10:46.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "indikamk/misconceptions",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 174,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2023-05-30T11:07:40.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/exp_rpt_stack-pytest-large-qwen3.5-122b-131k-opencode-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 156,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-07T16:51:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "benjaminmacklin/IT_Support_V2",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 155,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2025-12-09T07:49:37.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "LabARSS/MMLU-Pro-chain-of-thought-entropy",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "chain of thought"
+      ],
+      "downloads": 155,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-05-26T19:21:50.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "RegalFire/Scientific-Code-Troubleshooting",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 145,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-01T16:21:44.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "cisco-ai/model-provenance-kit",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 144,
+      "likes": 4,
+      "gated": false,
+      "lastModified": "2026-10-30T21:15:47.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "stindardlogic/code-debugging-sft-50k",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code debugging"
+      ],
+      "downloads": 139,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-01T19:41:17.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "pyToshka/network-intrusion-detection",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 132,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-09-23T03:56:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "zhiqiulin/camerabench_error_analysis",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 124,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-05-14T08:51:24.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/stack-pytest-v2-qwen3.5-122b-32k-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 123,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-24T14:14:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "broadinstitute/Domain_Identification_Algorithms_Comparison_Data",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 121,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-06T16:28:05.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/exp_rpt_stack-pytest-v2-qwen3.5-122b-131k-opencode-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 116,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-07T13:48:45.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/exp_rpt_stack-junit-v6-qwen3.5-122b-131k-opencode-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 115,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-06T12:08:03.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "healthcare-biomedical-ai/Migraine-Acute-Treatment-Plan-Correction-and-Self-Correction-Trajectory-Dataset",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 113,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-13T11:11:04.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Neura-parse/advanced-quantum-algorithms",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 112,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-07-07T10:29:39.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "dvilasuero/ag_news_error_analysis",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 106,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2021-12-29T17:23:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Pabloler21/repro-a-tight-theory-of-error-feedback-algorithms-in-distributed-optimization-traces",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 97,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-22T19:24:17.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "colearnlab/misconception-detection",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 97,
+      "likes": 0,
+      "gated": "auto",
+      "lastModified": "2026-10-21T07:41:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "jingxiwei/hypothesis-ledger-selfcorrection",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 94,
+      "likes": 1,
+      "gated": "auto",
+      "lastModified": "2026-08-03T13:10:02.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Beifengdo/Data-Structures-Labs",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 92,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-25T17:11:18.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "MeneerJohn/synthetic-it-support-tickets",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 91,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-10-14T15:22:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/exp_rpt_stack-junit-v6-minimax-m27-131k-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 90,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-04T02:52:13.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ZennyKenny/ru_virtual_assistant_chatgpt_distill",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 89,
+      "likes": 4,
+      "gated": false,
+      "lastModified": "2025-04-01T08:02:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "open-athena/stack-bash-v3-qwen3.5-122b-32k-traces",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "stack trace"
+      ],
+      "downloads": 86,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-22T10:04:49.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "w1z4rd3k/it-support-l1-ticket-classification",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 86,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-18T06:53:58.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ciscoriordan/grapho-data",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 86,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-04T00:18:58.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SabaPivot/repro-a-sketch-and-project-analysis-of-subsampled-natural-gradient-algorithms-traces",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 85,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-23T07:54:18.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "cisco-ai/pii-scanner-dataset",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 84,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-11T16:56:46.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "UmerSajid/IT-Troubleshooting-Dataset",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 79,
+      "likes": 4,
+      "gated": false,
+      "lastModified": "2026-09-14T05:12:59.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "emgena/ssh_ed25519_host_key_algorithms_guard_teaser",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 77,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-07T07:14:33.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "aimosprite/question_labels_common_mistakes",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "common mistakes"
+      ],
+      "downloads": 75,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-03T11:54:33.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "referencesource/cnsa-2-0-algorithms-and-deadlines",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "algorithms"
+      ],
+      "downloads": 71,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-13T07:59:30.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "guldasta/Math_misconception",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "misconception"
+      ],
+      "downloads": 69,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-05-31T17:14:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Anurag1734/cuda-error-resolution-analysis",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 69,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-08-06T09:16:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "crazycog/linux-sysadmin-qa-askhole",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "sysadmin"
+      ],
+      "downloads": 68,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2025-12-28T20:20:38.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ciscoriordan/tonos-data",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 68,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-03T18:37:30.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ndavidson/processed_cisco_sft_phi-3",
+      "domains": [
+        "networking"
+      ],
+      "matched_terms": [
+        "cisco"
+      ],
+      "downloads": 65,
+      "likes": 3,
+      "gated": false,
+      "lastModified": "2024-05-15T02:07:46.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "MrBinit/network-intrusion-detection",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 65,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2025-07-24T15:52:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CBERX/ru-linux-sysadmin-dialogues",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "sysadmin"
+      ],
+      "downloads": 64,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-14T05:12:08.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "smangrul/code-chat-assistant-v1",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 63,
+      "likes": 27,
+      "gated": false,
+      "lastModified": "2023-07-27T10:51:50.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "smangrul/assistant_chatbot_dataset",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 63,
+      "likes": 5,
+      "gated": false,
+      "lastModified": "2023-11-17T14:46:33.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "orbitmlresearch/self-correction-training-data",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 59,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-10T20:14:46.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "interneuronai/it_support_ticket_classification_pegasus_dataset",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 56,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2024-05-10T13:38:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "schneiderkamplab/dfm8-synthetic-code-debugging",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code debugging"
+      ],
+      "downloads": 54,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-11T17:10:14.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "benjaminmacklin/IT_Support",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 50,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2025-11-24T08:23:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mmkocak/turkish-modem-troubleshooting",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 50,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-13T13:16:06.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "SuraviAkhter/Network-Intrusion-Detection-Data",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 50,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-19T15:48:33.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "mesolitica/Malaysian-Multiturn-Chat-Assistant",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 50,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-07-07T02:08:17.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "HYUKI5/tasksource__it-support-tickets",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "IT support"
+      ],
+      "downloads": 48,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-12T07:25:57.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ckkissane/pile-chat-format-with-assistant-qwen1.5-0.5b-chat",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 48,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2024-10-12T01:31:42.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "introvoyz041/ChatGPT_Chemistry_Assistant",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 46,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-07-16T11:03:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "knowledge-education-research-datasets/Virtual-Lab-Troubleshooting-Evidence-Based-QA-Dataset",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 45,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-10T02:06:27.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "knowledge-education-research-datasets/Japanese-Learner-Error-Analysis-and-Evidence-Based-Q-A-Dataset",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 45,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-02T02:48:59.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "dmeldrum6/Code_Debugging_QA",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code debugging"
+      ],
+      "downloads": 43,
+      "likes": 1,
+      "gated": false,
+      "lastModified": "2026-03-29T19:46:47.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "MachineEX007/network-intrusion-detection",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 42,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-05-07T18:14:53.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ClarusC64/clinical-iatrogenic-self-correction-breakdown-analysis-v0.2",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 40,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-03-18T15:58:06.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "ParamTh/llm-error-analysis",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 39,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-03-01T20:04:32.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "myselfrew/llama31_8b_math_new_prompt_filtered_no_self_correction_sft",
+      "domains": [
+        "reasoning_planning"
+      ],
+      "matched_terms": [
+        "self correction"
+      ],
+      "downloads": 37,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2024-12-18T06:55:26.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "knowledge-education-research-datasets/French-Learner-Error-Analysis-and-Evidence-Based-Q-A-Dataset",
+      "domains": [
+        "misconceptions_mistakes"
+      ],
+      "matched_terms": [
+        "error analysis"
+      ],
+      "downloads": 37,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-12-10T01:56:36.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Asad1616/network-intrusion-detection",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 36,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-01T06:47:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Law007/Network-Intrusion-Detection-System",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 35,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-11-03T12:35:38.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Data-Gouv-ML/equipements-sociaux-et-medico-sociaux-actifs-des-structures-finess-t-actms-finess",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 31,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-14T20:27:10.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "CreitinGameplays/small-chat-assistant-for-bloom",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 28,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2024-04-17T21:31:02.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Mohamed77777777777777777777777777/network-topology-troubleshooting-dataset",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 27,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-26T08:11:56.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Sanjana7787/Network-Intrusion-Detection-System",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 27,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-02-23T15:06:44.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "JulianAT/SynthUI-Code-Chat-Assistant-v1",
+      "domains": [
+        "dialogue_chat"
+      ],
+      "matched_terms": [
+        "assistant chat"
+      ],
+      "downloads": 26,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2024-10-06T16:28:21.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Safawat/electrical_troubleshooting_data",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 25,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2024-05-01T05:14:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "french-open-data/actvites-de-soins-autorisees-et-mises-en-oeuvre-au-sein-des-structures-finess-t-actsoins-finess",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 24,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-11-21T21:49:42.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "crazycog/linux-sysadmin-qa-askhole-v1",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "sysadmin"
+      ],
+      "downloads": 23,
+      "likes": 2,
+      "gated": false,
+      "lastModified": "2025-12-30T06:20:54.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "alban12/telco-troubleshooting-traces",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "troubleshooting"
+      ],
+      "downloads": 21,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-04-28T03:35:32.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "french-open-data/equipements-et-materiels-lourds-mis-en-oeuvre-au-sein-des-structures-finess-t-eml-finess",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 21,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-11-21T21:49:43.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Shoriful025/network_intrusion_detection_logs",
+      "domains": [
+        "cybersecurity"
+      ],
+      "matched_terms": [
+        "network intrusion detection"
+      ],
+      "downloads": 21,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-01-04T06:40:05.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "alucent/mirror-Code_Debugging_QA",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code debugging"
+      ],
+      "downloads": 20,
+      "likes": 0,
+      "gated": "manual",
+      "lastModified": "2026-07-21T02:51:41.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "crazycog/linux-sysadmin-qa-askhole-v1-formatted",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "sysadmin"
+      ],
+      "downloads": 19,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-01-17T02:34:45.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Data-Gouv-ML/repertoire-national-des-structures-de-recherche-historique-annuel",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 18,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-14T21:01:31.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "french-open-data/activites-sanitaires-autorisees-et-mises-en-uvre-au-sein-des-structures-finess-t-actsan-finess",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 16,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2025-11-21T21:00:29.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "Data-Gouv-ML/accessibilite-potentielle-localisee-apl-aux-structures-medico-sociales-destinees-aux-personnes-a",
+      "domains": [
+        "computer_science"
+      ],
+      "matched_terms": [
+        "data structures"
+      ],
+      "downloads": 16,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-06-14T20:02:42.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "kalaiarasan27/Code_Debugging_QA",
+      "domains": [
+        "code_bugs_errors"
+      ],
+      "matched_terms": [
+        "code debugging"
+      ],
+      "downloads": 15,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-09-01T10:24:40.000Z",
+      "license": null,
+      "size_hint": null
+    },
+    {
+      "id": "PropensityLabs/SysAdmin-power-seeking",
+      "domains": [
+        "it_ops"
+      ],
+      "matched_terms": [
+        "sysadmin"
+      ],
+      "downloads": 14,
+      "likes": 0,
+      "gated": false,
+      "lastModified": "2026-05-06T17:46:39.000Z",
+      "license": null,
+      "size_hint": null
+    }
+  ]
+}

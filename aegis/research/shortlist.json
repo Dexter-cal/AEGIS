@@ -1,0 +1,532 @@
+{
+  "generated": "2026-12-13 10:28:18",
+  "datasets": {
+    "ise-uiuc/Magicoder-Evol-Instruct-110K": {
+      "domain": "code",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 25791,
+      "likes": 194,
+      "lastModified": "2023-12-28T03:23:17.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "m-a-p/CodeFeedback-Filtered-Instruction": {
+      "domain": "code",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 33794,
+      "likes": 215,
+      "lastModified": "2024-02-26T09:25:26.000Z",
+      "tasks": [
+        "question-answering"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "google-research-datasets/mbpp": {
+      "domain": "code",
+      "license": [
+        "cc-by-4.0"
+      ],
+      "gated": false,
+      "downloads": 481755,
+      "likes": 254,
+      "lastModified": "2024-01-04T14:26:37.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "openai/openai_humaneval": {
+      "domain": "code",
+      "license": [
+        "mit"
+      ],
+      "gated": false,
+      "downloads": 328404,
+      "likes": 407,
+      "lastModified": "2024-01-04T16:08:05.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "SWE-bench/SWE-bench_Lite": {
+      "domain": "code",
+      "license": null,
+      "gated": false,
+      "downloads": 33108,
+      "likes": 35,
+      "lastModified": "2026-08-16T04:19:26.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "SWE-bench/SWE-smith": {
+      "domain": "code",
+      "license": "mit",
+      "gated": false,
+      "downloads": 52807,
+      "likes": 62,
+      "lastModified": "2025-12-14T19:30:19.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "SWE-bench/SWE-smith-trajectories": {
+      "domain": "code",
+      "license": "mit",
+      "gated": false,
+      "downloads": 40650,
+      "likes": 83,
+      "lastModified": "2025-07-19T01:18:16.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "whitney-ai/code-review-rl": {
+      "domain": "code",
+      "license": "other",
+      "gated": false,
+      "downloads": 6762,
+      "likes": 0,
+      "lastModified": "2026-11-10T23:19:24.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "rmems/code-review-preference-pairs": {
+      "domain": "code",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 592,
+      "likes": 0,
+      "lastModified": "2026-11-21T07:47:57.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "open-athena/glm52-datagen-r11-38-stack-pytest-large-v2-traces": {
+      "domain": "code",
+      "license": null,
+      "gated": false,
+      "downloads": 266,
+      "likes": 1,
+      "lastModified": "2026-07-28T02:07:25.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "Vyber07/cyber-security": {
+      "domain": "cybersecurity",
+      "license": "apache-2.0",
+      "gated": "auto",
+      "downloads": 160401,
+      "likes": 3234,
+      "lastModified": "2026-08-31T17:57:10.000Z",
+      "tasks": [
+        "text-generation",
+        "question-answering"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "witfoo/precinct6-cybersecurity": {
+      "domain": "cybersecurity",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 17240,
+      "likes": 69,
+      "lastModified": "2026-09-22T10:50:16.000Z",
+      "tasks": [
+        "text-classification",
+        "graph-ml"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "Trendyol/Trendyol-Cybersecurity-Instruction-Tuning-Dataset": {
+      "domain": "cybersecurity",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 5037,
+      "likes": 182,
+      "lastModified": "2025-07-30T13:08:11.000Z",
+      "tasks": [
+        "text-generation",
+        "question-answering"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "LANA-CyberSecurity/cvefixes": {
+      "domain": "cybersecurity",
+      "license": "other",
+      "gated": "manual",
+      "downloads": 15350,
+      "likes": 0,
+      "lastModified": "2026-11-28T22:44:11.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "LANA-CyberSecurity/morefixes": {
+      "domain": "cybersecurity",
+      "license": "other",
+      "gated": "manual",
+      "downloads": 12608,
+      "likes": 0,
+      "lastModified": "2026-11-28T21:38:13.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "unileon-robotics/malware-samples": {
+      "domain": "cybersecurity",
+      "license": "cc-by-nc-sa-4.0",
+      "gated": false,
+      "downloads": 15724,
+      "likes": 8,
+      "lastModified": "2026-08-13T14:11:05.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "mecha-org/linux-command-dataset": {
+      "domain": "it_ops",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 2720,
+      "likes": 16,
+      "lastModified": "2025-08-13T16:32:40.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "tasksource/it-support-tickets": {
+      "domain": "it_ops",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "downloads": 1889,
+      "likes": 0,
+      "lastModified": "2026-09-23T15:56:17.000Z",
+      "tasks": [
+        "text-classification"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "tmskss/linux-man-pages-tldr-summarized": {
+      "domain": "it_ops",
+      "license": null,
+      "gated": false,
+      "downloads": 1393,
+      "likes": 12,
+      "lastModified": "2023-08-29T13:36:33.000Z",
+      "tasks": [
+        "summarization"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "missvector/linux-commands": {
+      "domain": "it_ops",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 1237,
+      "likes": 86,
+      "lastModified": "2026-01-12T17:56:30.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "CS26/Computer-Science": {
+      "domain": "computer_science",
+      "license": "mit",
+      "gated": false,
+      "downloads": 126755,
+      "likes": 1,
+      "lastModified": "2026-11-30T17:18:21.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "cais/mmlu": {
+      "domain": "computer_science",
+      "license": [
+        "mit"
+      ],
+      "gated": false,
+      "downloads": 1008451,
+      "likes": 808,
+      "lastModified": "2024-03-08T20:36:26.000Z",
+      "tasks": [
+        "question-answering"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "TIGER-Lab/MMLU-Pro": {
+      "domain": "computer_science",
+      "license": "mit",
+      "gated": false,
+      "downloads": 349686,
+      "likes": 581,
+      "lastModified": "2026-05-02T06:26:05.000Z",
+      "tasks": [
+        "question-answering"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "gabrieljimenez/epfl-computer-science-mcqa": {
+      "domain": "computer_science",
+      "license": null,
+      "gated": false,
+      "downloads": 265,
+      "likes": 0,
+      "lastModified": "2025-06-10T18:46:42.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "HuggingFaceFW/fineweb-edu": {
+      "domain": "books_longtext",
+      "license": "odc-by",
+      "gated": false,
+      "downloads": 637787,
+      "likes": 1425,
+      "lastModified": "2025-07-11T20:16:53.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "applied-ai-018/pretraining_v1-omega_books": {
+      "domain": "books_longtext",
+      "license": null,
+      "gated": false,
+      "downloads": 614697,
+      "likes": 12,
+      "lastModified": "2024-08-05T19:01:31.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "Beifengdo/Electronic-Books": {
+      "domain": "books_longtext",
+      "license": null,
+      "gated": false,
+      "downloads": 86460,
+      "likes": 0,
+      "lastModified": "2026-10-22T03:25:49.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "wikimedia/wikipedia": {
+      "domain": "books_longtext",
+      "license": [
+        "cc-by-sa-3.0",
+        "gfdl"
+      ],
+      "gated": false,
+      "downloads": 490565,
+      "likes": 1713,
+      "lastModified": "2024-01-09T09:40:51.000Z",
+      "tasks": [
+        "text-generation",
+        "fill-mask"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "Salesforce/wikitext": {
+      "domain": "books_longtext",
+      "license": [
+        "cc-by-sa-3.0",
+        "gfdl"
+      ],
+      "gated": false,
+      "downloads": 3879502,
+      "likes": 761,
+      "lastModified": "2024-01-04T16:49:18.000Z",
+      "tasks": [
+        "text-generation",
+        "fill-mask"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "bookcorpus/bookcorpus": {
+      "domain": "books_longtext",
+      "license": [
+        "unknown"
+      ],
+      "gated": false,
+      "downloads": 6422,
+      "likes": 366,
+      "lastModified": "2024-05-03T13:48:33.000Z",
+      "tasks": [
+        "text-generation",
+        "fill-mask"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "HuggingFaceTB/everyday-conversations-llama3.1-2k": {
+      "domain": "dialogue_chat",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 3785,
+      "likes": 150,
+      "lastModified": "2025-01-29T23:16:26.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "HuggingFaceH4/no_robots": {
+      "domain": "dialogue_chat",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "downloads": 39339,
+      "likes": 599,
+      "lastModified": "2024-04-18T08:40:39.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "HuggingFaceH4/ultrachat_200k": {
+      "domain": "dialogue_chat",
+      "license": "mit",
+      "gated": false,
+      "downloads": 116845,
+      "likes": 803,
+      "lastModified": "2024-10-16T11:52:27.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "teknium/OpenHermes-2.5": {
+      "domain": "dialogue_chat",
+      "license": null,
+      "gated": false,
+      "downloads": 24636,
+      "likes": 899,
+      "lastModified": "2024-04-15T08:18:12.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "lmsys/chatbot_arena_conversations": {
+      "domain": "dialogue_chat",
+      "license": "cc",
+      "gated": "auto",
+      "downloads": 3718,
+      "likes": 516,
+      "lastModified": "2023-09-30T01:04:44.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "FreedomIntelligence/medical-o1-reasoning-SFT": {
+      "domain": "reasoning_planning",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 25106,
+      "likes": 1192,
+      "lastModified": "2025-04-22T15:11:21.000Z",
+      "tasks": [
+        "question-answering",
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "IFM/Code-Reasoning": {
+      "domain": "reasoning_planning",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 88641,
+      "likes": 81,
+      "lastModified": "2026-09-02T07:01:01.000Z",
+      "tasks": [
+        "text-generation"
+      ],
+      "size_hint": null,
+      "verified": true
+    },
+    "simplescaling/s1K-1.1": {
+      "domain": "reasoning_planning",
+      "license": "mit",
+      "gated": false,
+      "downloads": 46390,
+      "likes": 157,
+      "lastModified": "2025-02-27T18:09:26.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "open-thoughts/OpenThoughts2-1M": {
+      "domain": "reasoning_planning",
+      "license": "apache-2.0",
+      "gated": false,
+      "downloads": 5205,
+      "likes": 153,
+      "lastModified": "2025-06-05T16:27:27.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "Eedi/Eedi-Misconceptions-Graph": {
+      "domain": "misconceptions",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "downloads": 835,
+      "likes": 13,
+      "lastModified": "2026-11-03T15:48:39.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "open-misconceptions/miscon-data": {
+      "domain": "misconceptions",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "downloads": 419,
+      "likes": 0,
+      "lastModified": "2026-09-07T09:34:14.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    },
+    "notrichardren/misconceptions_tf": {
+      "domain": "misconceptions",
+      "license": null,
+      "gated": false,
+      "downloads": 1080,
+      "likes": 0,
+      "lastModified": "2023-06-28T12:58:13.000Z",
+      "tasks": [],
+      "size_hint": null,
+      "verified": true
+    }
+  }
+}
