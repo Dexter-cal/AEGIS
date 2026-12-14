@@ -307,3 +307,17 @@ The self-improvement loop is closed and measurable end-to-end:
 ## [1.0.0] — 2026-12-13
 
 First working agent on QAI 1.8.30 (see git history).
+
+### 2.7.1 queue (found by the live demo + expert tests, 2026-12-14)
+1. `agent.ask()` lets BM25 retrieval intercept math-shaped questions (the
+   Tom's-pencils demo returned retrieved gsm8k CHUNKS with match 1.0 instead
+   of running the plan expert + PROVE). Fix: math-shaped inputs must bypass
+   the extractive path and go to moe.generate (which has the PROVE stage).
+2. Router: bare user tool utterances ("what's the weather in Nairobi? call
+   get_weather") route to chat (47%) — router_data needs bare-utterance
+   tool-use examples, not just SYSTEM-prefixed FC transcripts.
+3. Code expert no-def rate 0.805 on HumanEval-style prompts — add
+   HumanEval-format (bare `def` continuation) docs to the code diet.
+4. GSM8K capacity: plan expert is ~2.8M params; multi-step word problems
+   need a bigger plan expert (d256/4L) or a dedicated arithmetic head —
+   next growth round.
