@@ -1,25 +1,32 @@
 {
   "model": "expert_code",
-  "technique": "transformer causal_lm",
+  "round": "3.1-expert-growth",
   "config": {
-    "d_model": 128,
+    "d_model": 160,
     "n_heads": 4,
-    "n_layers": 2,
+    "n_layers": 3,
     "max_seq_len": 128,
-    "epochs": 4,
+    "epochs": 6,
     "lr": 0.0003,
     "dropout": 0.1
   },
-  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3.1",
   "vocab_size": 12004,
-  "docs": 6394,
-  "chars": 2616754,
-  "train_seconds": 453.3,
-  "heldout_perplexity": 35.67,
-  "heldout_avg_nll": 3.5744,
-  "generations": {
-    "Task: write a python function to reverse a string": "task: write a python function to reverse a string and returns the model of the given number. input(\") # print the data of the list of integers,\"",
-    "Instruction: write a javascript function that checks if a nu": "instruction: write a javascript function that checks if a number is even is an array of a list. input:[ 1, 7, 7, 8, 4, 3, 9,"
+  "params": 2846880,
+  "docs": 6403,
+  "chars": 2614605,
+  "train_seconds": 1043.4,
+  "heldout_perplexity": 22.38,
+  "heldout_avg_nll": 3.1081,
+  "baseline_260_ppl": 35.67,
+  "ppl_delta_pct": 37.3,
+  "tests": {
+    "humaneval_40": {
+      "n": 40,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "no_def_rate": 0.825
+    }
   },
   "framework": "QAI 1.8.30"
 }

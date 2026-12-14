@@ -1,0 +1,47 @@
+[train] corpus v3.1: 23495 docs, 16,345,229 chars
+[train] 2.6.0 backups ensured in /home/z/my-project/aegis/artifacts/v3_260_backup
+[train] fresh tokenizer, vocab 12004
+
+=== [expert_tool-use] 2277 docs, 3,723,520 chars, d_model=160, layers=3, epochs=8 ===
+[qai] Training complete. technique=transformer n_samples=2277 time=1529.802s
+[expert_tool-use] held-out ppl 5.2 (baseline 353.61, delta 98.5%) in 1530s
+[expert_tool-use] tool structure: 0.0
+[expert_tool-use] saved+reloaded OK (19.6 MB)
+
+=== [expert_it-security] 668 docs, 1,013,821 chars, d_model=160, layers=3, epochs=8 ===
+[qai] Training complete. technique=transformer n_samples=668 time=374.465s
+[expert_it-security] held-out ppl 62.5 (baseline 812.87, delta 92.3%) in 374s
+[expert_it-security] saved+reloaded OK (13.6 MB)
+
+=== [expert_chat] 5115 docs, 3,761,408 chars, d_model=192, layers=3, epochs=8 ===
+[qai] Training complete. technique=transformer n_samples=5115 time=1847.010s
+[expert_chat] held-out ppl 88.5 (baseline 260.84, delta 66.1%) in 1847s
+[expert_chat] saved+reloaded OK (21.6 MB)
+
+=== [expert_plan] 7109 docs, 3,959,299 chars, d_model=160, layers=3, epochs=8 ===
+[qai] Training complete. technique=transformer n_samples=7109 time=2006.762s
+[expert_plan] held-out ppl 40.0 (baseline 86.21, delta 53.6%) in 2007s
+[expert_plan] running GSM8K fresh holdout test...
+[expert_plan] GSM8K: {'n': 16, 'correct': 0, 'accuracy': 0.0, 'seconds': 3.1, 'samples': [{'q': "John's neighbor tells him to walk his dog for 1 hour each da", 'expected': '160', 'predicted': '50', 'correct': False}, {'q': 'Holly gets 26 paychecks per year. If she puts $100.00 from e', 'expected': '2756', 'predicted': '100', 'correct': False}, {'q': 'Linda is painting her bedroom. Her bedroom has 4 walls, with', 'expected': '560', 'predicted': '6', 'correct': False}, {'q': 'Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in s', 'expected': '20', 'predicted': '15', 'correct': False}, {'q': 'Elmer has a pond that initially contained 2400 pollywogs, bu', 'expected': '44', 'predicted': '20', 'correct': False}, {'q': 'If the number of dogs in the neighborhood was originally hal', 'expected': '40', 'predicted': '10', 'correct': False}]}
+[expert_plan] saved+reloaded OK (20.1 MB)
+
+=== [expert_code] 6403 docs, 2,614,605 chars, d_model=160, layers=3, epochs=6 ===
+[qai] Training complete. technique=transformer n_samples=6403 time=1203.136s
+[expert_code] held-out ppl 22.6 (baseline 35.67, delta 36.6%) in 1203s
+[expert_code] running HumanEval-40 test...
+Traceback (most recent call last):
+  File "/home/z/my-project/aegis/train_v3_1.py", line 377, in <module>
+    main()
+  File "/home/z/my-project/aegis/train_v3_1.py", line 351, in main
+    r = train_one(name, docs, d_model, n_layers, epochs, tok, hold_docs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/aegis/train_v3_1.py", line 262, in train_one
+    tests["humaneval_40"] = test_humaneval(model, tok)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/aegis/train_v3_1.py", line 210, in test_humaneval
+    passed = sum(1 for r in results if r.get("passed"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/aegis/train_v3_1.py", line 210, in <genexpr>
+    passed = sum(1 for r in results if r.get("passed"))
+                                       ^^^^^
+AttributeError: 'str' object has no attribute 'get'

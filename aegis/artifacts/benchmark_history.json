@@ -629,5 +629,92 @@
       ],
       "separation": 0.6
     }
+  },
+  {
+    "version": "2.7.0",
+    "ts": "2026-12-14T00:09:55",
+    "humaneval164": {
+      "benchmark": "humaneval-164",
+      "n_problems": 164,
+      "n_run": 164,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "no_def_rate": 0.8049,
+      "seconds": 0.4,
+      "generation_seconds": 251.4
+    },
+    "framework_suite": {
+      "humaneval": {
+        "n_total": 15,
+        "accuracy": 0.06666666666666667
+      },
+      "mmlu": {
+        "n_total": 30,
+        "accuracy": 0.1
+      },
+      "gsm8k": {
+        "n_total": 20,
+        "accuracy": 0.0
+      },
+      "mc_grounding": {
+        "grounded": 8,
+        "fallback": 22
+      }
+    },
+    "real_gsm8k_holdout": {
+      "n_total": 20,
+      "n_correct": 0,
+      "accuracy": 0.0,
+      "stream_offset": 7300,
+      "generation_seconds": 15.5,
+      "samples": [
+        {
+          "q": "John's neighbor tells him to walk his dog for 1 hour each day for a to",
+          "expected": 160.0,
+          "predicted": 20.0,
+          "correct": false
+        },
+        {
+          "q": "Holly gets 26 paychecks per year.  If she puts $100.00 from every payc",
+          "expected": 2756.0,
+          "predicted": 40.0,
+          "correct": false
+        },
+        {
+          "q": "Linda is painting her bedroom. Her bedroom has 4 walls, with the room ",
+          "expected": 560.0,
+          "predicted": 2.0,
+          "correct": false
+        },
+        {
+          "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in storage and",
+          "expected": 20.0,
+          "predicted": 30.0,
+          "correct": false
+        },
+        {
+          "q": "Elmer has a pond that initially contained 2400 pollywogs, but these po",
+          "expected": 44.0,
+          "predicted": 10.0,
+          "correct": false
+        },
+        {
+          "q": "If the number of dogs in the neighborhood was originally half the numb",
+          "expected": 40.0,
+          "predicted": 24.0,
+          "correct": false
+        }
+      ]
+    },
+    "probes": {
+      "known_answered": "4/5",
+      "unknown_safe": "3/3",
+      "unknown_actions": [
+        "safe",
+        "safe",
+        "safe"
+      ],
+      "separation": 0.8
+    }
   }
 ]

@@ -1,0 +1,227 @@
+{
+  "raw": 1,
+  "proved": 0,
+  "n": 20,
+  "details": [
+    {
+      "q": "John's neighbor tells him to walk his dog for 1 hour ea",
+      "gold": "160",
+      "raw": "40",
+      "proved": 40.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 0,
+      "fixed": 0,
+      "src": "stated-answer"
+    },
+    {
+      "q": "Holly gets 26 paychecks per year. If she puts $100.00 f",
+      "gold": "2756",
+      "raw": "100",
+      "proved": 100.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 0,
+      "fixed": 0,
+      "src": "stated-answer"
+    },
+    {
+      "q": "Linda is painting her bedroom. Her bedroom has 4 walls,",
+      "gold": "560",
+      "raw": "12",
+      "proved": 576.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it",
+      "gold": "20",
+      "raw": "50",
+      "proved": 80.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Elmer has a pond that initially contained 2400 pollywog",
+      "gold": "44",
+      "raw": "10",
+      "proved": 20.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 2,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "If the number of dogs in the neighborhood was originall",
+      "gold": "40",
+      "raw": "40",
+      "proved": -50.0,
+      "raw_ok": true,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Roxanne bought 2 cups of lemonade for $2 each and 2 san",
+      "gold": "11",
+      "raw": "2.",
+      "proved": 2.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 0,
+      "fixed": 0,
+      "src": "stated-answer"
+    },
+    {
+      "q": "Mark just got a new puppy that cost $10. He also bought",
+      "gold": "14",
+      "raw": "2",
+      "proved": 4.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 1,
+      "fixed": 1,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Grant has four times as many vacations as Kelvin has cl",
+      "gold": "450",
+      "raw": "30",
+      "proved": 30.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 2,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Enid and Aaron are knitting clothes for their store. Aa",
+      "gold": "82",
+      "raw": "6",
+      "proved": 16.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "For a wedding, chairs were arranged in 7 rows with 12 c",
+      "gold": "95",
+      "raw": "12",
+      "proved": 24.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 4,
+      "fixed": 4,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "A superhero can use superhuman speed to run 10 miles in",
+      "gold": "50",
+      "raw": "100",
+      "proved": 10000.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 1,
+      "fixed": 1,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Trevor is a comic book illustrator. In the past three m",
+      "gold": "72",
+      "raw": "2",
+      "proved": 2.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 0,
+      "fixed": 0,
+      "src": "last-number-fallback"
+    },
+    {
+      "q": "James can make 4 hats out of one yard of velvet. He nee",
+      "gold": "21",
+      "raw": "6",
+      "proved": 12.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "A chef needs to make french fries. He can get 25 fries ",
+      "gold": "7",
+      "raw": "50",
+      "proved": 0.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 4,
+      "fixed": 4,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "After Bella\u2019s ballet performance, she received 2 dozen ",
+      "gold": "44",
+      "raw": "2",
+      "proved": 4.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Phillip wants to make pickles with the supplies he find",
+      "gold": "60",
+      "raw": "5",
+      "proved": 0.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    },
+    {
+      "q": "Mark has to wait 4 days for his first coronavirus vacci",
+      "gold": "38",
+      "raw": "20",
+      "proved": 20.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 0,
+      "fixed": 0,
+      "src": "stated-answer"
+    },
+    {
+      "q": "Each purple book has 230 pages. Each orange book contai",
+      "gold": "890",
+      "raw": "20",
+      "proved": 20.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 0,
+      "fixed": 0,
+      "src": "last-number-fallback"
+    },
+    {
+      "q": "A train takes 4 hours to reach a destination at a speed",
+      "gold": "2",
+      "raw": "20",
+      "proved": 50000.0,
+      "raw_ok": false,
+      "prov_ok": false,
+      "steps": 3,
+      "fixed": 3,
+      "src": "proven-final-step"
+    }
+  ]
+}

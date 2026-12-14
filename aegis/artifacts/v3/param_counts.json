@@ -1,0 +1,50 @@
+{
+  "core": {
+    "total": 3637440,
+    "trainable": 3637440,
+    "embedding": 2304768,
+    "non_embedding": 1332672,
+    "file_mb": 32.87,
+    "heldout_ppl": 186.31
+  },
+  "expert_code": {
+    "total": 1932288,
+    "trainable": 1932288,
+    "embedding": 1536512,
+    "non_embedding": 395776,
+    "file_mb": 13.68,
+    "heldout_ppl": 35.67
+  },
+  "expert_chat": {
+    "total": 1932288,
+    "trainable": 1932288,
+    "embedding": 1536512,
+    "non_embedding": 395776,
+    "file_mb": 11.7,
+    "heldout_ppl": 260.84
+  },
+  "expert_plan": {
+    "total": 2130048,
+    "trainable": 2130048,
+    "embedding": 1536512,
+    "non_embedding": 593536,
+    "file_mb": 15.19,
+    "heldout_ppl": 86.21
+  },
+  "expert_tool-use": {
+    "total": 1375488,
+    "trainable": 1375488,
+    "embedding": 1152384,
+    "non_embedding": 223104,
+    "file_mb": 8.01,
+    "heldout_ppl": 353.61
+  },
+  "expert_it-security": {
+    "total": 1932288,
+    "trainable": 1932288,
+    "embedding": 1536512,
+    "non_embedding": 395776,
+    "file_mb": 9.17,
+    "heldout_ppl": 812.87
+  }
+}

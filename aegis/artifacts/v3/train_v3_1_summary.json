@@ -1,0 +1,78 @@
+{
+  "round": "3.1-expert-growth",
+  "corpus": "v3.1",
+  "baseline_260": {
+    "core": {
+      "ppl": 186.31,
+      "d_model": 192,
+      "n_layers": 3,
+      "epochs": 4
+    },
+    "expert_code": {
+      "ppl": 35.67,
+      "d_model": 128,
+      "n_layers": 2,
+      "epochs": 4
+    },
+    "expert_chat": {
+      "ppl": 260.84,
+      "d_model": 128,
+      "n_layers": 2,
+      "epochs": 4
+    },
+    "expert_plan": {
+      "ppl": 86.21,
+      "d_model": 128,
+      "n_layers": 3,
+      "epochs": 4
+    },
+    "expert_tool-use": {
+      "ppl": 353.61,
+      "d_model": 96,
+      "n_layers": 2,
+      "epochs": 4
+    },
+    "expert_it-security": {
+      "ppl": 812.87,
+      "d_model": 128,
+      "n_layers": 2,
+      "epochs": 4
+    },
+    "gsm8k_holdout": 0.05,
+    "humaneval_164": 1
+  },
+  "models": {
+    "expert_code": {
+      "model": "expert_code",
+      "round": "3.1-expert-growth",
+      "config": {
+        "d_model": 160,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 6,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3.1",
+      "vocab_size": 12004,
+      "params": 2846880,
+      "docs": 6403,
+      "chars": 2614605,
+      "train_seconds": 1043.4,
+      "heldout_perplexity": 22.38,
+      "heldout_avg_nll": 3.1081,
+      "baseline_260_ppl": 35.67,
+      "ppl_delta_pct": 37.3,
+      "tests": {
+        "humaneval_40": {
+          "n": 40,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "no_def_rate": 0.825
+        }
+      },
+      "framework": "QAI 1.8.30"
+    }
+  }
+}

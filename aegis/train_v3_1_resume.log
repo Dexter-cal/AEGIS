@@ -1,0 +1,16 @@
+[train] corpus v3.1: 23495 docs, 16,345,229 chars
+[train] 2.6.0 backups ensured in /home/z/my-project/aegis/artifacts/v3_260_backup
+[train] reused tokenizer, vocab 12004
+[skip] expert_tool-use already trained this round
+[skip] expert_it-security already trained this round
+[skip] expert_chat already trained this round
+[skip] expert_plan already trained this round
+
+=== [expert_code] 6403 docs, 2,614,605 chars, d_model=160, layers=3, epochs=6 ===
+[qai] Training complete. technique=transformer n_samples=6403 time=1043.423s
+[expert_code] held-out ppl 22.4 (baseline 35.67, delta 37.3%) in 1043s
+[expert_code] running HumanEval-40 test...
+[expert_code] HumanEval-40: {'n': 40, 'passed': 0, 'pass_at_1': 0.0, 'no_def_rate': 0.825}
+[expert_code] saved+reloaded OK (17.4 MB)
+
+=== [core] 21616 docs, 15,093,620 chars, d_model=192, layers=3, epochs=4 ===

@@ -1,25 +1,70 @@
 {
   "model": "expert_plan",
-  "technique": "transformer causal_lm",
+  "round": "3.1-expert-growth",
   "config": {
-    "d_model": 128,
+    "d_model": 160,
     "n_heads": 4,
     "n_layers": 3,
     "max_seq_len": 128,
-    "epochs": 4,
+    "epochs": 8,
     "lr": 0.0003,
     "dropout": 0.1
   },
-  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3.1",
   "vocab_size": 12004,
-  "docs": 5136,
-  "chars": 3000200,
-  "train_seconds": 505.4,
-  "heldout_perplexity": 86.21,
-  "heldout_avg_nll": 4.4567,
-  "generations": {
-    "Q: Natalia sold clips to 48 of her friends in April, then so": "q: natalia sold clips to 48 of her friends in april, then sold half as many in may. how many clips did she sell in all? think step by step, then end w",
-    "Multi-hop question: Who was born first, Ada Lovelace or Alan": "multi - hop question: who was born first, ada or alan? reasoning step by step: has 8 / 0. 8 = 4. 2, so the value of the remaining,"
+  "params": 2846880,
+  "docs": 7109,
+  "chars": 3959299,
+  "train_seconds": 2006.8,
+  "heldout_perplexity": 40.04,
+  "heldout_avg_nll": 3.6898,
+  "baseline_260_ppl": 86.21,
+  "ppl_delta_pct": 53.6,
+  "tests": {
+    "gsm8k_holdout": {
+      "n": 16,
+      "correct": 0,
+      "accuracy": 0.0,
+      "seconds": 3.1,
+      "samples": [
+        {
+          "q": "John's neighbor tells him to walk his dog for 1 hour each da",
+          "expected": "160",
+          "predicted": "50",
+          "correct": false
+        },
+        {
+          "q": "Holly gets 26 paychecks per year. If she puts $100.00 from e",
+          "expected": "2756",
+          "predicted": "100",
+          "correct": false
+        },
+        {
+          "q": "Linda is painting her bedroom. Her bedroom has 4 walls, with",
+          "expected": "560",
+          "predicted": "6",
+          "correct": false
+        },
+        {
+          "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in s",
+          "expected": "20",
+          "predicted": "15",
+          "correct": false
+        },
+        {
+          "q": "Elmer has a pond that initially contained 2400 pollywogs, bu",
+          "expected": "44",
+          "predicted": "20",
+          "correct": false
+        },
+        {
+          "q": "If the number of dogs in the neighborhood was originally hal",
+          "expected": "40",
+          "predicted": "10",
+          "correct": false
+        }
+      ]
+    }
   },
   "framework": "QAI 1.8.30"
 }

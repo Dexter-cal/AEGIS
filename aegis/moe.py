@@ -57,6 +57,9 @@ ARTIFACTS_DIR = _pick_artifacts_dir()
 
 
 def _default_router_data() -> str:
+    v31 = os.path.join(CORPUS_DIR, "router_data_v3_1.jsonl")
+    if os.path.exists(v31):
+        return v31
     v3 = os.path.join(CORPUS_DIR, "router_data_v3.jsonl")
     if os.path.exists(v3):
         return v3
@@ -166,6 +169,9 @@ class AEGISMoE:
                     self.expert_files[dom] = name
         self.router = Router()
         self.trace = []
+        # ConnectionEngine for math (lazy-loaded on first math query)
+        self._math_analogy = None
+        self.prove_last = None      # last PROVE-stage record (for ThoughtLog)
 
     # ------------------------------------------------------------------ util
     @staticmethod
@@ -302,14 +308,103 @@ class AEGISMoE:
         winner = ranked[0][0] if ranked else "core"
         self._log("verifier", f"scores={ {k: (round(v,3) if v != float('inf') else 'inf') for k, v in ranked} }, "
                               f"winner={winner}")
+        answer = candidates.get(winner, core_out)
+        # PROVE stage (ConsciousLoop): math queries get their reasoning
+        # executed in the sandbox; the connection engine first tries
+        # "this is similar to this — can it work? let me prove".
+        if self._looks_like_math(prompt):
+            answer = self._prove_stage(prompt, answer, winner)
         return {
             "query": query,
-            "answer": candidates.get(winner, core_out),
+            "answer": answer,
             "winner": winner,
             "router": r,
             "candidates": {k: v[:160] for k, v in candidates.items()},
             "trace": list(self.trace),
         }
+
+    # ------------------------------------------------------------- prove stage
+    @staticmethod
+    def _looks_like_math(prompt: str) -> bool:
+        p = prompt.strip().lower()
+        return (p.startswith("q:") or "answer: <number>" in p
+                or "how many" in p[:120] or "how much" in p[:120])
+
+    def _math_engine(self):
+        if self._math_analogy is None:
+            try:
+                from math_analogy import MathAnalogy
+                corpus = os.path.join(CORPUS_DIR, "corpus_v3_1.jsonl")
+                if not os.path.exists(corpus):
+                    corpus = os.path.join(CORPUS_DIR, "corpus_v3.jsonl")
+                self._math_analogy = MathAnalogy(corpus)
+            except Exception as e:
+                self._log("connection", f"math analogy engine unavailable: {e}")
+                self._math_analogy = False
+        return self._math_analogy or None
+
+    def _prove_stage(self, prompt: str, answer: str, winner: str) -> str:
+        """ConsciousLoop PROVE: (1) connection — retrieve a similar solved
+        problem, transfer its chain, execute with the new numbers;
+        (2) proof — recompute every arithmetic step in the model's own
+        reasoning with exact sandbox arithmetic. Everything is visible."""
+        try:
+            from calc_prove import prove_math, answer_str
+        except Exception:
+            return answer
+        record = {"connection": None, "proof": None}
+        # ---- connection attempt
+        engine = self._math_engine()
+        if engine:
+            try:
+                q_only = prompt.strip()
+                if q_only.lower().startswith("q:"):
+                    q_only = q_only[2:].strip()
+                q_only = re.split(r"\n\n|think step by step", q_only,
+                                  flags=re.I)[0]
+                ans_a, tr = engine.solve(q_only)
+                if ans_a is not None and tr["score"] >= 0.35:
+                    record["connection"] = {
+                        "similar_to": tr["retrieved"], "score": tr["score"],
+                        "chain": tr["chain"], "proven": ans_a}
+                    self._log("connection",
+                              f"similar problem (score {tr['score']}): "
+                              f"{str(tr['retrieved'])[:60]} -> chain "
+                              f"{len(tr['chain'])} steps, proven {ans_a}")
+            except Exception as e:
+                self._log("connection", f"failed: {str(e)[:80]}")
+        # ---- proof of the model's own reasoning
+        try:
+            fixed, proof, prov_ans = prove_math(answer)
+            record["proof"] = {"n_steps": proof["n_steps"],
+                               "correct": proof["correct"],
+                               "fixed": proof["fixed"],
+                               "proven": prov_ans}
+            if proof["n_steps"]:
+                self._log("prove", f"{proof['n_steps']} steps executed, "
+                                   f"{proof['correct']} correct, "
+                                   f"{proof['fixed']} corrected -> "
+                                   f"{answer_str(prov_ans)}")
+        except Exception as e:
+            self._log("prove", f"failed: {str(e)[:80]}")
+        self.prove_last = record
+        # ---- compose visible epilogue (honest: shows which path won)
+        lines = [answer]
+        conn = record.get("connection")
+        prf = record.get("proof")
+        if conn:
+            lines.append(f"[CONNECTION] this is similar to: "
+                         f"{str(conn['similar_to'])[:100]}... "
+                         f"(similarity {conn['score']})")
+            for st in conn["chain"]:
+                lines.append(f"  prove: {st}")
+            lines.append(f"  proven answer by analogy: {conn['proven']}")
+        if prf and prf["n_steps"]:
+            lines.append(f"[PROVE] sandbox executed {prf['n_steps']} "
+                         f"arithmetic steps: {prf['correct']} correct, "
+                         f"{prf['fixed']} corrected -> "
+                         f"{answer_str(prf['proven'])}")
+        return "\n".join(lines)
 
     # ------------------------------------------------------------- code path
     def generate_code(self, description: str, tests: list | None = None,

@@ -1,0 +1,40 @@
+{
+  "version": "corpus-v3.1",
+  "built_at": "2026-12-13T20:52:00",
+  "build_seconds": 43.5,
+  "base_docs": 16003,
+  "patch_sources": {
+    "hermes": 2019,
+    "glaive": 1,
+    "fc-chatml": 0,
+    "json-agentic": 0,
+    "no_robots": 2422,
+    "oasst2": 405,
+    "precinct6": 0,
+    "mitre-qa": 0,
+    "dattaraj": 214,
+    "cybernative": 318,
+    "gsm8k-fresh": 2113
+  },
+  "patch_docs": 7492,
+  "docs": 23495,
+  "docs_by_domain": {
+    "it-security": 733,
+    "chat": 5598,
+    "code": 6926,
+    "plan": 7770,
+    "tool-use": 2468
+  },
+  "total_chars": 16345229,
+  "chars_by_domain": {
+    "it-security": 1046703,
+    "chat": 4099956,
+    "code": 2835824,
+    "plan": 4330091,
+    "tool-use": 4032655
+  },
+  "retrieval_chunks": 38162,
+  "router_samples": 6733,
+  "gsm8k_training_window": "rows 0..4000 (v3) + 4000..7300 (v3.1); benchmark holdout 7300+ NEVER trained on",
+  "framework": "QAI 1.8.30"
+}

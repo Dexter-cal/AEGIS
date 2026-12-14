@@ -192,3 +192,22 @@ Countermeasure for future audits: never trust a single line-oriented read
 of this file in the dev sandbox — verify by hashing bytes and comparing
 against d9e4ca698f69af20dbad6d9aebf40c59 (fixed) and by repeated
 cross-process substring checks, majority + hash together.
+
+## BUG-011 (environment, CRITICAL for growth rounds, WORKAROUND SHIPPED v2.7.0) — one-shot core training OOM-kills the 4GB sandbox
+
+Training `core` in a single `model.train(docs)` call over the full corpus v3.1
+(21,616 docs / 15.09M chars, d_model=192, 3 layers) peaked at ~3.5GB RSS and
+was SIGKILLed by the kernel OOM killer (`constraint=CONSTRAINT_NONE`,
+`task=python3, anon-rss:3564844kB`). No traceback — the process just
+vanishes, which looks like a trainer bug but is an environment limit.
+
+Workaround shipped in `train_core_v31.py`:
+- `TransformerTechnique.fit()` only builds the net when `self.net is None`
+  (transformer.py:662), so repeated `train()` calls CONTINUE training —
+  exploited for incremental passes.
+- 3 passes of ~5M chars each (stratified thirds, 2+1+1 epochs), batch_size
+  lowered 32 -> 16 (halves the transient `logits` buffer B*T*V), per-pass
+  checkpoint save + reload-verify.
+- Result: stable ~1.8GB RSS, core ppl 186.31 -> 32.18 (-82.7%).
+Lesson for future rounds: never one-shot train anything above ~4M chars in
+this sandbox; use incremental passes and watch RSS.

@@ -1,0 +1,10 @@
+[train] corpus v3.1: 23495 docs, 16,345,229 chars
+[train] 2.6.0 backups ensured in /home/z/my-project/aegis/artifacts/v3_260_backup
+[train] reused tokenizer, vocab 12004
+[skip] expert_tool-use already trained this round
+[skip] expert_it-security already trained this round
+[skip] expert_chat already trained this round
+[skip] expert_plan already trained this round
+[skip] expert_code already trained this round
+
+=== [core] 21616 docs, 15,093,620 chars, d_model=192, layers=3, epochs=4 ===

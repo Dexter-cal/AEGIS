@@ -1,0 +1,23 @@
+[patch] base corpus_v3: 16003 docs, seed dedup 15403
+[patch] hermes kept 2019
+[patch] glaive kept 1
+[patch] fc-chatml kept 0
+[patch] json-agentic kept 0
+[patch] no_robots kept 2422
+[patch] oasst2 kept 405
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+[patch] precinct6 failed: ValueError: Config name is missing.
+Please pick one among the available configs: ['signals',
+[patch] mitre-qa failed: TypeError: list_() takes at least 1 positional argument (0 given)
+[patch] cyber-open kept 532
+[patch] gsm8k-fresh kept 2113
+
+[patch] corpus_v3_1.jsonl: 23495 docs, 16,345,229 chars
+      chat: 5598 docs, 4,099,956 chars
+      code: 6926 docs, 2,835,824 chars
+      it-security: 733 docs, 1,046,703 chars
+      plan: 7770 docs, 4,330,091 chars
+      tool-use: 2468 docs, 4,032,655 chars
+[patch] chunks 38162, router samples 6733
+[patch] done in 43.5s

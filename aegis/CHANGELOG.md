@@ -18,11 +18,70 @@ All notable changes. Full per-version scores live in
 | 2.4.1-r | — | — | — | — | +0.467 | data-gap audit: +38 verified datasets (multi-language code, math, NLI, tool-use, planning, GEC, SQL, linking, preferences) — catalog total 80 |
 | 2.5.0 | 0.000 | 0.067 | 0.100 | **0.050** | +0.467 | self-prompting loop + connection engine + prove-and-keep ledger + identity (creator registered); first GSM8K point ever |
 | 2.6.0 | **0.0061 (1/164)** | 0.067 | 0.100 | 0.050 | +0.600 | GROWTH round: corpus v3 (16,003 docs / 9.7M chars / 5 domains incl. tool-use), all experts retrained; experts finally COMPETE (BUG-009/010); framework KV-cache crash fixed (BUG-008); **first real HumanEval-164 pass ever**; tool-use expert +62.6% ppl gain absorbed by improver |
+| 2.7.0 | 0.000 | 0.067 | 0.100 | 0.000 | **+0.800** | EXPERT GROWTH round: corpus v3.1 (23,495 docs / 16.3M chars; hermes tool-use bug fixed 448->2,468 docs, chat 2x, it-security 3.6x, +2,113 fresh math rows 4000..7300, zero benchmark leak); ALL 6 models retrained bigger (params 12.9M->18.7M): ppl core 186->32.2, tool-use 354->5.2, it-sec 813->62.5, chat 261->88.5, plan 86->40, code 35.7->22.4; PROVE stage wired into MoE (connection engine retrieves a similar SOLVED problem, transfers its chain, executes with exact sandbox arithmetic — visible); calc_prove + math_analogy modules; decision probes 4/5 known, separation 0.8; OOM fix BUG-011 (incremental core passes) |
+
+## [2.7.0] — 2026-12-14 — the EXPERT GROWTH round
+
+"Test after training its experts and keep improving them until they get
+better." Round goal, measured honestly (per-domain held-out perplexity,
+lower = better):
+
+| model | params 2.6 -> 2.7 | ppl 2.6 -> 2.7 | improvement |
+| --- | --- | --- | --- |
+| core | 3.64M -> 3.64M | 186.31 -> **32.18** | -82.7% |
+| expert_tool-use | 1.38M -> 2.85M | 353.61 -> **5.15** | -98.5% |
+| expert_it-security | 1.93M -> 2.85M | 812.87 -> **62.50** | -92.3% |
+| expert_chat | 1.93M -> 3.64M | 260.84 -> **88.53** | -66.1% |
+| expert_plan | 2.13M -> 2.85M | 86.21 -> **40.04** | -53.6% |
+| expert_code | 1.93M -> 2.85M | 35.67 -> **22.38** | -37.3% |
+
+TOTAL parameters **18,662,400** (was 12,939,840). Full stats incl. corpus
+breakdown and MoE gates: `STATS_2.7.0.md`.
+
+### Data: corpus v3.1 (build_corpus_v3_1_patch.py)
+- **23,495 docs / 16.35M chars** (v3.0: 16,003 / 9.7M)
+- **hermes bug fixed**: the repo ships raw JSON files, not parquet —
+  `stream_dataset` never saw it (v3.0 got exactly 1 doc). Direct
+  `hf_hub_download` + local parse: +2,019 tool-use docs (448 -> 2,468).
+- chat doubled: full no_robots train (+2,422), oasst2 English (+405)
+- it-security tripled: dattaraj/security-attacks-MITRE (+214),
+  CyberNative/Code_Vulnerability_Security_DPO (+318)
+- **+2,113 fresh GSM8K-aligned math** — rows 4000..7300, verified NEVER
+  overlapping the benchmark holdout (offset 7300+)
+- retrieval chunks 38,162; router samples 6,733 (router data switched to
+  `router_data_v3_1.jsonl` in moe.py)
+
+### New capability: the PROVE stage (moe.py + calc_prove.py + math_analogy.py)
+- Math queries now go through ConsciousLoop PROVE, visible in the answer:
+  1. **CONNECTION** — "this is similar to this": retrieve the most
+     structurally-similar SOLVED problem from the model's own corpus
+     (numbers masked so structure drives similarity), transfer its
+     expression chain onto the new numbers.
+  2. **PROVE** — recompute every arithmetic step of the model's own
+     reasoning with exact sandbox arithmetic (restricted-AST eval), fix
+     wrong steps, propagate corrections through the chain.
+- Live-verified: on the Natalia clip problem the babbling core was rescued
+  by the connection engine (similarity 1.0) which proved 48/2=24, 48+24=72.
+- The agent surfaces both as visible ThoughtLog entries
+  (`agent_v2._log_prove_stage`), version bumped to 2.7.0.
+
+### Honest benchmark gates (benchmark_history.json "2.7.0")
+- HumanEval-164 real: 0/164 (no-def rate 0.805 — the code expert's direct
+  completions rarely emit `def`; the fix, more HumanEval-format training
+  data, is queued for 2.7.1). Suite HumanEval-15: 0.067 (library path).
+- MMLU-30: 0.100 (unchanged). GSM8K-20 real holdout: 0/20 — honest limit of
+  a ~3M-param expert on multi-step word problems; capacity is the blocker,
+  recorded for the next growth round.
+- Decision probes IMPROVED: known 4/5 (was 3/5), unknown-safe 3/3,
+  separation **0.800** (was 0.600).
+
+### BUG-011 (environment): one-shot core training OOM-kills the 4GB sandbox
+- 15M-char one-shot core train peaked ~3.5GB RSS -> SIGKILL, no traceback.
+- Fix: `train_core_v31.py` — 3 incremental passes (fit() continues when the
+  net exists), batch_size 16, per-pass checkpoint + reload verify. Stable
+  ~1.8GB RSS. Details in BUGS.md.
 
 ## [2.6.0] — 2026-12-13 — the GROWTH round
-
-Training the experts on the new data, testing, and iterating until better —
-with three critical bugs found and fixed along the way.
 
 ### Data: corpus v3 (build_corpus_v3.py + 3 patches)
 - **16,003 docs / 9.70M chars / 5 domains** (v2: 3,475 docs / 2.4M / 4 domains) —

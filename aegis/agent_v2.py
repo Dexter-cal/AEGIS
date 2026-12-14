@@ -47,7 +47,7 @@ from selfprompt import (ConnectionEngine, IDENTITY, InsightLedger,
                         SelfPromptEngine, ensure_identity_corpus,
                         identity_answer, is_identity_question)
 
-VERSION = "2.5.0"
+VERSION = "2.7.0"
 V2_ARTIFACTS = os.path.join(AEGIS_DIR, "artifacts", "v2")
 LIBRARY_PATH = os.path.join(V2_ARTIFACTS, "snippet_library.json")
 
@@ -71,6 +71,30 @@ class AEGIS2:
         self.last_self_prompt = None
 
     # ------------------------------------------------------------------ util
+    def _log_prove_stage(self, gen: dict) -> None:
+        """Surface the MoE PROVE stage (connection + sandbox proof) as visible
+        thoughts — the model shows how it linked a similar solved problem and
+        what the sandbox proved about its own arithmetic."""
+        rec = getattr(self.moe, "prove_last", None)
+        if not rec:
+            return
+        conn = rec.get("connection")
+        prf = rec.get("proof")
+        if conn:
+            self.thoughts.think(
+                "Is this similar to something I have already solved?",
+                f"yes — similarity {conn['score']}: "
+                f"'{str(conn['similar_to'])[:70]}...' — transferred its "
+                f"{len(conn['chain'])}-step chain and executed it",
+                f"chain: {'; '.join(conn['chain'][:3])}")
+        if prf and prf.get("n_steps"):
+            self.thoughts.think(
+                "Does my own arithmetic actually hold? Let me prove it.",
+                f"sandbox executed {prf['n_steps']} steps: "
+                f"{prf['correct']} correct, {prf['fixed']} corrected",
+                f"proven final value: {prf.get('proven')}")
+        self.moe.prove_last = None
+
     def _log(self, tool: str, detail: str, result: str) -> None:
         self.actions.append({"tool": tool, "detail": detail[:200],
                              "result": result[:200]})
@@ -148,6 +172,7 @@ class AEGIS2:
             # conversational: chat expert answers; NO knowledge claims
             gen = self.moe.generate(question, max_new_tokens=48)
             self._log("moe_generate", f"expert={gen['winner']}", "chat answer")
+            self._log_prove_stage(gen)
             ratio = repetition_ratio(gen["answer"] or "")
             self.thoughts.think(
                 "Which brain should answer, and is its draft trustworthy?",

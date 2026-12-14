@@ -1,25 +1,39 @@
 {
   "model": "expert_tool-use",
-  "technique": "transformer causal_lm",
+  "round": "3.1-expert-growth",
   "config": {
-    "d_model": 96,
+    "d_model": 160,
     "n_heads": 4,
-    "n_layers": 2,
+    "n_layers": 3,
     "max_seq_len": 128,
-    "epochs": 4,
+    "epochs": 8,
     "lr": 0.0003,
     "dropout": 0.1
   },
-  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3.1",
   "vocab_size": 12004,
-  "docs": 402,
-  "chars": 566761,
-  "train_seconds": 61.0,
-  "heldout_perplexity": 353.61,
-  "heldout_avg_nll": 5.8682,
-  "generations": {
-    "SYSTEM: You are a helpful assistant with access to functions": "system: you are a helpful assistant with access to functions) the. for, user: function / or is - need,?.,\" object{}",
-    "USER: what's the weather in Nairobi": "user: what's the weather in nairobi\" in. in type\" my) this,': on can - that type assistant to[: assistant{ the"
+  "params": 2846880,
+  "docs": 2277,
+  "chars": 3723520,
+  "train_seconds": 1529.8,
+  "heldout_perplexity": 5.15,
+  "heldout_avg_nll": 1.6393,
+  "baseline_260_ppl": 353.61,
+  "ppl_delta_pct": 98.5,
+  "tests": {
+    "tool_structure": {
+      "n": 5,
+      "structured": 3,
+      "rate": 0.6,
+      "outputs": {
+        "SYSTEM: You are a helpful assistant with access to func": "system: you are a helpful assistant with access to functions. user: what's the weather in nairobi? call,\" parameters\":{\" type\":\" o",
+        "USER: book a flight from Nairobi to London on Friday (u": "user: book a flight from nairobi to london on friday( use the function) to find a new order for the. the is'', and the is' -'. the",
+        "USER: send an email to ops@aegis.dev with subject 'depl": "user: send an email to @ aegis. dev with subject' deploy ready'( use) to use the aegis: < tool_call >{\" name\":\"\",\" arguments\":{\"\":",
+        "USER: convert 100 usd to eur (use the convert_currency ": "user: convert 100 usd to eur( use the convert_currency function) is to create a function to ensure that the following functions: -",
+        "USER: create a calendar event 'standup' tomorrow 9am (u": "user: create a calendar event'' tomorrow( use) to the table, which will be capable of the latest data. additionally, the system sh"
+      },
+      "note": "retested with spacing-aware regex"
+    }
   },
   "framework": "QAI 1.8.30"
 }

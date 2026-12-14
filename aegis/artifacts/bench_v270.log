@@ -1,0 +1,16 @@
+[bench] loading AEGIS-MoE (version 2.7.0) ...
+[bench] weights dir: /home/z/my-project/aegis/artifacts/v3
+[bench] knowledge index: 23566 chunks
+[bench] 1/4 real HumanEval-164 ...
+    pass@1=0.0 (0/164) library_hits=0
+[bench] 2/4 framework suite ...
+[math-analogy] indexed 1094 solved problems
+    humaneval: {'n_total': 15, 'accuracy': 0.06666666666666667}
+    mmlu: {'n_total': 30, 'accuracy': 0.1}
+    gsm8k: {'n_total': 20, 'accuracy': 0.0}
+    mc_grounding: {'grounded': 8, 'fallback': 22}
+[bench] 3/4 REAL GSM8K holdout (unseen, streamed offset 7300+) ...
+    accuracy=0.0 (0/20)
+[bench] 4/4 internal probes (decision-level, via agent.ask) ...
+    {'known_answered': '4/5', 'unknown_safe': '3/3', 'unknown_actions': ['safe', 'safe', 'safe'], 'separation': 0.8}
+[bench] recorded 2.7.0 -> /home/z/my-project/aegis/artifacts/benchmark_history.json

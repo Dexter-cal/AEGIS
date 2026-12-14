@@ -1,25 +1,34 @@
 {
   "model": "expert_it-security",
-  "technique": "transformer causal_lm",
+  "round": "3.1-expert-growth",
   "config": {
-    "d_model": 128,
+    "d_model": 160,
     "n_heads": 4,
-    "n_layers": 2,
+    "n_layers": 3,
     "max_seq_len": 128,
-    "epochs": 4,
+    "epochs": 8,
     "lr": 0.0003,
     "dropout": 0.1
   },
-  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3.1",
   "vocab_size": 12004,
-  "docs": 170,
-  "chars": 627661,
-  "train_seconds": 61.4,
-  "heldout_perplexity": 812.87,
-  "heldout_avg_nll": 6.7006,
-  "generations": {
-    "A firewall filters": "a firewall filters can. to -:. are to or and to'\" - -\" can\"'(:(\" >",
-    "SQL injection is": "sql injection is this to,, and as), if is use the'.', and the to that an >"
+  "params": 2846880,
+  "docs": 668,
+  "chars": 1013821,
+  "train_seconds": 374.5,
+  "heldout_perplexity": 62.5,
+  "heldout_avg_nll": 4.1351,
+  "baseline_260_ppl": 812.87,
+  "ppl_delta_pct": 92.3,
+  "tests": {
+    "probes": {
+      "repetition_ratio_avg": 0.212,
+      "outputs": {
+        "how should I store user passwords safely": "how should i store user passwords safely, the; is be used to a application. in the with the., and the is a. -",
+        "what is a sql injection attack": "what is a sql injection attack(' this,' a'), but the same is a a, not be a of a function. the code that,:",
+        "explain how a firewall filters traffic": "explain how a firewall filters traffic for mitre technique, and and -.. - - - - - -"
+      }
+    }
   },
   "framework": "QAI 1.8.30"
 }

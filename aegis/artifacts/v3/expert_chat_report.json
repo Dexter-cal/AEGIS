@@ -1,25 +1,34 @@
 {
   "model": "expert_chat",
-  "technique": "transformer causal_lm",
+  "round": "3.1-expert-growth",
   "config": {
-    "d_model": 128,
+    "d_model": 192,
     "n_heads": 4,
-    "n_layers": 2,
+    "n_layers": 3,
     "max_seq_len": 128,
-    "epochs": 4,
+    "epochs": 8,
     "lr": 0.0003,
     "dropout": 0.1
   },
-  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3",
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=12000) shared-v3.1",
   "vocab_size": 12004,
-  "docs": 2566,
-  "chars": 2026228,
-  "train_seconds": 258.3,
-  "heldout_perplexity": 260.84,
-  "heldout_avg_nll": 5.5639,
-  "generations": {
-    "USER: how do I stay motivated learning to code": "user: how do i stay motivated learning to code and. how it is the of the and the), i can be to a,",
-    "USER: what are good ways to practice a new language?": "user: what are good ways to practice a new language? aegis: aegis: the of the of. are not to the."
+  "params": 3637440,
+  "docs": 5115,
+  "chars": 3761408,
+  "train_seconds": 1847.0,
+  "heldout_perplexity": 88.53,
+  "heldout_avg_nll": 4.4834,
+  "baseline_260_ppl": 260.84,
+  "ppl_delta_pct": 66.1,
+  "tests": {
+    "probes": {
+      "repetition_ratio_avg": 0.083,
+      "outputs": {
+        "USER: how do I stay motivated learning t": "user: how do i stay motivated learning to code? i want a few ways to get a few words that is best for the new. aegis: he",
+        "USER: what are good ways to practice a n": "user: what are good ways to practice a new language? aegis::::.",
+        "USER: I feel stuck learning recursion, a": "user: i feel stuck learning recursion, any advice? aegis: sure! here are some types of you are going to be: 1.::,,,,,"
+      }
+    }
   },
   "framework": "QAI 1.8.30"
 }

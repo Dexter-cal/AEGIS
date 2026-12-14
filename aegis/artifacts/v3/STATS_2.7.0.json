@@ -1,0 +1,236 @@
+{
+  "round": "2.7.0-expert-growth",
+  "corpus": {
+    "docs": 23495,
+    "total_chars": 16345229,
+    "retrieval_chunks": 38162,
+    "router_samples": 6733
+  },
+  "models": {
+    "core": {
+      "params": 3637440,
+      "ppl": 32.18,
+      "baseline_ppl": 186.31,
+      "ppl_delta_pct": 82.7,
+      "tests": {},
+      "config": {
+        "d_model": 192,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs_total": 4,
+        "batch_size": 16,
+        "lr": 0.0003,
+        "dropout": 0.1
+      }
+    },
+    "expert_code": {
+      "params": 2846880,
+      "ppl": 22.38,
+      "baseline_ppl": 35.67,
+      "ppl_delta_pct": 37.3,
+      "tests": {
+        "humaneval_40": {
+          "n": 40,
+          "passed": 0,
+          "pass_at_1": 0.0,
+          "no_def_rate": 0.825
+        }
+      },
+      "config": {
+        "d_model": 160,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 6,
+        "lr": 0.0003,
+        "dropout": 0.1
+      }
+    },
+    "expert_chat": {
+      "params": 3637440,
+      "ppl": 88.53,
+      "baseline_ppl": 260.84,
+      "ppl_delta_pct": 66.1,
+      "tests": {
+        "probes": {
+          "repetition_ratio_avg": 0.083,
+          "outputs": {
+            "USER: how do I stay motivated learning t": "user: how do i stay motivated learning to code? i want a few ways to get a few words that is best for the new. aegis: he",
+            "USER: what are good ways to practice a n": "user: what are good ways to practice a new language? aegis::::.",
+            "USER: I feel stuck learning recursion, a": "user: i feel stuck learning recursion, any advice? aegis: sure! here are some types of you are going to be: 1.::,,,,,"
+          }
+        }
+      },
+      "config": {
+        "d_model": 192,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 8,
+        "lr": 0.0003,
+        "dropout": 0.1
+      }
+    },
+    "expert_plan": {
+      "params": 2846880,
+      "ppl": 40.04,
+      "baseline_ppl": 86.21,
+      "ppl_delta_pct": 53.6,
+      "tests": {
+        "gsm8k_holdout": {
+          "n": 16,
+          "correct": 0,
+          "accuracy": 0.0,
+          "seconds": 3.1,
+          "samples": [
+            {
+              "q": "John's neighbor tells him to walk his dog for 1 hour each da",
+              "expected": "160",
+              "predicted": "50",
+              "correct": false
+            },
+            {
+              "q": "Holly gets 26 paychecks per year. If she puts $100.00 from e",
+              "expected": "2756",
+              "predicted": "100",
+              "correct": false
+            },
+            {
+              "q": "Linda is painting her bedroom. Her bedroom has 4 walls, with",
+              "expected": "560",
+              "predicted": "6",
+              "correct": false
+            },
+            {
+              "q": "Mr. Llesis had 50 kilograms of rice. He kept 7/10 of it in s",
+              "expected": "20",
+              "predicted": "15",
+              "correct": false
+            },
+            {
+              "q": "Elmer has a pond that initially contained 2400 pollywogs, bu",
+              "expected": "44",
+              "predicted": "20",
+              "correct": false
+            },
+            {
+              "q": "If the number of dogs in the neighborhood was originally hal",
+              "expected": "40",
+              "predicted": "10",
+              "correct": false
+            }
+          ]
+        }
+      },
+      "config": {
+        "d_model": 160,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 8,
+        "lr": 0.0003,
+        "dropout": 0.1
+      }
+    },
+    "expert_tool-use": {
+      "params": 2846880,
+      "ppl": 5.15,
+      "baseline_ppl": 353.61,
+      "ppl_delta_pct": 98.5,
+      "tests": {
+        "tool_structure": {
+          "n": 5,
+          "structured": 3,
+          "rate": 0.6,
+          "outputs": {
+            "SYSTEM: You are a helpful assistant with access to func": "system: you are a helpful assistant with access to functions. user: what's the weather in nairobi? call,\" parameters\":{\" type\":\" o",
+            "USER: book a flight from Nairobi to London on Friday (u": "user: book a flight from nairobi to london on friday( use the function) to find a new order for the. the is'', and the is' -'. the",
+            "USER: send an email to ops@aegis.dev with subject 'depl": "user: send an email to @ aegis. dev with subject' deploy ready'( use) to use the aegis: < tool_call >{\" name\":\"\",\" arguments\":{\"\":",
+            "USER: convert 100 usd to eur (use the convert_currency ": "user: convert 100 usd to eur( use the convert_currency function) is to create a function to ensure that the following functions: -",
+            "USER: create a calendar event 'standup' tomorrow 9am (u": "user: create a calendar event'' tomorrow( use) to the table, which will be capable of the latest data. additionally, the system sh"
+          },
+          "note": "retested with spacing-aware regex"
+        }
+      },
+      "config": {
+        "d_model": 160,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 8,
+        "lr": 0.0003,
+        "dropout": 0.1
+      }
+    },
+    "expert_it-security": {
+      "params": 2846880,
+      "ppl": 62.5,
+      "baseline_ppl": 812.87,
+      "ppl_delta_pct": 92.3,
+      "tests": {
+        "probes": {
+          "repetition_ratio_avg": 0.212,
+          "outputs": {
+            "how should I store user passwords safely": "how should i store user passwords safely, the; is be used to a application. in the with the., and the is a. -",
+            "what is a sql injection attack": "what is a sql injection attack(' this,' a'), but the same is a a, not be a of a function. the code that,:",
+            "explain how a firewall filters traffic": "explain how a firewall filters traffic for mitre technique, and and -.. - - - - - -"
+          }
+        }
+      },
+      "config": {
+        "d_model": 160,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 8,
+        "lr": 0.0003,
+        "dropout": 0.1
+      }
+    }
+  },
+  "total_params": 18662400,
+  "total_params_260": 12939840,
+  "last_bench": {
+    "version": "2.7.0",
+    "humaneval164": {
+      "benchmark": "humaneval-164",
+      "n_problems": 164,
+      "n_run": 164,
+      "n_passed": 0,
+      "pass_at_1": 0.0,
+      "no_def_rate": 0.8049,
+      "seconds": 0.4,
+      "generation_seconds": 251.4
+    },
+    "framework_suite": {
+      "humaneval": {
+        "n_total": 15,
+        "accuracy": 0.06666666666666667
+      },
+      "mmlu": {
+        "n_total": 30,
+        "accuracy": 0.1
+      },
+      "gsm8k": {
+        "n_total": 20,
+        "accuracy": 0.0
+      },
+      "mc_grounding": {
+        "grounded": 8,
+        "fallback": 22
+      }
+    },
+    "real_gsm8k": 0.0,
+    "probes": {
+      "known_answered": "4/5",
+      "unknown_safe": "3/3",
+      "unknown_actions": [
+        "safe",
+        "safe",
+        "safe"
+      ],
+      "separation": 0.8
+    }
+  }
+}
