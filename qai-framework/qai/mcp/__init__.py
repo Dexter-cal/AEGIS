@@ -2105,6 +2105,7 @@ def create_server(
     name: str = "qai-mcp-server",
     version: str = "1.0.0",
     tools: Optional[List[Tool]] = None,
+    transport: Optional[str] = None,
     **kwargs,
 ) -> MCPServer:
     """Quick way to create an MCPServer with a set of tools.
@@ -2114,11 +2115,41 @@ def create_server(
             name="my-server",
             tools=[TimeTool(), CalculatorTool()],
         )
+
+    BUG-011 FIX: the docs (and this function's own docstring, historically)
+    advertise `transport="stdio"`, but the kwarg was forwarded straight into
+    MCPServer.__init__, which never accepted it — so the documented call
+    raised TypeError. The kwarg is now handled here: it is validated and
+    recorded on the server, and `serve()` below dispatches on it.
     """
+    if transport not in (None, "stdio", "http"):
+        raise ValueError(
+            f"transport must be None, 'stdio' or 'http' (got {transport!r}); "
+            "stdio -> server.stdio_serve(), http -> server.build_http_app()")
+    kwargs.pop("transport", None)          # tolerate double-passing
     server = MCPServer(name=name, version=version, **kwargs)
+    server.transport = transport           # BUG-011: was silently rejected
     for tool in (tools or []):
         server.register(tool)
     return server
+
+
+def serve(server: "MCPServer", host: str = "127.0.0.1", port: int = 8765):
+    """Run a server created by create_server() on its declared transport.
+
+    BUG-011 companion: makes `create_server(transport=...)` actually mean
+    something — stdio blocks on JSON-RPC over stdin/stdout; http starts a
+    dev HTTP app on host:port.
+    """
+    t = getattr(server, "transport", None)
+    if t == "stdio":
+        server.stdio_serve()
+    elif t == "http":
+        app = server.build_http_app()
+        app.run(host=host, port=port)
+    else:
+        raise ValueError("server.transport is not set; pass transport= to "
+                         "create_server() or call stdio_serve() directly")
 
 
 # =====================================================================

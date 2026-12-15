@@ -3,3 +3,6 @@ node_modules/
 aegis-repo/
 .env
 tool-results/
+secrets/kaggle.json
+.zcode-site/
+corpus_tmp_justchunks

@@ -192,3 +192,53 @@ Countermeasure for future audits: never trust a single line-oriented read
 of this file in the dev sandbox — verify by hashing bytes and comparing
 against d9e4ca698f69af20dbad6d9aebf40c59 (fixed) and by repeated
 cross-process substring checks, majority + hash together.
+
+## BUG-011 (medium, FIXED locally 2026-12-16) — `create_server(transport=...)` raises TypeError
+
+**Where:** `qai/mcp/__init__.py` → `create_server()` forwarding `**kwargs` into `MCPServer.__init__()`.
+
+**Symptom:** every doc that mentions MCP (`docs/guides/AGENTS_MCP.md`, the
+tutorial) shows `qai.mcp.create_server(transport="stdio")` as the canonical
+way to start a server. `MCPServer.__init__` has never accepted a `transport`
+kwarg, so the documented one-liner dies with
+`TypeError: MCPServer.__init__() got an unexpected keyword argument 'transport'`.
+
+**Fix applied (local working copy):** `create_server()` now takes
+`transport: Optional[str]` explicitly, validates it (`None | "stdio" | "http"`),
+stores it on the server, and a companion `serve(server)` helper dispatches:
+`stdio → server.stdio_serve()`, `http → server.build_http_app().run(...)`.
+Verified: `create_server(transport="stdio")` now constructs cleanly and the
+built-in registry registers 9 reference tools in one call.
+
+**Upstream:** needs push to Dexter-cal/Quantum-Frame-work (git token expired
+in this sandbox; see note below).
+
+## Observation (2026-12-16) — Kaggle REST v1 param drift (external, not QAI)
+
+`scripts/kgctl.py` had to be patched: `/kernels/list` now requires `user`
+(was `userName`), while `/kernels/status` still requires `userName`.
+`/kernels/push` and `/kernels/get` reject the legacy `ID: {userName, kernelSlug}`
+payload entirely ("Invalid value for 'ID'"). Push works only through the new
+kaggle CLI metadata-file flow (env `KAGGLE_API_TOKEN=<KGAT_ token>` +
+`kaggle kernels push -p <dir>`). Any automation still using the old payloads
+will 400. kgctl.py updated accordingly for list; push path added to notes.
+
+## BUG-012 (low, FIXED locally 2026-12-16) — `serialize_tools(list_tools())` TypeError
+
+**Where:** `qai/tools_runtime.py` → `serialize_tools()`.
+
+**Symptom:** `list_tools()` returns NAMES (strings) — the registry's own
+canonical listing API — but `serialize_tools(tools)` assumes every entry is a
+callable and passes it straight to `inspect.signature` / `getattr(fn,
+"_qai_tool")`. The most natural bundling flow,
+`serialize_tools(list_tools())`, therefore dies with
+`TypeError: 'run_code' is not a callable object`.
+
+**Fix applied (local working copy):** `serialize_tools()` now resolves string
+entries through the registry (`_TOOLS[name].fn`), ships name-only definitions
+(deserialized registries with no `fn`) verbatim, and raises a CLEAR
+`TypeError("... is neither a callable nor a registered tool name")` for
+anything else. Verified with the 8 real AEGIS tools: ship file written
+(9,879 bytes), round-trips through `deserialize_tools`.
+
+**Upstream:** needs push to Dexter-cal/Quantum-Frame-work (with BUG-011).
