@@ -60,3 +60,28 @@ While diagnosing BUG-001, reads of the same file flip-flopped between the corrup
 and the fixed text across processes (verified via md5 + `compile()` polls). We pin
 fixes deterministically and re-verify on every load. Worth knowing if you reproduce
 BUG-001 in a managed environment.
+
+## BUG-014 (moderate, FIXED) — `qai.metrics` documented but nonexistent; basic metrics missing
+
+**Where:** `qai/metrics.py` (new facade module); docstring of `qai/core/metrics.py`;
+User Manual Section 11 ("Metrics (`qai.metrics` / `qai.core.metrics`)").
+
+**Symptom:** the manual's metrics section points readers at `qai.metrics`, but
+`import qai.metrics` raised `ModuleNotFoundError`. Worse, the most basic metric
+functions did not exist ANYWHERE in the package — no standalone `accuracy()`,
+`precision()`, `recall()`, or `f1_score()` (accuracy only as a `Model` method),
+and `mean_squared_error()` was promised in `qai/core/metrics.py`'s own module
+docstring but never implemented. `qai/evaluate.py` is an empty facade with 0
+public names. Found 2026-12-16 while writing a smoke test for the core
+`qai.build` → train → score workflow: the first documented pattern a new user
+would write (`qai.metrics.accuracy(y_true, y_pred)`) crashes on a stock install.
+
+**Fix applied:** added `qai/metrics.py` — the documented public facade. It
+re-exports the full `qai.core.metrics` surface and implements the missing
+basics (`accuracy`, `precision`, `recall`, `f1_score`, `f_beta_score`,
+`mean_squared_error`, `root_mean_squared_error`) in the same lazy-sklearn style
+as the rest of the framework. Regression tests in
+`tests/test_metrics_facade.py` (6 tests, including the exact manual usage
+pattern). Verified: import clean, metrics correct, manual pattern passes.
+
+**Discovered:** 2026-12-16, during AEGIS v8 model-status verification.
