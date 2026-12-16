@@ -16,8 +16,8 @@ quantum circuit simulation, qai.data, qai.runtime, vision, audio, nlp, graph, ti
 from __future__ import annotations
 
 # Formal version
-__version__ = "1.8.30"
-__version_info__ = (1, 8, 30)
+__version__ = "1.10.1"
+__version_info__ = (1, 10, 1)
 
 from .core import build, Model, logic, LogicError, CompatibilityError, InputValidationError
 from .core.logic import save_logic_source, load_logic_source
@@ -89,6 +89,24 @@ from .memory import (
 from . import bundle
 from .bundle import (
     Bundle, save_bundle, load_bundle, inspect_bundle, verify_bundle, diff_bundles,
+)
+# MPC (Multi-Party Computation) — privacy-preserving ML
+from . import mpc
+from .mpc import (
+    secret_share, reconstruct, mask_update, secure_aggregate,
+    secure_inference_predict, dp_noise,
+)
+# Tools runtime — ship tools with models for agentic capabilities
+from . import tools_runtime
+from .tools_runtime import (
+    tool, get_tool, list_tools, call_tool, serialize_tools,
+    deserialize_tools, tools_to_prompt, parse_tool_call,
+)
+# Executable bundles — self-contained runnable model files
+from . import executable_bundle
+from .executable_bundle import (
+    create_executable, inspect_executable, verify_executable,
+    run_executable_check,
 )
 # 15 creative ideas
 from . import creative

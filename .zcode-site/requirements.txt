@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+numpy
+scikit-learn
+scipy
+joblib
+threadpoolctl
+psutil

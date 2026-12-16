@@ -24,6 +24,20 @@ from . import BaseTokenizer
 SPECIAL_ORDER = ["<pad>", "<unk>", "<bos>", "<eos>"]
 
 
+def _compat(tok):
+    """BUG-013 hardening: tokenizers 1.0 (Dec 2026) moved encode/decode/
+    get_vocab/get_vocab_size behind ``Tokenizer.compile()`` and removed the
+    trainers API. Return an object that always speaks the classic API so
+    both the 0.x series and 1.0+ work with zero code changes upstream."""
+    if hasattr(tok, "encode"):
+        return tok                      # tokenizers 0.x classic API
+    if hasattr(tok, "compile"):
+        return tok.compile()            # tokenizers 1.0+ CompiledTokenizer
+    raise RuntimeError(
+        "unrecognized `tokenizers` backend object; install 'tokenizers<1.0' "
+        "if you are on an exotic version")
+
+
 class BPETokenizerFast(BaseTokenizer):
     """Byte-level BPE (GPT-2 style) with QAI special-token ids 0..3."""
 
@@ -58,14 +72,18 @@ class BPETokenizerFast(BaseTokenizer):
             show_progress=False,
         )
         tok.train_from_iterator(_iter_docs(docs), trainer=trainer)
-        self._tok = tok
+        self._tok = _compat(tok)
+        self._tok_raw = tok
         self._sync_vocab()
         self._fitted = True
         return self
 
     def _sync_vocab(self) -> None:
         """Mirror vocab into token_to_id / id_to_token for introspection."""
-        self.token_to_id = dict(self._tok.get_vocab(with_added_tokens=True))
+        try:
+            self.token_to_id = dict(self._tok.get_vocab(with_added_tokens=True))
+        except TypeError:               # 1.0 signature takes no kwargs
+            self.token_to_id = dict(self._tok.get_vocab())
         self.id_to_token = {int(v): k for k, v in self.token_to_id.items()}
 
     # ------------------------------------------------------------ encoding
@@ -118,7 +136,7 @@ class BPETokenizerFast(BaseTokenizer):
             "format": "huggingface_tokenizers_v1",
             "lowercase": self.lowercase,
             "target_vocab_size": self.target_vocab_size,
-            "hf_json": self._tok.to_str(),
+            "hf_json": (getattr(self, "_tok_raw", None) or self._tok).to_str(),
         }
         with open(path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False)
@@ -136,7 +154,9 @@ class BPETokenizerFast(BaseTokenizer):
                              f"{payload.get('kind')!r}, head={head[:24]!r})")
         obj = cls(vocab_size=payload.get("target_vocab_size", 32768),
                   lowercase=payload.get("lowercase", False))
-        obj._tok = Tokenizer.from_str(payload["hf_json"])
+        raw = Tokenizer.from_str(payload["hf_json"])
+        obj._tok = _compat(raw)
+        obj._tok_raw = raw
         obj._sync_vocab()
         obj._fitted = True
         return obj

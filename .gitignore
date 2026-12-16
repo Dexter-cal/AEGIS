@@ -3,3 +3,7 @@ node_modules/
 aegis-repo/
 .env
 tool-results/
+secrets/
+v6-kaggle/
+v7-candidate/*.qmodel
+artifacts/**/*.qmodel

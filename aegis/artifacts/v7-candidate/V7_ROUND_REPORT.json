@@ -1,0 +1,163 @@
+{
+  "models": {
+    "core": {
+      "model": "core",
+      "params": 11544064,
+      "config": {
+        "d_model": 256,
+        "n_layers": 4,
+        "n_heads": 4,
+        "block": 256,
+        "batch": 32,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11000,
+        "final_loss": 3.869699442386627,
+        "seconds": 1278.4,
+        "clip_events": 5795
+      },
+      "heldout_ppl_final": 148.739,
+      "variant": "soup",
+      "gsm8k_holdout16": 0.0,
+      "generations": {
+        "Q: what is sql injection and how do I prevent it?\nA:": " What is sql){\n\nfor i in range(i+1):\n for i in range(i+1):\n if i == 0:\n return common\n return common*2\n\nif __name__ == '",
+        "user: hi, can you help me plan my week?\naegis:": " Three years ago, the company bought Dangero jeans to make the wind. He felt it to be a 3-volume, but the company sold a Probiote and had to sell it for a price of 3. He started"
+      },
+      "framework": "1.8.30"
+    },
+    "expert_chat": {
+      "model": "expert_chat",
+      "params": 7624128,
+      "config": {
+        "d_model": 192,
+        "n_layers": 3,
+        "n_heads": 4,
+        "block": 256,
+        "batch": 32,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11000,
+        "final_loss": 4.030341429710388,
+        "seconds": 1115.1,
+        "clip_events": 7681
+      },
+      "heldout_ppl_final": 166.286,
+      "variant": "soup",
+      "gsm8k_holdout16": null,
+      "generations": {
+        "user: how do I stay motivated learning to code?\naegis:": " That doesn't come to the code.\nbegis:\nbegis:\nbegis:oglyph:\ncegis: You can get it on my work, but it does not work.\n\nThe script"
+      },
+      "framework": "1.8.30"
+    },
+    "expert_plan": {
+      "model": "expert_plan",
+      "params": 7624128,
+      "config": {
+        "d_model": 192,
+        "n_layers": 3,
+        "n_heads": 4,
+        "block": 256,
+        "batch": 32,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11000,
+        "final_loss": 4.042169623374939,
+        "seconds": 1115.5,
+        "clip_events": 7668
+      },
+      "heldout_ppl_final": 216.797,
+      "variant": "soup",
+      "gsm8k_holdout16": 0.0,
+      "generations": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": "\nNumber of)=6.\nNumber of)$\nNumber of questions:\nNumber of questions:\nNumber of questions:\nNumber of questions:\nNumber of questions:\nNumber of questions:\nNumber of questions = 1\nNumber"
+      },
+      "framework": "1.8.30"
+    },
+    "expert_code": {
+      "model": "expert_code",
+      "params": 7624128,
+      "config": {
+        "d_model": 192,
+        "n_layers": 3,
+        "n_heads": 4,
+        "block": 256,
+        "batch": 32,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11000,
+        "final_loss": 4.021168076992035,
+        "seconds": 1115.2,
+        "clip_events": 7796
+      },
+      "heldout_ppl_final": 181.172,
+      "variant": "soup",
+      "gsm8k_holdout16": null,
+      "generations": {
+        "Task: write a python function that reverses a string\n": " binary_string = length(string)\n if true :\n if false :\n if True :\n return false :\n else:\n return False :\n return false :\n if False:\n if False :\n return False:\n"
+      },
+      "framework": "1.8.30"
+    },
+    "expert_tool-use": {
+      "model": "expert_tool-use",
+      "params": 7624128,
+      "config": {
+        "d_model": 192,
+        "n_layers": 3,
+        "n_heads": 4,
+        "block": 256,
+        "batch": 32,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11000,
+        "final_loss": 4.018532769680023,
+        "seconds": 1115.1,
+        "clip_events": 7187
+      },
+      "heldout_ppl_final": 176.348,
+      "variant": "soup",
+      "gsm8k_holdout16": null,
+      "generations": {
+        "SYSTEM: You can call functions to answer questions.\nUSER: Wh": "- When you have the weather on earth, you risk to keep's temperature from the weather, you can see if you have any life.\n- Is the weather from the important weather on earth?\n- What are the weather and the"
+      },
+      "framework": "1.8.30"
+    },
+    "expert_it-security": {
+      "model": "expert_it-security",
+      "params": 7624128,
+      "config": {
+        "d_model": 192,
+        "n_layers": 3,
+        "n_heads": 4,
+        "block": 256,
+        "batch": 32,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11000,
+        "final_loss": 4.044946811199188,
+        "seconds": 1114.5,
+        "clip_events": 7278
+      },
+      "heldout_ppl_final": 160.32,
+      "variant": "soup",
+      "gsm8k_holdout16": null,
+      "generations": {
+        "Q: how does a firewall filter traffic?\nA:": "X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:X:"
+      },
+      "framework": "1.8.30"
+    }
+  },
+  "tokens_pretrain": 97280512,
+  "total_seconds": 7387.3
+}

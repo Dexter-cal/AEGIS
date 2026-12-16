@@ -751,3 +751,9 @@ __all__ = [
     "PAD_ID", "UNK_ID", "BOS_ID", "EOS_ID",
     "SPECIAL_TOKENS",
 ]
+
+
+# --- Fast Rust-backed BPE (added v5) -----------------------------------
+from .bpe_fast import BPETokenizerFast  # noqa: E402,F401
+
+__all__.append("BPETokenizerFast")

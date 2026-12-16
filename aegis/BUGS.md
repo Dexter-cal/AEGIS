@@ -211,3 +211,39 @@ Workaround shipped in `train_core_v31.py`:
 - Result: stable ~1.8GB RSS, core ppl 186.31 -> 32.18 (-82.7%).
 Lesson for future rounds: never one-shot train anything above ~4M chars in
 this sandbox; use incremental passes and watch RSS.
+
+## BUG-013 (critical, FIXED 2026-12-16) — uncommitted kernel-created modules + tokenizers 1.0 API break killed v8 kernel run #1
+
+**Where:** `qai-framework/qai/tokenizers/bpe_fast.py` (the whole file
+lived only inside a v7 Kaggle session; commit 828b1d7 later restored it) +
+unpinned kernel deps.
+
+**Symptom 1 (missing module):** the first `aegis-v8-gb-scale-fluency`
+kernel (pushed 2026-12-15 20:26 UTC) imports
+`from qai.tokenizers.bpe_fast import BPETokenizerFast`, but the repo it
+clones did not contain the module at clone time — crash minutes after
+start, 0-byte output, a full Tesla T4 session wasted while the API kept
+reporting "running".
+
+**Symptom 2 (dependency drift):** `pip install tokenizers` (unpinned) now
+resolves to `tokenizers 1.0.0`, which removed the classic API —
+`encode/encode_batch/decode/get_vocab/get_vocab_size` moved behind
+`Tokenizer.compile()` and `trainers`/`train_from_iterator` are gone
+entirely. Both `load()` (`_sync_vocab` → `get_vocab`) and `save()`
+(`to_str`) broke on a fresh pip resolve, so even with the module restored
+the kernel would have crashed a second time.
+
+**Fix applied:**
+1. `_compat()` guard in `bpe_fast.py`: 0.x objects pass through; 1.0+
+   objects are wrapped via `.compile()` (classic surface restored);
+   `get_vocab(with_added_tokens=...)` falls back to the 1.0 signature;
+   `save()` serializes from the raw tokenizer (`_tok_raw.to_str()`).
+2. Verified against the REAL v7 artifact
+   (`artifacts/v7-candidate/core_tokenizer.json`): load → encode → decode
+   roundtrip → save → load, 32,768 vocab, `kind`-first wrapper intact.
+3. Kernel deps pinned: `tokenizers<1.0`, `datasets<4.0`.
+
+**Lesson (process bug, not just code bug):** anything a kernel session
+creates under `qai/` must be committed BEFORE pushing a kernel that
+imports it, and a fresh-clone `python -c "import qai"` smoke test must
+pass before any long GPU launch. Repos drift; GPUs bill either way.
