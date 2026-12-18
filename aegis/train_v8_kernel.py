@@ -95,7 +95,10 @@ print(f"[tokenizer] vocab={tok.vocab_size}", flush=True)
 
 OUT = "/kaggle/working"
 # packs are scratch (GBs) — keep them OUT of the kernel output (models only)
-PACKS = "/tmp/aegis_packs" if os.path.isdir("/tmp") else os.path.join(OUT, "packs")
+# packs live in /kaggle/working so they SURVIVE a cancelled/crashed run
+# (v8 run #1 lost its packs to /tmp — BUG-V8-1 lesson). Output quota ~20GB
+# is plenty: 375M uint16 tokens ~= 750MB.
+PACKS = os.path.join(OUT, "packs")
 os.makedirs(PACKS, exist_ok=True)
 
 # ------------------------------------------------------- stage 1: data --
@@ -351,6 +354,20 @@ POOLS = {
 print("\n[stage1] STREAM + CLEAN + PACK (GB-scale, block=%d)" % BLOCK, flush=True)
 TRAIN, VAL = {}, {}
 for name, (it, target) in POOLS.items():
+    # resume: reuse packs saved by an earlier run when present (kernel
+    # restarts should not pay the streaming cost twice)
+    cached_tr = os.path.join(PACKS, f"{name}_train.npy")
+    cached_va = os.path.join(PACKS, f"{name}_val.npy")
+    if os.path.exists(cached_tr) and os.path.exists(cached_va):
+        try:
+            TRAIN[name] = np.load(cached_tr)
+            VAL[name] = np.load(cached_va)
+            print(f"[pack:{name}] RESUMED from cache: "
+                  f"{TRAIN[name].shape[0]:,} train blocks "
+                  f"({TRAIN[name].shape[0]*BLOCK:,} tokens)", flush=True)
+            continue
+        except Exception as e:
+            print(f"[pack:{name}] cache unreadable ({e}) — restreaming", flush=True)
     if left_s() < 8.6 * 3600:
         print(f"[stage1] time guard: stopping packing before {name}", flush=True)
         break
@@ -370,7 +387,11 @@ with open(os.path.join(OUT, "pack_manifest.json"), "w") as f:
         "targets": TARGETS,
     }, f, indent=2)
 
-if not TRAIN.get("chat"):
+# BUG-V8-1 fix (run #1 crashed here): TRAIN values are numpy arrays, so
+# `not TRAIN.get("chat")` raises "truth value of an array is ambiguous".
+# An empty ndarray is falsy-safe only via len(), never via `not`.
+_chat = TRAIN.get("chat")
+if _chat is None or len(_chat) == 0:
     raise RuntimeError("chat pool failed to build — aborting round (strict)")
 
 ALL_TRAIN = np.concatenate([TRAIN[k] for k in TRAIN if TRAIN.get(k) is not None])
@@ -774,7 +795,12 @@ report = {"model": name, "params": npar,
           "generations": gens, "framework": qai.__version__}
 verified_save(model, tok, name, report)
 summary["models"][name] = report
-print(f"[{name}] ACCEPTED={accepted}", flush=True)
+# incremental partial report: core ships even if experts later crash
+summary["tokens_packed"] = {k: int(v.shape[0]) * BLOCK
+                            for k, v in TRAIN.items() if v is not None}
+with open(os.path.join(OUT, "V8_ROUND_REPORT.json"), "w") as f:
+    json.dump(summary, f, indent=2)
+print(f"[{name}] ACCEPTED={accepted} (partial report written)", flush=True)
 del model, pre_sd
 torch.cuda.empty_cache()
 
@@ -877,7 +903,12 @@ for name in EXPERT_ORDER:
     report.update(extra)
     verified_save(model, tok, name, report)
     summary["models"][name] = report
-    print(f"[{name}] ACCEPTED={accepted}", flush=True)
+    # incremental partial report: a cancelled run still ships finished models
+    summary["tokens_packed"] = {k: int(v.shape[0]) * BLOCK
+                                for k, v in TRAIN.items() if v is not None}
+    with open(os.path.join(OUT, "V8_ROUND_REPORT.json"), "w") as f:
+        json.dump(summary, f, indent=2)
+    print(f"[{name}] ACCEPTED={accepted} (partial report written)", flush=True)
     del model, pre_sd
     torch.cuda.empty_cache()
 
