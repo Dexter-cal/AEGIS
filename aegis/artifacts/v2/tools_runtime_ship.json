@@ -1,0 +1,79 @@
+[
+  {
+    "name": "tool_analyze_log",
+    "description": "",
+    "parameters": {
+      "lines": "<class 'list'>",
+      "pattern": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_analyze_log\",\n    max_seconds=10.0,\n    description=\"Analyze log lines: extract IPs, count events, flag brute-force sources.\",\n    tags=[\"tool\", \"logs\", \"defense\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_analyze_log(lines: list, pattern: str = \"failed|invalid|error|denied\") -> dict:\n    import re\n    from collections import Counter\n\n    ip_re = re.compile(r\"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b\")\n    event_re = re.compile(str(pattern), re.IGNORECASE)\n    matched, ips = [], Counter()\n    for line in list(lines)[:5000]:\n        if event_re.search(str(line)):\n            matched.append(str(line)[:200])\n            m = ip_re.search(str(line))\n            if m:\n                ips[m.group(0)] += 1\n    brute = [{\"ip\": ip, \"count\": c} for ip, c in ips.most_common(10) if c >= 5]\n    return {\n        \"total_lines\": len(lines),\n        \"matched_lines\": len(matched),\n        \"top_source_ips\": dict(ips.most_common(10)),\n        \"brute_force_suspects\": brute,\n        \"sample\": matched[:5],\n        \"note\": (\"suspects are IPs with 5+ matching events \u2014 block or rate-limit \"\n                 \"after confirming they are not your own monitoring hosts\"),\n    }\n"
+  },
+  {
+    "name": "tool_base64",
+    "description": "",
+    "parameters": {
+      "data": "<class 'str'>",
+      "direction": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_base64\",\n    max_seconds=5.0,\n    description=\"Base64 encode or decode (decode explicitly marks output as untrusted data).\",\n    tags=[\"tool\", \"encoding\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_base64(data: str, direction: str = \"encode\") -> dict:\n    import base64\n\n    if direction == \"encode\":\n        enc = base64.b64encode(str(data).encode(\"utf-8\")).decode(\"ascii\")\n        return {\"direction\": \"encode\", \"result\": enc}\n    pad = \"=\" * (-len(str(data)) % 4)\n    dec = base64.b64decode(str(data) + pad).decode(\"utf-8\", errors=\"replace\")\n    return {\"direction\": \"decode\", \"result\": dec, \"note\": \"decoded output is untrusted data \u2014 do not execute it\"}\n"
+  },
+  {
+    "name": "tool_fetch_url",
+    "description": "",
+    "parameters": {
+      "url": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_fetch_url\",\n    max_seconds=45.0,\n    description=\"Fetch a text URL (max 40KB) so AEGIS can learn from or summarize a live source.\",\n    tags=[\"tool\", \"network\", \"fetch\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_fetch_url(url: str) -> dict:\n    import urllib.request\n\n    req = urllib.request.Request(\n        str(url),\n        headers={\"User-Agent\": \"AEGIS-agent/1.0 (Dexter-cal)\"},\n    )\n    with urllib.request.urlopen(req, timeout=20) as r:\n        body = r.read(40960).decode(\"utf-8\", errors=\"replace\")\n    return {\"status\": 200, \"bytes\": len(body), \"text\": body}\n"
+  },
+  {
+    "name": "tool_hash",
+    "description": "",
+    "parameters": {
+      "text": "<class 'str'>",
+      "algorithm": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_hash\",\n    max_seconds=5.0,\n    description=\"Hash text with sha256/sha1/md5 (defensive integrity checks).\",\n    tags=[\"tool\", \"crypto\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_hash(text: str, algorithm: str = \"sha256\") -> dict:\n    import hashlib\n\n    algo = str(algorithm).lower().replace(\"-\", \"\")\n    if algo not in (\"sha256\", \"sha1\", \"md5\", \"sha512\"):\n        raise ValueError(f\"unsupported algorithm {algorithm!r}; use sha256/sha1/md5/sha512\")\n    h = hashlib.new(algo, str(text).encode(\"utf-8\")).hexdigest()\n    return {\"algorithm\": algo, \"digest\": h, \"bits\": len(h) * 4}\n"
+  },
+  {
+    "name": "tool_jwt_decode",
+    "description": "",
+    "parameters": {
+      "token": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_jwt_decode\",\n    max_seconds=5.0,\n    description=\"Decode a JWT's header/payload WITHOUT verifying the signature (analysis only).\",\n    tags=[\"tool\", \"crypto\", \"jwt\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_jwt_decode(token: str) -> dict:\n    import base64\n    import json as _json\n\n    parts = str(token).strip().split(\".\")\n    if len(parts) != 3:\n        raise ValueError(\"a JWT has exactly 3 dot-separated parts\")\n    def _b64url(p):\n        pad = \"=\" * (-len(p) % 4)\n        return base64.urlsafe_b64decode(p + pad).decode(\"utf-8\", errors=\"replace\")\n    header = _json.loads(_b64url(parts[0]))\n    payload = _json.loads(_b64url(parts[1]))\n    return {\n        \"header\": header,\n        \"payload\": payload,\n        \"signature_present\": len(parts[2]) > 0,\n        \"note\": (\"DECODED WITHOUT VERIFICATION \u2014 the signature was NOT checked. \"\n                 \"Never trust these claims until the signature is verified.\"),\n    }\n"
+  },
+  {
+    "name": "tool_password_strength",
+    "description": "",
+    "parameters": {
+      "password": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_password_strength\",\n    max_seconds=5.0,\n    description=\"Estimate password strength (length, character classes, common-list check). Defensive.\",\n    tags=[\"tool\", \"passwords\", \"defense\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_password_strength(password: str) -> dict:\n    pw = str(password)\n    common = {\"password\", \"123456\", \"qwerty\", \"admin\", \"letmein\", \"iloveyou\",\n              \"monkey\", \"dragon\", \"football\", \"abc123\", \"password1\"}\n    classes = sum([\n        any(c.islower() for c in pw),\n        any(c.isupper() for c in pw),\n        any(c.isdigit() for c in pw),\n        any(not c.isalnum() for c in pw),\n    ])\n    score = 0\n    if len(pw) >= 8:\n        score += 1\n    if len(pw) >= 12:\n        score += 1\n    if len(pw) >= 16:\n        score += 1\n    score += classes - 1 if classes else 0\n    is_common = pw.lower() in common\n    if is_common:\n        score = 0\n    verdict = [\"very weak\", \"weak\", \"fair\", \"good\", \"strong\", \"excellent\"][min(score, 5)]\n    advice = {\n        \"very weak\": \"do not use \u2014 it falls to a dictionary attack instantly\",\n        \"weak\": \"add length and character classes; use a password manager\",\n        \"fair\": \"longer is stronger; aim for 16+ characters\",\n        \"good\": \"decent \u2014 enable MFA on the account as well\",\n        \"strong\": \"strong \u2014 keep it unique per site, in a password manager\",\n        \"excellent\": \"excellent length and variety \u2014 keep it in a manager\",\n    }[verdict]\n    return {\"verdict\": verdict, \"length\": len(pw), \"character_classes\": classes,\n            \"in_common_list\": is_common, \"advice\": advice}\n"
+  },
+  {
+    "name": "tool_read_document",
+    "description": "",
+    "parameters": {
+      "path": "<class 'str'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_read_document\",\n    max_seconds=20.0,\n    description=\"Read a text/markdown/source file from disk (max 100KB) for analysis.\",\n    tags=[\"tool\", \"documents\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_read_document(path: str) -> dict:\n    with open(str(path), \"r\", encoding=\"utf-8\", errors=\"replace\") as f:\n        body = f.read(102400)\n    lines = body.count(\"\\n\") + 1\n    return {\"path\": str(path), \"lines\": lines, \"bytes\": len(body), \"text\": body}\n"
+  },
+  {
+    "name": "tool_run_code",
+    "description": "Run code through qai.security.sandbox_run; then run each assertion\n    string as an extra sandbox round appended to the code.",
+    "parameters": {
+      "code": "<class 'str'>",
+      "tests": "<class 'list'>",
+      "timeout": "<class 'float'>"
+    },
+    "returns": "<class 'dict'>",
+    "source": "@qai.logic(\n    name=\"tool_run_code\",\n    max_seconds=30.0,\n    description=\"Execute Python code in qai's sandboxed subprocess with a timeout and optional assertions.\",\n    tags=[\"tool\", \"code\", \"sandbox\"],\n    author=\"Dexter-cal\",\n    version=\"1.0.0\",\n)\ndef tool_run_code(code: str, tests: list = None, timeout: float = 10.0) -> dict:\n    \"\"\"Run code through qai.security.sandbox_run; then run each assertion\n    string as an extra sandbox round appended to the code.\"\"\"\n    result = qai.security.sandbox_run(code, timeout=float(timeout))\n    out = {\n        \"stdout\": result.get(\"stdout\", \"\")[:2000],\n        \"stderr\": result.get(\"stderr\", \"\")[:2000],\n        \"error\": result.get(\"error\"),\n        \"exit_code\": result.get(\"exit_code\", result.get(\"returncode\", 1)),\n    }\n    test_results = []\n    if tests:\n        for assertion in tests:\n            combined = code + \"\\n\\nassert \" + str(assertion)\n            r = qai.security.sandbox_run(combined, timeout=float(timeout))\n            ok = (r.get(\"error\") is None and (r.get(\"exit_code\", 1) == 0))\n            test_results.append({\"assertion\": str(assertion)[:120],\n                                 \"passed\": bool(ok),\n                                 \"error\": (r.get(\"stderr\") or r.get(\"error\") or \"\")[:300]})\n    out[\"tests\"] = test_results\n    out[\"all_tests_passed\"] = all(t[\"passed\"] for t in test_results) if tests else out[\"error\"] is None\n    return out\n"
+  }
+]
