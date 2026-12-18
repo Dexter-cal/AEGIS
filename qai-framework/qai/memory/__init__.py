@@ -451,6 +451,14 @@ class RetrievalMemory:
         self._audit_log: List[Dict[str, Any]] = []
         self._embedder_state: Optional[dict] = None  # for TFIDFEmbedder
 
+        # BUG-015 fix: incremental matrix buffer. The old `_cosine_all`
+        # np.stack()ed ALL stored vectors on EVERY add/search, making bulk
+        # index builds O(N^2) in copied memory (a 6k-chunk build took
+        # 20+ minutes). The buffer doubles capacity on demand (amortized
+        # O(1) append) and is invalidated by pop/clear/load.
+        self._mat_buf: Optional[np.ndarray] = None
+        self._mat_count = 0
+
         # If embed_fn is a TFIDFEmbedder, capture its state on save
         if isinstance(embed_fn, TFIDFEmbedder):
             self._embedder_is_tfidf = True
@@ -475,6 +483,7 @@ class RetrievalMemory:
         self._texts.append(text)
         self._metadatas.append(dict(metadata or {}))
         self._vectors.append(vec)
+        self._buf_append(vec)
 
         # Detect conflicts (high-similarity existing items)
         conflicts: List[Dict] = []
@@ -499,11 +508,34 @@ class RetrievalMemory:
         })
         return new_id, conflicts
 
+    def _buf_append(self, vec: np.ndarray) -> None:
+        """Append a row to the incremental matrix buffer (BUG-015)."""
+        v = np.asarray(vec, dtype=np.float32).reshape(1, -1)
+        if self._mat_buf is None:
+            self._mat_buf = np.zeros((64, v.shape[1]), dtype=np.float32)
+            self._mat_count = 0
+        if self._mat_count >= self._mat_buf.shape[0]:
+            grown = np.zeros((self._mat_buf.shape[0] * 2, v.shape[1]),
+                             dtype=np.float32)
+            grown[: self._mat_count] = self._mat_buf[: self._mat_count]
+            self._mat_buf = grown
+        self._mat_buf[self._mat_count] = v[0]
+        self._mat_count += 1
+
+    def _buf_invalidate(self) -> None:
+        """Drop the incremental buffer after pop/clear/load mutations."""
+        self._mat_buf = None
+        self._mat_count = 0
+
     def _cosine_all(self, vec: np.ndarray) -> np.ndarray:
         """Cosine similarity of `vec` against all stored vectors. Assumes L2-normalized."""
-        if not self._vectors:
+        n = len(self._vectors)
+        if n == 0:
             return np.zeros(0, dtype=np.float32)
-        M = np.stack(self._vectors)  # (N, dim)
+        # fast path: incremental buffer is in sync with the vector list
+        if self._mat_buf is not None and self._mat_count == n:
+            return self._mat_buf[:n] @ vec
+        M = np.stack(self._vectors)  # (N, dim) — slow fallback (mutations)
         return M @ vec  # both normalized, so dot product = cosine
 
     def search(
@@ -569,6 +601,7 @@ class RetrievalMemory:
         self._texts.pop(idx)
         self._metadatas.pop(idx)
         self._vectors.pop(idx)
+        self._buf_invalidate()  # BUG-015: buffer no longer in sync
         self._audit_log.append({
             "action": "remove", "id": item_id, "timestamp": time.time(),
         })
@@ -589,6 +622,7 @@ class RetrievalMemory:
         self._texts.clear()
         self._metadatas.clear()
         self._vectors.clear()
+        self._buf_invalidate()  # BUG-015: buffer no longer in sync
         self._audit_log.append({
             "action": "clear", "timestamp": time.time(), "n_items": n,
         })
@@ -640,6 +674,7 @@ class RetrievalMemory:
         mem._metadatas = [dict(m) for m in state["metadatas"]]
         mem._vectors = [np.asarray(v, dtype=np.float32) for v in state["vectors"]]
         mem._next_id = state["next_id"]
+        mem._buf_invalidate()  # BUG-015: rebuild buffer lazily on next scan
         return mem
 
     # ------------------------------------------------------------------

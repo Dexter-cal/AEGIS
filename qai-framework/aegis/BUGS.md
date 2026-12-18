@@ -85,3 +85,28 @@ as the rest of the framework. Regression tests in
 pattern). Verified: import clean, metrics correct, manual pattern passes.
 
 **Discovered:** 2026-12-16, during AEGIS v8 model-status verification.
+
+## BUG-015 (major perf, FIXED) — `RetrievalMemory.add` is O(N²): bulk index builds appear to hang
+
+**Where:** `qai/memory/__init__.py` — `RetrievalMemory._cosine_all()` (called
+from `add()` and `search()`).
+
+**Symptom:** `_cosine_all()` did `np.stack(self._vectors)` — re-stacking the
+ENTIRE vector store on EVERY add and every search. Building a knowledge index
+therefore copies O(N²) memory: AEGIS's 6k-chunk corpus build sat at 100% CPU
+for 22+ CPU-minutes with no output and looked hung (found via py-spy stack
+dump of the live agent load, 2026-12-18). At dim=1024 the per-add cost grows
+linearly, so the 6,000th add re-copied ~24 MB every time.
+
+**Fix applied:** incremental matrix buffer (`_mat_buf`) with capacity doubling
+— amortized O(1) append per add; `_cosine_all()` uses `buf[:n] @ vec` when the
+buffer is in sync, falls back to the old `np.stack` after mutations; buffer
+invalidated by `remove()`, `clear()`, and `from_state()`. Semantics unchanged
+(conflict detection still runs per add).
+
+**Measured:** 6,000 adds @ dim=1024 with conflict scan ON: **12.7 s (473
+adds/s)** — the same build that previously ran 20+ minutes. Regression tests
+in `tests/test_retrieval_memory_bug015.py` (correctness of add/search/conflict/
+remove/clear round-trips + speed gate).
+
+**Discovered:** 2026-12-18, during the live fluency probe of AEGIS 2.7.0.
