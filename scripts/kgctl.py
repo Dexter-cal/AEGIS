@@ -66,14 +66,19 @@ def _post(path: str, payload: dict | None = None, **params):
 def kernel_push(owner: str, slug: str, script_path: str, gpu: bool = False,
                 datasets: list[str] | None = None, title: str = "",
                 internet: bool = True) -> dict:
+    """2026-12-18: Kaggle changed the /kernels/push schema.
+    OLD (broken now): {"ID": {"userName","kernelSlug"}, "title", "source"}
+    -> 400 "Invalid value for 'ID'" / "Invalid slug".
+    NEW (matches official kaggle-cli ApiSaveKernelRequest):
+      slug = "owner/kernelSlug" full string, newTitle = title, text = source."""
     with open(script_path, encoding="utf-8") as f:
         source = f.read()
     payload = {
-        "ID": {"userName": owner, "kernelSlug": slug},
-        "title": title or slug.replace("-", " "),
+        "slug": f"{owner}/{slug}",
+        "newTitle": title or slug.replace("-", " "),
+        "text": source,
         "language": "python",
         "kernelType": "script",
-        "source": source,
         "enableGpu": gpu,
         "enableTpu": False,
         "enableInternet": internet,
