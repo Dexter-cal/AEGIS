@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS — defensive IT agent</title>
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #111823; --line: #1e2a3a;
+    --text: #dce6f2; --dim: #7c8ba1; --acc: #4cc2ff; --ok: #3ecf8e;
+    --warn: #ffb454; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 60px; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: 1px; }
+  h1 span { color: var(--acc); }
+  .sub { color: var(--dim); font-size: 13px; }
+  .modes { display: flex; gap: 8px; margin: 18px 0 10px; }
+  .modes button {
+    background: var(--panel); color: var(--dim); border: 1px solid var(--line);
+    padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  .modes button.on { color: var(--acc); border-color: var(--acc); }
+  #chat { background: var(--panel); border: 1px solid var(--line);
+          border-radius: 12px; padding: 16px; height: 480px;
+          overflow-y: auto; font-size: 14px; }
+  .me, .ai { margin: 10px 0; }
+  .me b { color: var(--acc); }
+  .ai b { color: var(--ok); }
+  .ai pre { white-space: pre-wrap; font-family: var(--mono); font-size: 12.5px;
+            color: var(--text); margin: 4px 0 0; }
+  .bar { display: flex; gap: 8px; margin-top: 12px; }
+  input { flex: 1; background: var(--panel); border: 1px solid var(--line);
+          color: var(--text); padding: 12px 14px; border-radius: 10px;
+          font-size: 14px; outline: none; }
+  input:focus { border-color: var(--acc); }
+  button.send { background: var(--acc); border: 0; color: #04121c;
+                font-weight: 700; padding: 0 22px; border-radius: 10px;
+                cursor: pointer; }
+  .hint { color: var(--dim); font-size: 12px; margin-top: 8px; }
+  .defs { display: flex; flex-direction: column; gap: 10px; }
+  .defs .word { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .defs .word h3 { margin: 0 0 4px; color: var(--acc); }
+  .defs .pos { color: var(--dim); font-style: italic; font-size: 12px; }
+  .defs .syn { color: var(--warn); font-size: 12.5px; margin-top: 4px; }
+  .defs .ex { color: var(--dim); font-size: 12.5px; margin-top: 4px; }
+  .pill { display: inline-block; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 999px;
+          padding: 2px 10px; font-size: 12px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AEG<span>IS</span></h1>
+    <span class="pill">v2.7.0 · MoE 6 brains</span>
+    <span class="sub">self-improving defensive IT agent — built on QAI</span>
+  </header>
+
+  <div class="modes">
+    <button id="m-chat" class="on" onclick="mode('chat')">CHAT</button>
+    <button id="m-ask" onclick="mode('ask')">ASK · GROUNDED</button>
+    <button id="m-define" onclick="mode('define')">DEFINE</button>
+  </div>
+
+  <div id="chat"></div>
+
+  <div class="bar">
+    <input id="box" placeholder="Type and press Enter…"
+           onkeydown="if(event.key==='Enter')send()">
+    <button class="send" onclick="send()">Send</button>
+  </div>
+  <div class="hint" id="hint">
+    CHAT: talk to the conversational brain · ASK: grounded answers from verified
+    knowledge · DEFINE: real WordNet dictionary, 48k words, zero hallucination
+  </div>
+</div>
+
+<script>
+let MODE = 'chat';
+function mode(m) {
+  MODE = m;
+  ['chat','ask','define'].forEach(k => {
+    document.getElementById('m-'+k).classList.toggle('on', k===m);
+  });
+  document.getElementById('hint').textContent =
+    m==='chat' ? "CHAT: talk to the conversational brain" :
+    m==='ask'  ? "ASK: grounded answers from verified knowledge" :
+                 "DEFINE: try 'serendipity', 'firewall', 'ephemeral', or a misspelling like 'serindipity'";
+}
+
+function add(who, text) {
+  const c = document.getElementById('chat');
+  const d = document.createElement('div');
+  d.className = who === 'me' ? 'me' : 'ai';
+  const b = document.createElement('b');
+  b.textContent = who === 'me' ? 'you › ' : 'aegis › ';
+  d.appendChild(b);
+  if (MODE === 'define' && who === 'ai' && text.startsWith('{')) {
+    renderDefine(d, JSON.parse(text));
+  } else {
+    const pre = document.createElement('pre');
+    pre.textContent = text;
+    d.appendChild(pre);
+  }
+  c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+function renderDefine(d, res) {
+  const r = res.result || res;
+  const box = document.createElement('div');
+  box.className = 'defs';
+  if (!r.found) {
+    box.innerHTML = '<div class="word"><h3>' + (r.word||'') + '</h3>' +
+      '<div class="ex">' + (r.note || 'not in dictionary') +
+      (r.suggestions && r.suggestions.length ? '<br>did you mean: ' +
+        r.suggestions.join(', ') : '') + '</div></div>';
+  } else {
+    let html = '<div class="word"><h3>' + r.word + '</h3>';
+    for (const [pos, defs] of Object.entries(r.definitions || {})) {
+      for (const def of defs) {
+        html += '<div><span class="pos">(' + pos + ')</span> ' + def + '</div>';
+      }
+    }
+    if (r.synonyms && r.synonyms.length)
+      html += '<div class="syn">synonyms: ' + r.synonyms.join(', ') + '</div>';
+    if (r.example) html += '<div class="ex">“' + r.example + '”</div>';
+    if (r.suggestions && r.suggestions.length)
+      html += '<div class="ex">(corrected your spelling → ' + r.word + ')</div>';
+    html += '</div>';
+  }
+  box.innerHTML && d.appendChild(box);
+}
+
+async function send() {
+  const box = document.getElementById('box');
+  const text = box.value.trim();
+  if (!text) return;
+  box.value = '';
+  add('me', text);
+  const c = document.getElementById('chat');
+  const wait = document.createElement('div');
+  wait.className = 'ai'; wait.innerHTML = '<b>aegis › </b>thinking…';
+  c.appendChild(wait); c.scrollTop = c.scrollHeight;
+  try {
+    if (MODE === 'define') {
+      const r = await fetch('/define?word=' + encodeURIComponent(text));
+      const j = await r.json();
+      wait.remove();
+      add('ai', j.ok ? JSON.stringify(j) : (j.error || 'error'));
+    } else {
+      const ep = MODE === 'chat' ? '/chat' : '/ask';
+      const r = await fetch(ep, { method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(MODE === 'chat'
+            ? {message: text} : {question: text}) });
+      const j = await r.json();
+      wait.remove();
+      add('ai', j.reply || j.error || 'no reply');
+    }
+  } catch (e) {
+    wait.remove();
+    add('ai', 'connection error: ' + e);
+  }
+}
+</script>
+</body>
+</html>

@@ -64,13 +64,16 @@ def _post(path: str, payload: dict | None = None, **params):
 
 # --------------------------------------------------------------- kernels
 def kernel_push(owner: str, slug: str, script_path: str, gpu: bool = False,
-                datasets: list[str] | None = None, title: str = "",
+                datasets: list[str] | None = None,
+                kernel_sources: list[str] | None = None, title: str = "",
                 internet: bool = True) -> dict:
     """2026-12-18: Kaggle changed the /kernels/push schema.
     OLD (broken now): {"ID": {"userName","kernelSlug"}, "title", "source"}
     -> 400 "Invalid value for 'ID'" / "Invalid slug".
     NEW (matches official kaggle-cli ApiSaveKernelRequest):
-      slug = "owner/kernelSlug" full string, newTitle = title, text = source."""
+      slug = "owner/kernelSlug" full string, newTitle = title, text = source.
+    2026-12-19: kernelDataSources added — mount another kernel's output
+    (e.g. "owner/slug") as an input so packed data can be resumed."""
     with open(script_path, encoding="utf-8") as f:
         source = f.read()
     payload = {
@@ -85,7 +88,7 @@ def kernel_push(owner: str, slug: str, script_path: str, gpu: bool = False,
         "isPrivate": True,
         "datasetDataSources": datasets or [],
         "competitionDataSources": [],
-        "kernelDataSources": [],
+        "kernelDataSources": kernel_sources or [],
         "categoryIds": [],
     }
     r = _post("/kernels/push", payload)
@@ -195,14 +198,16 @@ def main() -> None:
     ap.add_argument("args", nargs="*")
     ap.add_argument("--gpu", action="store_true")
     ap.add_argument("--datasets", default="")
+    ap.add_argument("--kernels", default="")
     ap.add_argument("--title", default="")
     a = ap.parse_args()
 
     if a.cmd == "kernel" and a.args[0] == "push":
         owner, slug, script = a.args[1:4]
         dsets = [d for d in a.datasets.split(",") if d]
+        ksrcs = [k for k in a.kernels.split(",") if k]
         res = kernel_push(owner, slug, script, gpu=a.gpu, datasets=dsets,
-                          title=a.title)
+                          kernel_sources=ksrcs, title=a.title)
         print(json.dumps(res, indent=2))
     elif a.cmd == "kernel" and a.args[0] == "status":
         print(json.dumps(kernel_status(a.args[1], a.args[2]), indent=2))

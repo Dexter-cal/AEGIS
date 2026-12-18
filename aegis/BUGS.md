@@ -247,3 +247,38 @@ the kernel would have crashed a second time.
 creates under `qai/` must be committed BEFORE pushing a kernel that
 imports it, and a fresh-clone `python -c "import qai"` smoke test must
 pass before any long GPU launch. Repos drift; GPUs bill either way.
+
+---
+
+## BUG-015 — @qai.logic deadline kills every tool in threaded servers
+
+**Where:** `qai/core/logic.py`, `_sigalrm_deadline()` used by the `@qai.logic`
+decorator whenever a tool declares `max_seconds`.
+
+**Symptom:** ANY tool call executed outside the main interpreter thread
+crashed with `ValueError: signal only works in main thread of the main
+interpreter`. Every AEGIS tool (`tool_run_code`, `tool_lookup_word`, …)
+returns HTTP 500 under FastAPI/uvicorn (threadpool workers), gunicorn
+workers, or any background executor. Found live: the AEGIS web `/define`
+endpoint failed on its first request, 2026-12-19.
+
+**Why it matters:** the framework's own docs push QAI as server-ready; a
+decorator that works only on the main thread silently breaks the entire
+tool layer in the standard deployment shape (threaded ASGI servers).
+
+**Root cause:** `_sigalrm_deadline()` called `signal.signal(SIGALRM, ...)`
+unconditionally. POSIX forbids signal handlers in non-main threads.
+
+**Fix applied:**
+1. `_sigalrm_deadline()` now checks
+   `threading.current_thread() is threading.main_thread()`; worker threads
+   get the same no-preemption path Windows already used (SIGALRM could
+   never have interrupted them anyway), with the post-hoc elapsed check
+   still reporting overruns. Main-thread callers keep real preemption.
+2. Regression test `tests/test_bug015_threaded_logic.py`: main-thread
+   deadline tool, worker-thread tool call, and tool defined+called entirely
+   inside a worker thread — all pass.
+
+**Lesson:** deadline enforcement is a thread-dependent capability; any
+helper that arms signals must degrade, not crash, when the capability is
+missing.

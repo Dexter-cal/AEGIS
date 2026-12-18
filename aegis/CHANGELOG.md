@@ -308,6 +308,54 @@ The self-improvement loop is closed and measurable end-to-end:
 
 First working agent on QAI 1.8.30 (see git history).
 
+## [2.8.0] — 2026-12-19 — THE DICTIONARY ROUND
+
+Henry: "Maybe teach it also the dictionary for English etc with more sources,
+add more ideas and features."
+
+### New: grounded English dictionary (48,876 words)
+- `scripts/build_dictionary.py` builds `aegis/artifacts/dictionary.json`
+  (WordNet 3.1 definitions + wordfreq zipf ranking, words with zipf >= 1.5
+  — about 1-in-30M coverage; 4 POS groups, synonyms, example sentences).
+- New tool `tool_lookup_word(word, pos)` in `aegis/tools.py`: exact lookup,
+  difflib did-you-mean on misspellings, honest "I will not invent a
+  definition" on unknown words. Zero hallucination: answers come from the
+  artifact, not model weights.
+- `agent_v2` definition intent (what does X mean / define X / synonym of X /
+  use X in a sentence) answered from the dictionary BEFORE any model
+  generation, with visible thought-log. Verified live: serendipity,
+  misspelled "serindipity" -> did-you-mean, ephemeral, firewall.
+
+### New: AEGIS web (rebuilt)
+- `aegis-web/server.py` + `index.html`: CHAT / ASK-GROUNDED / DEFINE modes.
+- `GET /define?word=` serves the dictionary artifact; `POST /chat`,
+  `POST /ask`, `GET /status` as before.
+
+### Fixed: BUG-015 (framework)
+- `@qai.logic` + `max_seconds` crashed EVERY tool in threaded servers
+  (signal.signal outside main thread). Fixed in `qai/core/logic.py` with
+  main-thread guard + regression test. This is why /define 500'd on launch.
+
+### v8 GB-scale round results (Kaggle T4, run-2, COMPLETE)
+- Pools packed from HF streams: chat 238.3M, code 59.8M, plan 2.15M (source
+  ran dry — v9 tops it up), it-security 29.8M tokens.
+- Gates: core ACCEPTED (sft ppl 56.5); expert_chat REJECTED (ppl 72.9,
+  degenerate probes — pool was web prose, not dialogue); expert_code
+  REJECTED (ppl 9.1 but broken generated code caught by syntax gate);
+  expert_tool-use REJECTED (probe not tool-shaped); expert_plan + expert_
+  it-security accepted by numbers (it-security ppl 1.15 = memorization
+  suspicion, flagged for review).
+- Strict-gate verdict: 1 accepted, 3 quarantined — gates did their job.
+
+### v9 kernel (queued: Kaggle GPU weekly quota exhausted, resets Sat 00:00 UTC)
+- `aegis/train_v9_kernel.py` pushed-ready: d640/10L/10H core (~70M params,
+  3.7x v8 core — the v7 capacity lesson), WordNet vocab curriculum pool
+  (25M tokens, 5 drill types incl. spelling drills), TinyStories (60M,
+  narrative fluency), OpenOrca plan top-up (20M), dialogue-first mix,
+  dictionary gate (20-word definition overlap vs WordNet gold), fluency
+  gate, identity gate, repetition gate, and a v8-vs-v9 head-to-head on the
+  SAME probes in V9_ROUND_REPORT.json. Auto-push scheduled after quota reset.
+
 ### 2.7.1 queue (found by the live demo + expert tests, 2026-12-14)
 1. `agent.ask()` lets BM25 retrieval intercept math-shaped questions (the
    Tom's-pencils demo returned retrieved gsm8k CHUNKS with match 1.0 instead

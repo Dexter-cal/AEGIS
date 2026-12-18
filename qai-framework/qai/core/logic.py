@@ -44,9 +44,20 @@ def _sigalrm_deadline(seconds: float):
 
     On POSIX, raises TimeoutError inside the body if `seconds` elapses.
     On non-POSIX, this is a no-op (the caller should check _has_sigalrm()).
+
+    BUG-015 fix (2026-12-19): signal.signal() raises ValueError outside the
+    main interpreter thread, so ANY @qai.logic tool with max_seconds crashed
+    when called from a worker thread — FastAPI/uvicorn threadpools, gunicorn
+    workers, background executors. SIGALRM can never interrupt a non-main
+    thread, so there we degrade to no preemption (same as the Windows path)
+    and let the post-hoc elapsed check report overruns. Main-thread callers
+    (CLI, training kernels) keep real preemption.
     """
-    if not _has_sigalrm():
-        # No SIGALRM (Windows). Best-effort: no enforcement. Callers
+    import threading
+    if not _has_sigalrm() or \
+            threading.current_thread() is not threading.main_thread():
+        # No SIGALRM (Windows), or we are in a worker thread where signal
+        # handlers are forbidden. Best-effort: no enforcement. Callers
         # should fall back to the post-hoc elapsed check.
         yield
         return

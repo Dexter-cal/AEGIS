@@ -42,7 +42,7 @@ from behaviors import (aegis_code_loop_policy, aegis_confidence, aegis_honesty,
                        aegis_verify_before_absorb)
 from knowledge import KnowledgeIndex, compose_answer
 from moe import AEGISMoE
-from tools import (tool_run_code, tool_fetch_url)
+from tools import (tool_lookup_word, tool_run_code, tool_fetch_url)
 from selfprompt import (ConnectionEngine, IDENTITY, InsightLedger,
                         SelfPromptEngine, ensure_identity_corpus,
                         identity_answer, is_identity_question)
@@ -136,6 +136,48 @@ class AEGIS2:
         return self._finish(identity_answer(), text, winner="identity-card",
                             confidence=1.0)
 
+    def _definition_check(self, text: str) -> str | None:
+        """Definition questions are answered from the built-in WordNet
+        dictionary artifact (20k frequency-ranked words) — grounded, zero
+        hallucination, before any model generation happens."""
+        import re as _re
+        m = (_re.search(r"what does\s+[\"']?(.+?)[\"']?\s*mean", text, _re.I)
+             or _re.search(r"define\s+[\"']?(.+?)[\"']?\s*[?.]?$", text, _re.I)
+             or _re.search(r"meaning of\s+(?:the word\s+)?[\"']?(.+?)[\"']?\s*[?.]?$", text, _re.I)
+             or _re.search(r"(?:synonyms?|antonyms?) of\s+(?:the word\s+)?[\"']?(.+?)[\"']?\s*[?.]?$", text, _re.I)
+             or _re.search(r"(?:use|put)\s+[\"']?(.+?)[\"']?\s+in a sentence", text, _re.I))
+        if not m:
+            return None
+        word = m.group(1).strip().strip("\"'?").strip()
+        if not word or len(word.split()) > 3:
+            return None
+        res = tool_lookup_word(word)
+        if not res.get("found"):
+            return None          # fall through to normal routing
+        defs = res["definitions"]
+        pos_names = list(defs)
+        lines = [f"**{res['word']}**"]
+        for p in pos_names:
+            for d in defs[p][:2]:
+                lines.append(f"- ({p}) {d}")
+        if res.get("synonyms"):
+            lines.append("synonyms: " + ", ".join(res["synonyms"][:5]))
+        if res.get("example"):
+            lines.append(f"example: {res['example']}")
+        if res.get("suggestions"):
+            lines.append("(matched from your spelling: did you mean "
+                         + res["suggestions"][0] + "?)")
+        self.thoughts.think(
+            "Can I answer this from my dictionary instead of guessing?",
+            f"yes — '{res['word']}' found in my 20k-word WordNet dictionary; "
+            f"answering from the artifact, not from model weights",
+            f"senses: {sum(len(v) for v in defs.values())}; "
+            f"pos: {', '.join(pos_names)}")
+        self._log("tool_lookup_word", word[:60],
+                  f"found={res['found']} pos={','.join(pos_names)}")
+        return self._finish("\n".join(lines), text, winner="dictionary-artifact",
+                            confidence=0.99)
+
     def ask(self, question: str) -> str:
         self.actions = []
         fin = extract_input_features(question)
@@ -143,6 +185,9 @@ class AEGIS2:
         ident = self._identity_check(question)
         if ident:
             return ident
+        defs_ans = self._definition_check(question)
+        if defs_ans:
+            return defs_ans
         r = self.moe.route(question)
         dom = r["top_domain"]
         self._log("router", question[:120], f"domain={dom} ({r['top_confidence']})")
@@ -203,6 +248,9 @@ class AEGIS2:
         ident = self._identity_check(message)
         if ident:
             return ident
+        defs_ans = self._definition_check(message)
+        if defs_ans:
+            return defs_ans
         gen = self.moe.generate(message, max_new_tokens=64)
         self._log("router", message[:80], str(gen["router"]["probs"]))
         self._log("moe_generate", f"winner={gen['winner']}",

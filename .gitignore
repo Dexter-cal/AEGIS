@@ -7,3 +7,4 @@ secrets/
 v6-kaggle/
 v7-candidate/*.qmodel
 artifacts/**/*.qmodel
+aegis-web/server.log

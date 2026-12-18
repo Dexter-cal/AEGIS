@@ -242,3 +242,63 @@ def tool_password_strength(password: str) -> dict:
     }[verdict]
     return {"verdict": verdict, "length": len(pw), "character_classes": classes,
             "in_common_list": is_common, "advice": advice}
+
+
+# ---------------------------------------------------------------------------
+# DICTIONARY — grounded English vocabulary (v9: taught by real reference data)
+# ---------------------------------------------------------------------------
+_DICT_CACHE: dict | None = None
+
+
+def _dictionary() -> dict:
+    """Lazy-load the WordNet-derived dictionary artifact (4.7MB, 20k words)."""
+    global _DICT_CACHE
+    if _DICT_CACHE is None:
+        import json as _json
+        import os as _os
+        here = _os.path.dirname(_os.path.abspath(__file__))
+        path = _os.path.join(here, "artifacts", "dictionary.json")
+        with open(path, encoding="utf-8") as f:
+            _DICT_CACHE = _json.load(f)["words"]
+    return _DICT_CACHE
+
+
+@qai.logic(
+    name="tool_lookup_word",
+    max_seconds=5.0,
+    description="Look up an English word in the built-in dictionary: definitions by part of speech, synonyms, example sentence. Fuzzy did-you-mean on misspellings.",
+    tags=["tool", "dictionary", "language", "grounding"],
+    author="Dexter-cal",
+    version="1.0.0",
+)
+def tool_lookup_word(word: str, pos: str = "") -> dict:
+    """Exact match first; on miss, rank near-words by similarity so the
+    answer is always grounded in the artifact, never invented."""
+    import difflib
+    w = str(word).strip().lower()
+    words = _dictionary()
+    rec = words.get(w)
+    suggestions = []
+    if rec is None:
+        near = difflib.get_close_matches(w, words.keys(), n=5, cutoff=0.75)
+        suggestions = near
+        # accept the closest match automatically when it is clearly the word
+        if near and difflib.SequenceMatcher(None, w, near[0]).ratio() >= 0.9:
+            rec = words[near[0]]
+            w = near[0]
+    if rec is None:
+        return {"word": str(word), "found": False,
+                "suggestions": suggestions,
+                "note": ("not in my 20k-word dictionary — these words I do know: "
+                         + ", ".join(suggestions)) if suggestions
+                        else "not in my dictionary; I will not invent a definition"}
+    out = {"word": w, "found": True, "zipf_rank": rec["zipf"],
+           "definitions": rec["pos"], "synonyms": rec.get("synonyms", [])}
+    if rec.get("example"):
+        out["example"] = rec["example"]
+    if pos:
+        want = str(pos).lower()
+        out["definitions"] = {k: v for k, v in rec["pos"].items()
+                              if k.startswith(want)} or rec["pos"]
+    out["suggestions"] = suggestions
+    return out
