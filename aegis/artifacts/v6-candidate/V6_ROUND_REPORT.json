@@ -1,0 +1,148 @@
+{
+  "round": "6.0-fluency-math",
+  "device": "Tesla T4",
+  "corpus": {
+    "docs": 106711,
+    "chars": 63799335,
+    "tokenizer_vocab": 16004
+  },
+  "models": {
+    "core": {
+      "qmodel": "core.qmodel",
+      "tokenizer": "core_tokenizer.json"
+    },
+    "chat": {
+      "qmodel": "chat.qmodel",
+      "tokenizer": "chat_tokenizer.json"
+    },
+    "plan": {
+      "qmodel": "plan.qmodel",
+      "tokenizer": "plan_tokenizer.json"
+    },
+    "code": {
+      "qmodel": "code.qmodel",
+      "tokenizer": "code_tokenizer.json"
+    }
+  },
+  "baselines": {
+    "core": 32.18,
+    "chat": 88.88,
+    "plan": 20.44,
+    "code": 19.75
+  },
+  "gsm8k_holdout_16": {
+    "plan": {
+      "n": 16,
+      "correct": 0,
+      "accuracy": 0.0,
+      "seconds": 5.6,
+      "samples": [
+        {
+          "expected": "160",
+          "predicted": "20000",
+          "correct": false
+        },
+        {
+          "expected": "2756",
+          "predicted": "6",
+          "correct": false
+        },
+        {
+          "expected": "560",
+          "predicted": "144",
+          "correct": false
+        },
+        {
+          "expected": "20",
+          "predicted": "2",
+          "correct": false
+        },
+        {
+          "expected": "44",
+          "predicted": "3000",
+          "correct": false
+        },
+        {
+          "expected": "40",
+          "predicted": "120",
+          "correct": false
+        },
+        {
+          "expected": "11",
+          "predicted": "17.50",
+          "correct": false
+        },
+        {
+          "expected": "14",
+          "predicted": "12",
+          "correct": false
+        }
+      ]
+    },
+    "core": {
+      "n": 16,
+      "correct": 0,
+      "accuracy": 0.0,
+      "seconds": 5.3,
+      "samples": [
+        {
+          "expected": "160",
+          "predicted": "1000",
+          "correct": false
+        },
+        {
+          "expected": "2756",
+          "predicted": "1",
+          "correct": false
+        },
+        {
+          "expected": "560",
+          "predicted": "100",
+          "correct": false
+        },
+        {
+          "expected": "20",
+          "predicted": "1400",
+          "correct": false
+        },
+        {
+          "expected": "44",
+          "predicted": "3",
+          "correct": false
+        },
+        {
+          "expected": "40",
+          "predicted": "10",
+          "correct": false
+        },
+        {
+          "expected": "11",
+          "predicted": "1",
+          "correct": false
+        },
+        {
+          "expected": "14",
+          "predicted": "180",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "fluency_spot_checks": {
+    "chat": [
+      "user: hi! how was your day today? aegis: hi! i'm going to travel to a new place in the united states. i want to go to a new home to a great destination. i have a lot of fun activities, like hiking, hiking, and hiking. i ",
+      "user: what do you like to do on weekends? aegis: do you like to do some exercise exercise exercise? you can do this. you can choose a exercise exercise exercise exercise and exercise exercise. you can try to exercise exe",
+      "user: can you tell me something interesting about space? aegis: space is a space space space space, and it is always it is a space space space, or the space space space. it can also be, space, space space, space space, s",
+      "user: i had a rough day at work aegis: the following are the different ways to build a house for a dog. consider using the to do this. if you are in a house, consider using a or. if you have a dog, you might have a dog.",
+      "user: what is your name and who made you? aegis: you may be in a way that is not a good way to make a difference. you could use or to make a difference between a person who is more or a person. you could use a person to "
+    ],
+    "core": [
+      "user: hi! how was your day today? aegis: i am a day. i'm a little nervous, but i am a. i am a big and good place. i am a,. i am a. i have a lot of fun. i have a lot",
+      "user: what do you like to do on weekends? aegis: a can be a good way to do something fun with your dad. they can also be a good idea to make a more challenging. they can also be a good idea to make a sound. a can be a gr",
+      "user: can you tell me something interesting about space? aegis: in the. the is a space - driven space that has the space - driven space space and space. the space space is a space space - driven space space. the space sp",
+      "user: i had a rough day at work aegis: i have a lot of fun to take time to work. i have a lot of fun with my friends and i could! they are very popular on their work, and they have a lot of fun. i think that i can do a",
+      "user: what is your name and who made you? aegis: you are a good friend. your name is sam. what is your name? if you are good at making you feel better, you can do anything you feel like you are best. you are your friend."
+    ]
+  },
+  "holdout_discipline": "gsm8k rows 7300+ and HumanEval-164 are NEVER trained on"
+}

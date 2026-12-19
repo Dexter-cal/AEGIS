@@ -347,14 +347,39 @@ add more ideas and features."
   suspicion, flagged for review).
 - Strict-gate verdict: 1 accepted, 3 quarantined — gates did their job.
 
-### v9 kernel (queued: Kaggle GPU weekly quota exhausted, resets Sat 00:00 UTC)
-- `aegis/train_v9_kernel.py` pushed-ready: d640/10L/10H core (~70M params,
-  3.7x v8 core — the v7 capacity lesson), WordNet vocab curriculum pool
-  (25M tokens, 5 drill types incl. spelling drills), TinyStories (60M,
-  narrative fluency), OpenOrca plan top-up (20M), dialogue-first mix,
-  dictionary gate (20-word definition overlap vs WordNet gold), fluency
-  gate, identity gate, repetition gate, and a v8-vs-v9 head-to-head on the
-  SAME probes in V9_ROUND_REPORT.json. Auto-push scheduled after quota reset.
+### v9 kernel (pushed v2: Kaggle GPU run, weekly quota reset Sat 00:00 UTC)
+- `aegis/train_v9_kernel.py` (v2, 2026-12-19): core **d640/10L/10H
+  (~70M params, 3.7x v8 core)** — the v7 capacity lesson; experts
+  d288/4L -> **d384/6L/h6** (~23M). Expert order: chat FIRST.
+- **DIALOGUE-FIRST chat pool** (v8 run-2 lesson: fineweb web prose
+  filled the pool before any dialogue source ran -> expert_chat
+  quarantined for degenerate probes). New order: smoltalk -> ultrachat
+  -> everyday -> no_robots -> TinyStories (400k stories) -> fineweb-edu
+  -> wikitext, all under the 240M token cap.
+- **NEW dictionary pool** (Henry: "teach it the dictionary"): OpenGloss
+  (`mjbommar/opengloss-dictionary-definitions`: word/POS/definition/
+  synonyms/examples, 3 sentence shapes) + WordNet 2021
+  (`marksverdhei/wordnet-definitions-en-2021`), 10M token target,
+  per-pool min-length floor (28 chars) so short definitions survive.
+- **Plan pool fixed**: OpenMathInstruct-2 (`train_1M` split) bulk
+  reasoning + s1K + MMLU-Pro (v8 plan was 2.15M/45M — source ran dry).
+- **NEW dict-recall gate**: 6 held-out (word, definition) pairs never
+  packed — measures keyword-overlap + coherence on UNSEEN words, so
+  dictionary training must transfer, not memorize.
+- Same strict gates (ppl + coherence + gsm8k/code), auto-train-to-
+  target, soup variant selection, incremental V9_ROUND_REPORT.json.
+
+### Fixed: tool-call format bleed into chat (moe.py, 2026-12-19)
+- Live fluency probes showed greetings returning `< / tool_call >` and
+  `{"":"","":""}` garbage: the tool-use expert (held-out ppl 5.2) is so
+  strong at its format that its template won the verifier on chat turns.
+- New `AEGISMoE._sanitize_toolbleed()`: for every winner whose domain
+  is NOT tool-use, cut at the first tool-call marker, drop empty-key
+  JSON fragments + role-prefixed JSON + punctuation noise runs.
+  Tool-use winners keep their format. Regression test
+  `scripts/test_bleed_fix.py`: 7/7 (all real garbage shapes observed).
+- Verified live: greeting/color/joke turns now return clean English
+  (semantic quality still word-salad at 18.7M params — v9's job).
 
 ### 2.7.1 queue (found by the live demo + expert tests, 2026-12-14)
 1. `agent.ask()` lets BM25 retrieval intercept math-shaped questions (the

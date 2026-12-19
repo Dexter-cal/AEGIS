@@ -1,0 +1,524 @@
+{
+  "models": {
+    "core": {
+      "model": "core",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 26856,
+        "final_loss": 3.283480267524719,
+        "seconds": 7166.2,
+        "clip_events": 1289
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 58.996394816360905,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 61.55,
+            "coherent": false
+          },
+          {
+            "inc": 1,
+            "ppl": 59.0,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 56.462,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 80.0,
+          "actual": 56.46,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "user: hi, can you help me plan my week?\naegis:": {
+              "words": 37,
+              "distinct": 24,
+              "alpha_ratio": 0.99,
+              "repeat": 0.37,
+              "coherent": true
+            },
+            "Q: what is sql injection and how do I prevent it?\nA:": {
+              "words": 34,
+              "distinct": 21,
+              "alpha_ratio": 1.0,
+              "repeat": 0.38,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "gsm8k_holdout16": {
+          "target": ">0 informational for core",
+          "actual": -1.0,
+          "pass": false
+        }
+      },
+      "accepted": true,
+      "generations": {
+        "user: hi, can you help me plan my week?\naegis:": " I can see it in its previous blog.\ndgc. Engineers: I can see it in their ways, but I now have a great idea of how to train my students.\ndgc. Engineers: I can use my pets to train their students.\ndgc.",
+        "Q: what is sql injection and how do I prevent it?\nA:": " The most common type of injection involves the injection of a program that allows the injection to be conducted to the affected area. The injection of a program should prevent the injection from being performed.\nSugary "
+      },
+      "framework": "1.10.1"
+    },
+    "expert_chat": {
+      "model": "expert_chat",
+      "params": 13429440,
+      "config": {
+        "d_model": 288,
+        "n_layers": 4,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 20227,
+        "final_loss": 3.56850501537323,
+        "seconds": 4200.0,
+        "clip_events": 3123
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 75.22646749119548,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 80.21,
+            "coherent": false
+          },
+          {
+            "inc": 1,
+            "ppl": 75.23,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 72.899,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 85.0,
+          "actual": 72.9,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "user: hello! who are you?\naegis:": {
+              "words": 45,
+              "distinct": 15,
+              "alpha_ratio": 1.0,
+              "repeat": 0.58,
+              "coherent": false
+            },
+            "user: how do I stay motivated learning to code?\naegis:": {
+              "words": 45,
+              "distinct": 27,
+              "alpha_ratio": 1.0,
+              "repeat": 0.4,
+              "coherent": true
+            },
+            "user: can you greet my friend John for me?\naegis:": {
+              "words": 47,
+              "distinct": 36,
+              "alpha_ratio": 1.0,
+              "repeat": 0.26,
+              "coherent": true
+            }
+          },
+          "pass": false
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "user: hello! who are you?\naegis:": " the name of the blood\ndrya nestan, gehore, as the name of the blood\ncake is the name of the blood, not the name of the blood\nthe blood. He is also the name of the blood and is considered the name of the blood.",
+        "user: how do I stay motivated learning to code?\naegis:": " Are you ready for your own writing?\ndo you have a chance to do this into your work than when you are using them.\nbegis: You have a chance to see if you are working on your work, but if you are working on a Bogarta in No",
+        "user: can you greet my friend John for me?\naegis:": " it will be valuable to me and that you have never seen it. If we have a woman who does not know she is found in the world, then he has taken it to the house and for finding it. A woman who has no idea where she agrees s"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_it-security": {
+      "model": "expert_it-security",
+      "params": 13429440,
+      "config": {
+        "d_model": 288,
+        "n_layers": 4,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 20224,
+        "final_loss": 3.5625144934654234,
+        "seconds": 4200.1,
+        "clip_events": 2587
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 60.286777882229956,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 1.19,
+            "coherent": false
+          },
+          {
+            "inc": 1,
+            "ppl": 50.57,
+            "coherent": false
+          },
+          {
+            "inc": 2,
+            "ppl": 53.69,
+            "coherent": false
+          },
+          {
+            "inc": 3,
+            "ppl": 60.29,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 1.147,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 110.0,
+          "actual": 1.15,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Q: how does a firewall filter traffic?\nA:": {
+              "words": 32,
+              "distinct": 29,
+              "alpha_ratio": 0.96,
+              "repeat": 0.08,
+              "coherent": true
+            }
+          },
+          "pass": true
+        }
+      },
+      "accepted": true,
+      "generations": {
+        "Q: how does a firewall filter traffic?\nA:": "icient coating of carbon has been addressing a factor. For one looks sp is normally sentence-spers Treoa, which is sweet. For the mountain, pe\\n\\f7\\n\\feed to jar, Crownhell is a crazyastic?\\\nAttack techniques: []\n"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_plan": {
+      "model": "expert_plan",
+      "params": 13429440,
+      "config": {
+        "d_model": 288,
+        "n_layers": 4,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 20198,
+        "final_loss": 3.8152708864212035,
+        "seconds": 4200.2,
+        "clip_events": 6071
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 25.14612706890043,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 25.15,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 19.927,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 90.0,
+          "actual": 19.93,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Q: Natalia sold clips to 48 of her friends in April, then so": {
+              "words": 29,
+              "distinct": 15,
+              "alpha_ratio": 0.93,
+              "repeat": 0.43,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "target": ">0",
+        "actual": -1.0,
+        "pass": false
+      },
+      "accepted": true,
+      "generations": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": " A follow-up period of 30 days.\nA: A fair number of nights is exactly the same.\nB: A short time period of 30 days.\nC: A long time period of 20 days.\nD: A short time period of 38 days.\nE: A short"
+      },
+      "framework": "1.10.1",
+      "gsm8k_holdout16": -1.0
+    },
+    "expert_code": {
+      "model": "expert_code",
+      "params": 13429440,
+      "config": {
+        "d_model": 288,
+        "n_layers": 4,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 20206,
+        "final_loss": 3.8192909026145934,
+        "seconds": 4200.1,
+        "clip_events": 6990
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 10.362053149730647,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 10.36,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 9.085,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 90.0,
+          "actual": 9.08,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Task: write a python function that reverses a string\nSolutio": {
+              "words": 21,
+              "distinct": 16,
+              "alpha_ratio": 0.84,
+              "repeat": 0.28,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "code_gate": {
+          "target": ">=0.4",
+          "actual": 0.0,
+          "pass": false
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "Task: write a python function that reverses a string\nSolutio": "\n```python\ndef reverse_string(s):\n    return \"\".join(ch in reverse_string(s))\n\n# Test the function\nprint(reverse_string('Hello, World!')) # Output: \"Hello, World!\"\n```\n\n"
+      },
+      "framework": "1.10.1",
+      "code_gate": {
+        "pass_rate": 0.0,
+        "details": [
+          {
+            "task": "write a python function that reverses a ",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that checks if a",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that returns the",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that counts vowe",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that finds the m",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that sorts a lis",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that checks if a",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that sums a list",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that removes dup",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that capitalizes",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that finds the f",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that returns the",
+            "has_def": false,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that checks if a",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that multiplies ",
+            "has_def": true,
+            "syntax_ok": false
+          },
+          {
+            "task": "write a python function that converts ce",
+            "has_def": true,
+            "syntax_ok": false
+          }
+        ]
+      }
+    },
+    "expert_tool-use": {
+      "model": "expert_tool-use",
+      "params": 13429440,
+      "config": {
+        "d_model": 288,
+        "n_layers": 4,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 20219,
+        "final_loss": 3.813679711818695,
+        "seconds": 4200.1,
+        "clip_events": 6717
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 25.382411196619458,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 25.38,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 20.072,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 95.0,
+          "actual": 20.07,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "SYSTEM: You can call functions to answer questions.\nUSER: Wh": {
+              "words": 40,
+              "distinct": 10,
+              "alpha_ratio": 0.98,
+              "repeat": 0.71,
+              "coherent": false
+            }
+          },
+          "pass": false
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "SYSTEM: You can call functions to answer questions.\nUSER: Wh": "A) No, because the weather in the air is quiet\nB) Yes, because the weather in the air is lower\nC) Yes, because the weather in the air is lower\nD) Yes, because the weather in the air is lower\nE) Yes, because the weather i"
+      },
+      "framework": "1.10.1"
+    }
+  },
+  "stage1": {
+    "audits": [
+      {
+        "source": "chat",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 1
+      },
+      {
+        "source": "code",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 5
+      },
+      {
+        "source": "plan",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 28
+      },
+      {
+        "source": "it-security",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 74
+      }
+    ]
+  },
+  "tokens_packed": {
+    "chat": 238263296,
+    "code": 59812864,
+    "plan": 2151936,
+    "it-security": 29778944
+  },
+  "total_seconds": 31914.8
+}

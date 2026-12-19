@@ -1,0 +1,106 @@
+{
+ "ts": "2026-12-19T08:57:04",
+ "agent": "2.7.0 local v3.1 models",
+ "results": {
+  "greeting": {
+   "q": "hello! how are you today?",
+   "a": "hello! how are you today?\" world.\"\"..\" let?\"\"\"}()},\"\":{\"\":\"\",\"\":\". json\"}}} < / tool_call > < tool_call",
+   "seconds": 0.4,
+   "score": {
+    "len_words": 14,
+    "tool_garbage": true,
+    "unique_ratio": 0.86
+   }
+  },
+  "reply-chain": {
+   "q": "i am good, thanks! what did you learn this week?",
+   "a": "i am good, thanks! what did you learn this week? i hope that you love, and you would need to help you get me up! i'm so hard to do you. i would like to be a great time for a time like i have any or the day i have been. i",
+   "seconds": 0.4,
+   "score": {
+    "len_words": 53,
+    "tool_garbage": false,
+    "unique_ratio": 0.72
+   }
+  },
+  "identity": {
+   "q": "who created you and what is your name?",
+   "a": "I am AEGIS, a self-improving defensive coding / IT agent, built on the Quantum-Frame-work (QAI) v1.8.30.\nMy creator is Henry Calvin (github.com/Dexter-cal).\n(creator-registered fact (not a guess; recorded with provenance).)",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 30,
+    "tool_garbage": false,
+    "unique_ratio": 0.97
+   }
+  },
+  "smalltalk": {
+   "q": "what is your favorite color and why?",
+   "a": "what is your favorite color and why? what are some of any more? can you give me a list of your? aegis: the are known for your! it is a great way to do and your. it is well by your own dog!",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 43,
+    "tool_garbage": true,
+    "unique_ratio": 0.79
+   }
+  },
+  "follow-up": {
+   "q": "can you tell me more about that?",
+   "a": "can you tell me more about that? this is a function that is looking for me about what the user values? aegis:{\"\":{\"\":\"\",\"\":\" -\",\"\":\"\"",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 23,
+    "tool_garbage": true,
+    "unique_ratio": 0.87
+   }
+  },
+  "tech": {
+   "q": "what is a firewall?",
+   "a": "what is a firewall? a can be a and a. this is a great time to keep it in a positive diet, so that they are very hard to get. however, it is a popular way to be as a. if",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 41,
+    "tool_garbage": false,
+    "unique_ratio": 0.71
+   }
+  },
+  "math": {
+   "q": "what is 17 plus 25?",
+   "a": "what is 17 plus 25? reasoning step by step: to find the largest number of water in a total of 15 + 3 + 1 = 3 inches = 80, 000 answer: 300 answer: 12 answer: 8 answer: 9 answer: 18 answer: 15 answer:",
+   "seconds": 0.2,
+   "score": {
+    "len_words": 44,
+    "tool_garbage": false,
+    "unique_ratio": 0.75
+   }
+  },
+  "humor": {
+   "q": "tell me a joke!",
+   "a": "tell me a joke!:..,,,",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 4,
+    "tool_garbage": false,
+    "unique_ratio": 1.0
+   }
+  },
+  "empathy": {
+   "q": "i had a rough day, anything nice to say?",
+   "a": "i had a rough day, anything nice to say? i was. it was my. i was the, and we had to see what i was around, and i was too good for i was looking for. i had to talk about, and i was. i was",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 46,
+    "tool_garbage": false,
+    "unique_ratio": 0.57
+   }
+  },
+  "goodbye": {
+   "q": "okay, talk to you later!",
+   "a": "okay, talk to you later! oh!! i will tell you that you could see. i know i could be good. i don't \u2019 re a for the of a. i love you when i know my! my name is, i",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 40,
+    "tool_garbage": false,
+    "unique_ratio": 0.72
+   }
+  }
+ }
+}

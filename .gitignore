@@ -8,3 +8,8 @@ v6-kaggle/
 v7-candidate/*.qmodel
 artifacts/**/*.qmodel
 aegis-web/server.log
+.zcode-site/
+__pycache__/
+aegis/corpus_v5/checkpoints/tinystories.jsonl
+aegis/corpus_v5/*.npy
+aegis/artifacts/**/*.qmodel

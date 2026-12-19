@@ -1,0 +1,41 @@
+{
+  "built": "2026-12-15 14:42:41",
+  "vocab": 32768,
+  "block": 256,
+  "domains": {
+    "chat": {
+      "train_docs": 176376,
+      "val_docs": 3623,
+      "blocks": 253778,
+      "tokens": 64967168,
+      "val_blocks": 4190
+    },
+    "plan": {
+      "train_docs": 44117,
+      "val_docs": 881,
+      "blocks": 123091,
+      "tokens": 31511296,
+      "val_blocks": 1501
+    },
+    "code": {
+      "train_docs": 4608,
+      "val_docs": 99,
+      "blocks": 2909,
+      "tokens": 744704,
+      "val_blocks": 63
+    },
+    "it-security": {
+      "train_docs": 247,
+      "val_docs": 5,
+      "blocks": 224,
+      "tokens": 57344,
+      "val_blocks": 6
+    }
+  },
+  "total_tokens": 97280512,
+  "cleaning": {
+    "near_dup": 4
+  },
+  "leak_guard": "793 gsm8k test fingerprints active",
+  "seconds": 491.6
+}

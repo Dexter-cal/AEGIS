@@ -110,3 +110,36 @@ in `tests/test_retrieval_memory_bug015.py` (correctness of add/search/conflict/
 remove/clear round-trips + speed gate).
 
 **Discovered:** 2026-12-18, during the live fluency probe of AEGIS 2.7.0.
+
+---
+
+## BUG-017 — `load_model` cannot load CUDA-saved models on a CPU-only machine (fixed + pushed)
+
+**Where:** `qai/core/persistence.py` — `load_model`.
+
+**Symptom:** every `.qmodel` trained on Kaggle T4 (`save_model` called with
+the net on `cuda:0`) raised `RuntimeError: Attempting to deserialize object
+on a CUDA device but torch.cuda.is_available() is False` when loaded on a
+CPU-only machine. This stranded EVERY Kaggle-trained AEGIS artifact (the
+"34.3 MB stranded GPU model" from the v5 round was this same bug, never
+diagnosed). `torch.load(..., map_location="cpu")` is NOT a sufficient fix:
+qmodel pickles embed nested `torch.save` bytes blobs whose storages bypass
+the outer map_location and ask `default_restore_location` for "cuda:0"
+directly. Two more layers were needed: (a) force
+`torch.serialization.default_restore_location` to cpu during the retry
+unpickle; (b) the pickled technique carries its training-time
+`.device == "cuda"`, so every forward pass crashed with `Torch not compiled
+with CUDA enabled` even after a successful load — the loader now remaps
+`technique.net` and device attrs to cpu (best-effort).
+
+**Fix applied:** in `load_model`, catch the CUDA RuntimeError and re-unpickle
+under a temporary `_cpu_restore` wrapper (nested-blob-safe), then
+`_remap_model_device_to_cpu(model)`; separately, raw `torch.save()` files
+(persistent-load ids plain pickle cannot parse) reroute to
+`torch.load(map_location="cpu")` when `allow_pickle=True` (BUG-017b).
+
+**Regression tests:** `tests/test_bug017_cuda_load.py` — raw torch.save
+round-trip + the REAL v8 run-2 core (23,221,248 params, saved on Kaggle T4)
+loading on CPU. PASS.
+
+**Discovered:** 2026-12-19, wiring the accepted v8 core for the fluency A/B probe.

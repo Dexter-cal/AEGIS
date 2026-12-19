@@ -1,0 +1,142 @@
+{
+  "model": "expert_code",
+  "params": 13429440,
+  "config": {
+    "d_model": 288,
+    "n_layers": 4,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 20206,
+    "final_loss": 3.8192909026145934,
+    "seconds": 4200.1,
+    "clip_events": 6990
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 10.362053149730647,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 10.36,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 9.085,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 90.0,
+      "actual": 9.08,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Task: write a python function that reverses a string\nSolutio": {
+          "words": 21,
+          "distinct": 16,
+          "alpha_ratio": 0.84,
+          "repeat": 0.28,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "code_gate": {
+      "target": ">=0.4",
+      "actual": 0.0,
+      "pass": false
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "Task: write a python function that reverses a string\nSolutio": "\n```python\ndef reverse_string(s):\n    return \"\".join(ch in reverse_string(s))\n\n# Test the function\nprint(reverse_string('Hello, World!')) # Output: \"Hello, World!\"\n```\n\n"
+  },
+  "framework": "1.10.1",
+  "code_gate": {
+    "pass_rate": 0.0,
+    "details": [
+      {
+        "task": "write a python function that reverses a ",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that checks if a",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that returns the",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that counts vowe",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that finds the m",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that sorts a lis",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that checks if a",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that sums a list",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that removes dup",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that capitalizes",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that finds the f",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that returns the",
+        "has_def": false,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that checks if a",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that multiplies ",
+        "has_def": true,
+        "syntax_ok": false
+      },
+      {
+        "task": "write a python function that converts ce",
+        "has_def": true,
+        "syntax_ok": false
+      }
+    ]
+  }
+}

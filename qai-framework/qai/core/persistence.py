@@ -33,6 +33,11 @@ import os
 import io
 from typing import Any, Dict, List
 
+try:
+    import torch
+except ImportError:      # torch is optional for pure-sklearn artifacts
+    torch = None
+
 
 # A small allowlist of module roots whose classes may legitimately appear
 # in a qai-model pickle. Anything else (os.*, subprocess.*, etc.) is
@@ -233,6 +238,49 @@ def save_model(model, filepath: str) -> str:
     return filepath
 
 
+def _pickle_load_cuda_to_cpu(filepath: str):
+    """BUG-017a helper: unpickle a CUDA-saved torch model onto CPU by
+    temporarily forcing torch's default_restore_location to 'cpu'.
+    map_location is NOT enough here: qmodel pickles embed torch.save
+    bytes blobs, whose nested storages bypass the outer map_location and
+    ask default_restore_location for 'cuda:0' directly."""
+    orig = torch.serialization.default_restore_location
+    def _cpu_restore(storage, location):
+        return orig(storage, "cpu" if "cuda" in str(location) else location)
+    torch.serialization.default_restore_location = _cpu_restore
+    try:
+        with open(filepath, "rb") as f2:
+            model = pickle.load(f2)
+    finally:
+        torch.serialization.default_restore_location = orig
+    _remap_model_device_to_cpu(model)
+    return model
+
+
+def _remap_model_device_to_cpu(model: Any) -> None:
+    """Best-effort BUG-017 companion: the pickled technique object carries
+    its training-time .device ("cuda") and a CUDA-mapped net. On a
+    CPU-only machine every forward pass would crash with 'Torch not
+    compiled with CUDA enabled'. Move what we recognize to cpu."""
+    if torch is None or torch.cuda.is_available():
+        return
+    try:
+        tech = getattr(model, "technique", None)
+        if tech is None:
+            return
+        net = getattr(tech, "net", None)
+        if isinstance(net, torch.nn.Module):
+            tech.net = net.to("cpu")
+        for attr in ("device", "_device", "device_type"):
+            if hasattr(tech, attr):
+                try:
+                    setattr(tech, attr, "cpu")
+                except Exception:
+                    pass
+    except Exception:
+        pass  # never let device remapping break the load itself
+
+
 def load_model(filepath: str, allow_pickle: bool = False):
     """Load a serialized qai Model or Pipeline object from disk.
 
@@ -264,6 +312,25 @@ def load_model(filepath: str, allow_pickle: bool = False):
     if not allow_pickle:
         _check_pickle_safety(filepath)
     with open(filepath, "rb") as f:
-        model = pickle.load(f)
+        try:
+            model = pickle.load(f)
+        except RuntimeError as e:
+            # BUG-017a (2026-12-19): models saved on a CUDA machine recorded
+            # storage location "cuda:0"; loading them on a CPU-only machine
+            # raised "Attempting to deserialize object on a CUDA device".
+            if torch is not None and ("CUDA" in str(e) or "cuda" in str(e)):
+                model = _pickle_load_cuda_to_cpu(filepath)
+            else:
+                raise
+        except pickle.UnpicklingError:
+            # BUG-017b (2026-12-19): torch.save() files use persistent-load
+            # ids that plain pickle.load cannot handle at all. These files
+            # are always user-authored torch artifacts, so only reroute to
+            # torch.load when the caller explicitly trusted the file.
+            if allow_pickle and torch is not None:
+                model = torch.load(filepath, map_location="cpu",
+                                   weights_only=False)
+            else:
+                raise
     return model
 

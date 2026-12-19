@@ -253,6 +253,33 @@ class AEGISMoE:
                             f"probs={r['probs']}")
         return r
 
+    # ------------------------------------------------------------- bleed guard
+    _TOOL_MARKER = re.compile(r"<\s*/?\s*tool_call\s*>", re.I)
+    _JSON_FRAG = re.compile(r'\{[^{}]{0,120}"":[^{}]{0,160}\}')
+    _ROLE_JSON = re.compile(r"\baegis:\s*(?=[{\"])")
+    _NOISE_RUN = re.compile(r'[\s"]*[{}()\[\]:;,."]{2,}[\s"]*')
+
+    @classmethod
+    def _sanitize_toolbleed(cls, text: str) -> str:
+        """Domain-format bleed guard (fluency fix, 2026-12-19).
+
+        The tool-use expert (held-out ppl 5.2) is SO good at tool-call
+        format that its template leaks into chat/core generations —
+        greetings came back as `hello! ... < / tool_call >{" name":""`.
+        For every winner whose domain is NOT tool-use, cut the answer at
+        the first tool-call marker, drop empty-key JSON fragments and
+        role-prefixed JSON, then collapse quote/brace noise runs.
+        Tool-use winners keep their format untouched.
+        """
+        if not text:
+            return text
+        out = cls._TOOL_MARKER.split(text)[0]
+        out = cls._ROLE_JSON.sub(" ", out)
+        out = cls._JSON_FRAG.sub(" ", out)
+        out = cls._NOISE_RUN.sub(" ", out)
+        out = re.sub(r"\s{2,}", " ", out).strip(" \"',;:")
+        return out
+
     # ------------------------------------------------------------- generation
     def generate(self, query: str, max_new_tokens: int = 48,
                  temperature: float | None = None) -> dict:
@@ -309,6 +336,11 @@ class AEGISMoE:
         self._log("verifier", f"scores={ {k: (round(v,3) if v != float('inf') else 'inf') for k, v in ranked} }, "
                               f"winner={winner}")
         answer = candidates.get(winner, core_out)
+        # domain-format bleed guard: only tool-use answers may contain
+        # tool-call markup; every other winner gets sanitized
+        wdom = NAME_TO_DOMAIN.get(winner)
+        if wdom != "tool-use":
+            answer = self._sanitize_toolbleed(answer)
         # PROVE stage (ConsciousLoop): math queries get their reasoning
         # executed in the sandbox; the connection engine first tries
         # "this is similar to this — can it work? let me prove".

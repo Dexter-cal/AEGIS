@@ -1,0 +1,57 @@
+{
+  "model": "expert_tool-use",
+  "params": 13429440,
+  "config": {
+    "d_model": 288,
+    "n_layers": 4,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 20219,
+    "final_loss": 3.813679711818695,
+    "seconds": 4200.1,
+    "clip_events": 6717
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 25.382411196619458,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 25.38,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 20.072,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 95.0,
+      "actual": 20.07,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "SYSTEM: You can call functions to answer questions.\nUSER: Wh": {
+          "words": 40,
+          "distinct": 10,
+          "alpha_ratio": 0.98,
+          "repeat": 0.71,
+          "coherent": false
+        }
+      },
+      "pass": false
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "SYSTEM: You can call functions to answer questions.\nUSER: Wh": "A) No, because the weather in the air is quiet\nB) Yes, because the weather in the air is lower\nC) Yes, because the weather in the air is lower\nD) Yes, because the weather in the air is lower\nE) Yes, because the weather i"
+  },
+  "framework": "1.10.1"
+}

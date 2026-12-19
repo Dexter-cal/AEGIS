@@ -1,0 +1,75 @@
+{
+  "model": "core",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 26856,
+    "final_loss": 3.283480267524719,
+    "seconds": 7166.2,
+    "clip_events": 1289
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 58.996394816360905,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 61.55,
+        "coherent": false
+      },
+      {
+        "inc": 1,
+        "ppl": 59.0,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 56.462,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 80.0,
+      "actual": 56.46,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "user: hi, can you help me plan my week?\naegis:": {
+          "words": 37,
+          "distinct": 24,
+          "alpha_ratio": 0.99,
+          "repeat": 0.37,
+          "coherent": true
+        },
+        "Q: what is sql injection and how do I prevent it?\nA:": {
+          "words": 34,
+          "distinct": 21,
+          "alpha_ratio": 1.0,
+          "repeat": 0.38,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "gsm8k_holdout16": {
+      "target": ">0 informational for core",
+      "actual": -1.0,
+      "pass": false
+    }
+  },
+  "accepted": true,
+  "generations": {
+    "user: hi, can you help me plan my week?\naegis:": " I can see it in its previous blog.\ndgc. Engineers: I can see it in their ways, but I now have a great idea of how to train my students.\ndgc. Engineers: I can use my pets to train their students.\ndgc.",
+    "Q: what is sql injection and how do I prevent it?\nA:": " The most common type of injection involves the injection of a program that allows the injection to be conducted to the affected area. The injection of a program should prevent the injection from being performed.\nSugary "
+  },
+  "framework": "1.10.1"
+}

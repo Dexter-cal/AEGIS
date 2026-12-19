@@ -1,0 +1,53 @@
+{
+  "block": 512,
+  "pools": {
+    "chat": {
+      "train_blocks": 465358,
+      "tokens": 238263296
+    },
+    "code": {
+      "train_blocks": 116822,
+      "tokens": 59812864
+    },
+    "plan": {
+      "train_blocks": 4203,
+      "tokens": 2151936
+    },
+    "it-security": {
+      "train_blocks": 58162,
+      "tokens": 29778944
+    }
+  },
+  "audits": [
+    {
+      "source": "chat",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 1
+    },
+    {
+      "source": "code",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 5
+    },
+    {
+      "source": "plan",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 28
+    },
+    {
+      "source": "it-security",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 74
+    }
+  ],
+  "targets": {
+    "chat": 240000000,
+    "code": 60000000,
+    "plan": 45000000,
+    "it-security": 30000000
+  }
+}

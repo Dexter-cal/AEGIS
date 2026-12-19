@@ -1,0 +1,61 @@
+{
+  "model": "expert_plan",
+  "params": 13429440,
+  "config": {
+    "d_model": 288,
+    "n_layers": 4,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 20198,
+    "final_loss": 3.8152708864212035,
+    "seconds": 4200.2,
+    "clip_events": 6071
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 25.14612706890043,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 25.15,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 19.927,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 90.0,
+      "actual": 19.93,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": {
+          "words": 29,
+          "distinct": 15,
+          "alpha_ratio": 0.93,
+          "repeat": 0.43,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "target": ">0",
+    "actual": -1.0,
+    "pass": false
+  },
+  "accepted": true,
+  "generations": {
+    "Q: Natalia sold clips to 48 of her friends in April, then so": " A follow-up period of 30 days.\nA: A fair number of nights is exactly the same.\nB: A short time period of 30 days.\nC: A long time period of 20 days.\nD: A short time period of 38 days.\nE: A short"
+  },
+  "framework": "1.10.1",
+  "gsm8k_holdout16": -1.0
+}

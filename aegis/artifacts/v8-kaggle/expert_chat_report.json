@@ -1,0 +1,78 @@
+{
+  "model": "expert_chat",
+  "params": 13429440,
+  "config": {
+    "d_model": 288,
+    "n_layers": 4,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 20227,
+    "final_loss": 3.56850501537323,
+    "seconds": 4200.0,
+    "clip_events": 3123
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 75.22646749119548,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 80.21,
+        "coherent": false
+      },
+      {
+        "inc": 1,
+        "ppl": 75.23,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 72.899,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 85.0,
+      "actual": 72.9,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "user: hello! who are you?\naegis:": {
+          "words": 45,
+          "distinct": 15,
+          "alpha_ratio": 1.0,
+          "repeat": 0.58,
+          "coherent": false
+        },
+        "user: how do I stay motivated learning to code?\naegis:": {
+          "words": 45,
+          "distinct": 27,
+          "alpha_ratio": 1.0,
+          "repeat": 0.4,
+          "coherent": true
+        },
+        "user: can you greet my friend John for me?\naegis:": {
+          "words": 47,
+          "distinct": 36,
+          "alpha_ratio": 1.0,
+          "repeat": 0.26,
+          "coherent": true
+        }
+      },
+      "pass": false
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "user: hello! who are you?\naegis:": " the name of the blood\ndrya nestan, gehore, as the name of the blood\ncake is the name of the blood, not the name of the blood\nthe blood. He is also the name of the blood and is considered the name of the blood.",
+    "user: how do I stay motivated learning to code?\naegis:": " Are you ready for your own writing?\ndo you have a chance to do this into your work than when you are using them.\nbegis: You have a chance to see if you are working on your work, but if you are working on a Bogarta in No",
+    "user: can you greet my friend John for me?\naegis:": " it will be valuable to me and that you have never seen it. If we have a woman who does not know she is found in the world, then he has taken it to the house and for finding it. A woman who has no idea where she agrees s"
+  },
+  "framework": "1.10.1"
+}
