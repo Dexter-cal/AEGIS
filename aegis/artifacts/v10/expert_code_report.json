@@ -1,0 +1,65 @@
+{
+  "model": "expert_code",
+  "params": 41980928,
+  "config": {
+    "d_model": 512,
+    "n_layers": 8,
+    "n_heads": 8,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 11935,
+    "final_loss": 2.0313441932201384,
+    "seconds": 4500.4,
+    "clip_events": 274
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 6.256040916854494,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 6.26,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 5.537,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 90.0,
+      "actual": 5.54,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Task: write a python function that reverses a string\nSolutio": {
+          "words": 21,
+          "distinct": 12,
+          "alpha_ratio": 0.88,
+          "repeat": 0.45,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "code_gate": {
+      "target": ">=0.4",
+      "actual": 0.13333333333333333,
+      "pass": false,
+      "detail": {
+        "pass_rate": 0.13333333333333333
+      }
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "Task: write a python function that reverses a string\nSolutio": "def reverse_string(s):\n    reverse_string = \"\"\n    return s\n\nstr = \"this string is a test\"\nreversed_string = reverse_string(str)\nprint(reversed_string)Task: Pro"
+  },
+  "framework": "1.10.1"
+}

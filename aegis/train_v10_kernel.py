@@ -172,15 +172,23 @@ def clean_ok(text: str, min_len: int = 60) -> bool:
     return True
 
 def audit_with_qai(name: str, texts: list[str]) -> dict:
+    """BUG-028 fix (2026-12-20): the old body built a degenerate Dataset
+    (document lengths as features) and quality_report raised IndexError ->
+    every kernel since v8 shipped 'audit skipped'. Stats are now computed
+    directly; PII still uses the framework (that path works)."""
     out = {"source": name, "n_sample": len(texts)}
-    try:
-        from qai.data import quality_report
-        ds = qai.Dataset.from_arrays(np.array([len(t) for t in texts]),
-                                     np.zeros(len(texts)))
-        rep = quality_report(ds)
-        out["quality"] = str(getattr(rep, "summary", lambda: rep)())[:220]
-    except Exception as e:
-        out["quality"] = f"audit skipped: {type(e).__name__}"
+    lens = [len(t) for t in texts]
+    if lens:
+        uniq1 = np.mean([len(set(t.split())) / max(len(t.split()), 1)
+                         for t in texts])
+        out["stats"] = {
+            "mean_chars": round(float(np.mean(lens)), 1),
+            "median_chars": float(np.median(lens)),
+            "p90_chars": float(np.percentile(lens, 90)),
+            "mean_word_unique_ratio": round(float(uniq1), 3),
+        }
+        out["quality"] = ("audited: n=%d mean_chars=%.0f unique_ratio=%.2f"
+                          % (len(texts), np.mean(lens), uniq1))
     try:
         from qai.security import detect_pii
         joined = "\n".join(texts[:80])
@@ -756,7 +764,25 @@ def probe(model, prompt: str, max_new: int = 60) -> str:
             break
     return tok.decode(out_ids)
 
-def coherence_score(text: str) -> dict:
+_STOP = set("a an the is are was were be been being of to in on for with and "
+            "or but if then than that this these those it its as at by from "
+            "i you he she we they do does did done can could will would shall "
+            "should may might must not no yes so what which who whom how why "
+            "when where all any some more most other such only own same too "
+            "very just also about into over under again once here there".split())
+
+def semantic_overlap(prompt: str, answer: str) -> float:
+    """BUG-029 fix: fraction of the question's content words (>=4 letters,
+    stopwords removed) that reappear in the answer. Zero overlap on a
+    knowledge probe with a >=8-word answer is the round-3 gibberish
+    signature (it-security ACCEPTED on 'Susence analyzed analyzed...')."""
+    pw = {w.lower() for w in re.findall(r"[A-Za-z']{4,}", prompt)} - _STOP
+    aw = {w.lower() for w in re.findall(r"[A-Za-z']{4,}", answer)}
+    if not pw:
+        return -1.0  # not a knowledge probe (greeting etc.) — N/A
+    return len(pw & aw) / len(pw)
+
+def coherence_score(text: str, prompt: str | None = None) -> dict:
     words = re.findall(r"[A-Za-z']{2,}", text)
     n_words = len(words)
     distinct = len({w.lower() for w in words})
@@ -764,9 +790,17 @@ def coherence_score(text: str) -> dict:
     tri = [text[i:i+3].lower() for i in range(max(len(text) - 2, 1))]
     rep = 1.0 - (len(set(tri)) / max(len(tri), 1))
     ok_words = n_words >= 6 and distinct >= 4
-    return {"words": n_words, "distinct": distinct, "alpha_ratio": round(alpha_ratio, 2),
-            "repeat": round(rep, 2), "coherent": bool(ok_words and rep < 0.45
-                                                      and alpha_ratio > 0.75)}
+    sem = semantic_overlap(prompt, text) if prompt else None
+    role_leak = bool(re.search(r"\b(user|aegis|assistant|system)\s*:", text.lower()))
+    coherent = bool(ok_words and rep < 0.45 and alpha_ratio > 0.75
+                    and not role_leak)
+    if prompt is not None and sem is not None and sem >= 0 and n_words >= 8:
+        coherent = coherent and sem > 0.0
+    return {"words": n_words, "distinct": distinct,
+            "alpha_ratio": round(alpha_ratio, 2), "repeat": round(rep, 2),
+            "semantic_overlap": None if sem is None else round(sem, 2),
+            "role_leak": role_leak,
+            "coherent": coherent}
 
 def _f(s: str) -> float:
     try:
@@ -894,7 +928,7 @@ def auto_train_to_target(model, val_blocks, tag, rng, *, ppl_target: float,
     inc = 0
     while time.time() - t0 < max_phase_s and left_s() > 900:
         ppl = heldout_ppl(model, val_blocks)
-        coh = {p[:40]: coherence_score(probe(model, p)) for p in probe_prompts}
+        coh = {p[:40]: coherence_score(probe(model, p), p) for p in probe_prompts}
         coh_ok = all(v["coherent"] for v in coh.values()) if coh else True
         history.append({"inc": inc, "ppl": round(ppl, 2), "coherent": coh_ok})
         print(f"[auto:{tag}] AUTO-TRAIN inc={inc} ppl={ppl:.1f} "
@@ -988,7 +1022,7 @@ def eval_and_save(model, name: str, d: int, L: int, H: int, r_pre: dict,
     for p in PROBES[name]:
         g = probe(model, p)[:220]
         gens[p[:60]] = g
-        coh[p[:60]] = coherence_score(g)
+        coh[p[:60]] = coherence_score(g, p)
         print(f"[{name}] probe {p[:40]!r} -> {g[:110]!r}", flush=True)
     val_ref = val_ref_for(SPECS[name][4][0])
     ppl_final = heldout_ppl(model, val_ref)

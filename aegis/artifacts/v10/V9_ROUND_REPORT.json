@@ -1,0 +1,288 @@
+{
+  "models": {
+    "expert_code": {
+      "model": "expert_code",
+      "params": 41980928,
+      "config": {
+        "d_model": 512,
+        "n_layers": 8,
+        "n_heads": 8,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 11935,
+        "final_loss": 2.0313441932201384,
+        "seconds": 4500.4,
+        "clip_events": 274
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 6.256040916854494,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 6.26,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 5.537,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 90.0,
+          "actual": 5.54,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Task: write a python function that reverses a string\nSolutio": {
+              "words": 21,
+              "distinct": 12,
+              "alpha_ratio": 0.88,
+              "repeat": 0.45,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "code_gate": {
+          "target": ">=0.4",
+          "actual": 0.13333333333333333,
+          "pass": false,
+          "detail": {
+            "pass_rate": 0.13333333333333333
+          }
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "Task: write a python function that reverses a string\nSolutio": "def reverse_string(s):\n    reverse_string = \"\"\n    return s\n\nstr = \"this string is a test\"\nreversed_string = reverse_string(str)\nprint(reversed_string)Task: Pro"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_plan": {
+      "model": "expert_plan",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 17185,
+        "final_loss": 1.9335902428627014,
+        "seconds": 4500.1,
+        "clip_events": 340
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 4.170713788392077,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 4.17,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 3.748,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 90.0,
+          "actual": 3.75,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Q: Natalia sold clips to 48 of her friends in April, then so": {
+              "words": 13,
+              "distinct": 13,
+              "alpha_ratio": 0.8,
+              "repeat": 0.14,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "gsm8k_holdout16": {
+          "target": ">0",
+          "actual": -1.0,
+          "pass": false
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": " 45.\nB: 90.\nC: 720.\nD: 95.\nE: 95.\nE: 95.\n\nIn each section of the positive review, there were originally \\boxed{65.5}operatornameins.\nAnswer: 65.5Q:"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_tool-use": {
+      "model": "expert_tool-use",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 17174,
+        "final_loss": 2.060875563621521,
+        "seconds": 4500.0,
+        "clip_events": 327
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 7.040109252978785,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 7.04,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 6.014,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 95.0,
+          "actual": 6.01,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "SYSTEM: You can call functions to answer questions.\nUSER: Wh": {
+              "words": 38,
+              "distinct": 21,
+              "alpha_ratio": 0.99,
+              "repeat": 0.41,
+              "coherent": true
+            }
+          },
+          "pass": true
+        }
+      },
+      "accepted": true,
+      "generations": {
+        "SYSTEM: You can call functions to answer questions.\nUSER: Wh": "\nASSISTANT: The weather in Paris is currently currently in the mid-20s and has more weather conditions than the general weather in the world. However, the more you know, the general weather in Paris is now known in Franc"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_it-security": {
+      "model": "expert_it-security",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 17198,
+        "final_loss": 1.8923379921913146,
+        "seconds": 4500.1,
+        "clip_events": 324
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 1.2121266919031237,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 1.21,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 1.135,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 110.0,
+          "actual": 1.14,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Q: how does a firewall filter traffic?\nA:": {
+              "words": 26,
+              "distinct": 21,
+              "alpha_ratio": 0.93,
+              "repeat": 0.19,
+              "coherent": true
+            }
+          },
+          "pass": true
+        }
+      },
+      "accepted": true,
+      "generations": {
+        "Q: how does a firewall filter traffic?\nA:": "\na: 0\n\nI made a to ignore:\nA: The farm was a return {'.\na:\na:\"Susence analyzed analyzed was the main err today.\"\n\nI replaced \" understands example\" with \"seen motivation\" to \"st organization.\" to make"
+      },
+      "framework": "1.10.1"
+    }
+  },
+  "stage1": {
+    "audits": [
+      {
+        "source": "chat",
+        "n_sample": 400,
+        "quality": "audit skipped: IndexError",
+        "pii_hits_sample80": 3
+      },
+      {
+        "source": "code",
+        "n_sample": 400,
+        "quality": "audit skipped: IndexError",
+        "pii_hits_sample80": 5
+      },
+      {
+        "source": "tool-use",
+        "n_sample": 400,
+        "quality": "audit skipped: IndexError",
+        "pii_hits_sample80": 29
+      },
+      {
+        "source": "plan",
+        "n_sample": 400,
+        "quality": "audit skipped: IndexError",
+        "pii_hits_sample80": 19
+      },
+      {
+        "source": "it-security",
+        "n_sample": 400,
+        "quality": "audit skipped: IndexError",
+        "pii_hits_sample80": 48
+      }
+    ]
+  },
+  "tokens_packed": {
+    "chat": 105759744,
+    "code": 71921152,
+    "tool-use": 22186496,
+    "plan": 39380992,
+    "it-security": 23532032
+  },
+  "dict_holdout_n": 0,
+  "total_seconds": 19768.8
+}

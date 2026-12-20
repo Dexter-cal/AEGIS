@@ -1,0 +1,62 @@
+{
+  "model": "expert_plan",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 17185,
+    "final_loss": 1.9335902428627014,
+    "seconds": 4500.1,
+    "clip_events": 340
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 4.170713788392077,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 4.17,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 3.748,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 90.0,
+      "actual": 3.75,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": {
+          "words": 13,
+          "distinct": 13,
+          "alpha_ratio": 0.8,
+          "repeat": 0.14,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "gsm8k_holdout16": {
+      "target": ">0",
+      "actual": -1.0,
+      "pass": false
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "Q: Natalia sold clips to 48 of her friends in April, then so": " 45.\nB: 90.\nC: 720.\nD: 95.\nE: 95.\nE: 95.\n\nIn each section of the positive review, there were originally \\boxed{65.5}operatornameins.\nAnswer: 65.5Q:"
+  },
+  "framework": "1.10.1"
+}

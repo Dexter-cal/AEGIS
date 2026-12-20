@@ -1,0 +1,57 @@
+{
+  "model": "expert_tool-use",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 17174,
+    "final_loss": 2.060875563621521,
+    "seconds": 4500.0,
+    "clip_events": 327
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 7.040109252978785,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 7.04,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 6.014,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 95.0,
+      "actual": 6.01,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "SYSTEM: You can call functions to answer questions.\nUSER: Wh": {
+          "words": 38,
+          "distinct": 21,
+          "alpha_ratio": 0.99,
+          "repeat": 0.41,
+          "coherent": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "accepted": true,
+  "generations": {
+    "SYSTEM: You can call functions to answer questions.\nUSER: Wh": "\nASSISTANT: The weather in Paris is currently currently in the mid-20s and has more weather conditions than the general weather in the world. However, the more you know, the general weather in Paris is now known in Franc"
+  },
+  "framework": "1.10.1"
+}

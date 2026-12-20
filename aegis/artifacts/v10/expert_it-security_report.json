@@ -1,0 +1,57 @@
+{
+  "model": "expert_it-security",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 17198,
+    "final_loss": 1.8923379921913146,
+    "seconds": 4500.1,
+    "clip_events": 324
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 1.2121266919031237,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 1.21,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 1.135,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 110.0,
+      "actual": 1.14,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Q: how does a firewall filter traffic?\nA:": {
+          "words": 26,
+          "distinct": 21,
+          "alpha_ratio": 0.93,
+          "repeat": 0.19,
+          "coherent": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "accepted": true,
+  "generations": {
+    "Q: how does a firewall filter traffic?\nA:": "\na: 0\n\nI made a to ignore:\nA: The farm was a return {'.\na:\na:\"Susence analyzed analyzed was the main err today.\"\n\nI replaced \" understands example\" with \"seen motivation\" to \"st organization.\" to make"
+  },
+  "framework": "1.10.1"
+}

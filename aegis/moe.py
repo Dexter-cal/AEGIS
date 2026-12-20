@@ -141,6 +141,7 @@ class AEGISMoE:
     def __init__(self, load_experts: bool = True):
         import qai
         self.qai = qai
+        self.last_raw_query = ""
         tok_path = os.path.join(ARTIFACTS_DIR, "core_tokenizer.json")
         if os.path.exists(tok_path):
             # BaseTokenizer.load is a CLASSMETHOD: it builds and returns a new
@@ -268,6 +269,32 @@ class AEGISMoE:
             self._log("v9_bridge", f"error: {str(e)[:80]} — bridge skipped")
             return None
 
+    # -------------------------------------------------------------- v10
+    def _v10_tooluse(self, prompt: str, max_new_tokens: int,
+                     temperature: float) -> str | None:
+        """Accepted v10-round-3 tool-use expert, kernel-exact protocol
+        (BPE 32k, temp 0.75, SYSTEM/USER template). Best-of-3 sampled
+        drafts (draft_score picks the strongest). Returns None when the
+        bridge is unavailable OR no draft passes the tool/fluency gates —
+        the MoE then keeps its verifier winner. Never raises."""
+        try:
+            from v10_bridge import available, generate_best
+            if not available():
+                return None
+            # raw user query (the bridge scores topical overlap against it)
+            raw = self.last_raw_query or prompt
+            draft = generate_best(prompt,
+                                  max_new_tokens=max(90, max_new_tokens),
+                                  n=3, raw_query=raw)
+            if draft is None:
+                self._log("v10_bridge", "all 3 drafts rejected by tool/"
+                          "fluency gates — falling back to verifier winner")
+                return None
+            return draft.strip()
+        except Exception as e:
+            self._log("v10_bridge", f"error: {str(e)[:80]} — bridge skipped")
+            return None
+
     # -------------------------------------------------------------- routing
     def route(self, query: str) -> dict:
         r = self.router.route(query)
@@ -323,6 +350,7 @@ class AEGISMoE:
                  temperature: float | None = None) -> dict:
         """Router-gated MoE generation with verifier selection."""
         self.trace = []
+        self.last_raw_query = query          # for v10 bridge topical scoring
         r = self.route(query)
         top_dom = r["top_domain"]
         conf = r["top_confidence"]
@@ -402,9 +430,32 @@ class AEGISMoE:
                 candidates["v9_chat"] = v9_answer
                 self._log("v9_bridge", "chat-first policy engaged — "
                           "params 23.2M ppl 7.26 (gates PASS)")
+        # ------------------------------------------------------------- v10
+        # V10 TOOL-USE-FIRST POLICY (2026-12-20): the v10 round-3 kernel
+        # produced the first tool-use expert ever to pass the gates
+        # (23.2M params BPE-32k, held-out ppl 6.01, coherence PASS — the
+        # v3 expert is 2.8M params word-level). Same policy family as the
+        # v9 chat-first rule: when the ROUTER says tool-use, the v10 draft
+        # wins by default — but ONLY after the tool gate + fluency gate;
+        # a failing draft falls back to the verifier winner.
+        if (winner != "v9_chat"
+                and (top_dom == "tool-use"
+                     or r["probs"].get("tool-use", 0.0) >= 0.30)):
+            v10_answer = self._v10_tooluse(prompt, max_new_tokens, temp)
+            if v10_answer is not None:
+                answer = v10_answer
+                winner = "v10_tool-use"
+                candidates["v10_tool-use"] = v10_answer
+                self._log("v10_bridge", "tool-use-first policy engaged — "
+                          "params 23.2M ppl 6.01 (gates PASS)")
         # domain-format bleed guard: only tool-use answers may contain
         # tool-call markup; every other winner gets sanitized
-        wdom = NAME_TO_DOMAIN.get(winner)
+        # bridge winners map to their true domains: "v10_tool-use" IS a
+        # tool-use winner (its tool-call JSON must NOT be sanitized away),
+        # "v9_chat" is a chat winner (sanitize applies).
+        wdom = ("tool-use" if winner == "v10_tool-use"
+                else "chat" if winner == "v9_chat"
+                else NAME_TO_DOMAIN.get(winner))
         if wdom != "tool-use":
             answer = self._sanitize_toolbleed(answer)
             # leading echo strip (2026-12-20): drafts repeat the question
@@ -416,6 +467,18 @@ class AEGISMoE:
             if qn and an.startswith(qn):
                 answer = answer[len(prompt):].strip(" ?.!\"'") \
                     if len(answer) > len(prompt) else ""
+            # degenerate-residue guard (2026-12-20, fluency probe finding):
+            # the strips can leave junk fragments ('=" hello answer -',
+            # 'what are you better') that are NOT answers but are non-empty,
+            # so the old `if not answer` fallback never fired. A residue
+            # below 6 words (or without 3 consecutive letters) is no answer
+            # at all -> honest fallback instead of shipping junk.
+            if answer and wdom != "tool-use":
+                _res_words = [w for w in re.findall(r"[a-zA-Z']{2,}", answer)]
+                if len(_res_words) < 6 or not re.search(r"[a-z]{3}", answer):
+                    self._log("sanitizer", f"degenerate residue "
+                              f"{answer[:40]!r} -> honest fallback")
+                    answer = ""
             if not answer:
                 answer = "I don't know what to say to that yet." \
                     if wdom != "tool-use" else answer

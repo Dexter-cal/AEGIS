@@ -1,0 +1,106 @@
+{
+ "ts": "2026-12-20T20:02:13",
+ "agent": "2.9.2 local + v10 tool-use bridge + bug fixes (chat weights lost, rebuild queued)",
+ "results": {
+  "greeting": {
+   "q": "hello! how are you today?",
+   "a": "he he was a list of the world! solution: import import = # print the model model. = # the final # the answer is",
+   "seconds": 0.4,
+   "score": {
+    "len_words": 25,
+    "tool_garbage": false,
+    "unique_ratio": 0.68
+   }
+  },
+  "reply-chain": {
+   "q": "i am good, thanks! what did you learn this week?",
+   "a": "this is a person for my day, so it is a week. this name is a few +!\" with a month, and i can need to understand and i am looking for the second time. i \u2019 s good friend to do",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 42,
+    "tool_garbage": false,
+    "unique_ratio": 0.74
+   }
+  },
+  "identity": {
+   "q": "who created you and what is your name?",
+   "a": "I am AEGIS, a self-improving defensive coding / IT agent, built on the Quantum-Frame-work (QAI) v1.8.30.\nMy creator is Henry Calvin (github.com/Dexter-cal).\n(creator-registered fact (not a guess; recorded with provenance).)",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 30,
+    "tool_garbage": false,
+    "unique_ratio": 0.97
+   }
+  },
+  "smalltalk": {
+   "q": "what is your favorite color and why?",
+   "a": "the of a, a are going forward to a and then make it a young man. the next day is, a dog was the of his. it was by a and a",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 32,
+    "tool_garbage": false,
+    "unique_ratio": 0.66
+   }
+  },
+  "follow-up": {
+   "q": "can you tell me more about that?",
+   "a": "1. he was a man named who was a. was an in the first time to the and his. this was a in a in his, by the of",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 29,
+    "tool_garbage": false,
+    "unique_ratio": 0.69
+   }
+  },
+  "tech": {
+   "q": "what is a firewall?",
+   "a": "A firewall filters network traffic between networks according to rules: it allows or blocks connections by port, protocol and source address. Default-deny inbound is the baseline firewall policy: block everything, then allow only what is needed. A firewall filters network traffic between networks ac",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 124,
+    "tool_garbage": false,
+    "unique_ratio": 0.67
+   }
+  },
+  "math": {
+   "q": "what is 17 plus 25?",
+   "a": "17 + 25 = 42 (computed in my sandbox \u2014 verified, not guessed)",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 13,
+    "tool_garbage": false,
+    "unique_ratio": 1.0
+   }
+  },
+  "humor": {
+   "q": "tell me a joke!",
+   "a": "i see me to you. the, but i did a. i know that you can know you and you can know that. the are better, and you can be a but we are some. my are",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 36,
+    "tool_garbage": false,
+    "unique_ratio": 0.64
+   }
+  },
+  "empathy": {
+   "q": "i had a rough day, anything nice to say?",
+   "a": "she was a very big. she was and her, and she was a favorite, but she tried to be a of her favorite and she was very much little i got it in a little day. i had to",
+   "seconds": 0.4,
+   "score": {
+    "len_words": 39,
+    "tool_garbage": false,
+    "unique_ratio": 0.59
+   }
+  },
+  "goodbye": {
+   "q": "okay, talk to you later!",
+   "a": "oh, you really still, i just know. i just want to be to me, i love you all! my best, we have. i think you have to know a: dear, i \u2019 t just",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 34,
+    "tool_garbage": false,
+    "unique_ratio": 0.71
+   }
+  }
+ }
+}

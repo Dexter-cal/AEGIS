@@ -420,3 +420,57 @@ Every fresh session: torch + qai deps gone (kaggle.json survived in
 `pip install -r qai-framework/requirements.txt`; qai imports via
 PYTHONPATH (no setup.py in repo root). Cost: ~2 min, must happen before
 any probe or training run.
+
+## BUG-028 (framework/kernel, FIXED 2026-12-20) — in-kernel data audits still IndexError after the BUG-018 fix
+
+**Symptom:** V9_ROUND_REPORT.json (v10 rounds 2 and 3) shows every audit as
+`"quality": "audit skipped: IndexError"` — the same silent no-op BUG-018
+fixed on 2026-12-20 (module-level `quality_report` export). The fix made the
+function importable, but the kernels CALL it wrong: they build
+`qai.Dataset.from_arrays(np.array([len(t) for t in texts]), np.zeros(...))`
+— a degenerate 1-column float array of document LENGTHS as "features" —
+and `quality_report` raises IndexError on that input. 645M+ tokens of
+v9+v10 training data shipped with the audit line present but empty.
+
+**Fix (train_v10_chat_kernel.py, kernel-side):** audits no longer route
+through the degenerate Dataset construction. Statistics (mean/median/p90
+chars, mean word-unique-ratio) are computed directly in `audit_with_qai()`;
+PII scanning still uses the framework (`qai.security.detect_pii`) because
+that path works. The report now reads
+`"quality": "audited: n=400 mean_chars=812 unique_ratio=0.71"` instead of
+a silent skip. Regression test: `test_bug028_audit.py` asserts the audit
+dict carries real numbers, not "skipped".
+
+**Lesson:** a "fixed" framework bug whose only caller is kernel-embedded
+code needs the KERNEL side patched too, not just the export.
+
+## BUG-029 (gate, FIXED 2026-12-20) — coherence heuristic passed semantic garbage: it-security ACCEPTED on gibberish
+
+**Symptom:** v10 round-3 accepted expert_it-security (held-out ppl 1.14)
+whose own probe answer was `"a: 0\n\nI made a to ignore:\nA: The farm was a
+return {'.\na:\na:\"Susence analyzed analyzed was the main err today."` —
+obvious token salad. The coherence gate passed it because the heuristic
+measures only STRUCTURE (>=6 words, >=4 distinct, alpha_ratio, trigram
+repeat<0.45) and the salad happens to be structurally clean. v9 caught the
+same failure mode only because a human read the probe; the gate itself
+never protected against it.
+
+**Fix (train_v10_chat_kernel.py + train_v10_kernel.py, kernel-side):**
+`coherence_score(text, prompt=None)` gains two hard signals:
+1. `semantic_overlap(prompt, answer)` — fraction of the probe's content
+   words (>=4 letters, stopwords removed) that reappear in the answer.
+   Knowledge probes (overlap >= 0 computable) with an 8+-word answer and
+   ZERO overlap now FAIL: an answer about a firewall that shares no word
+   with "how does a firewall filter traffic" is not an answer.
+2. `role_leak` — any inline `user:/aegis:/assistant:/system:` marker
+   anywhere in the continuation fails the draft (the v2.9.0 fabricated-turn
+   fix, now part of the gate instead of a downstream sanitizer).
+
+Both are recorded per-probe in the round report (`semantic_overlap`,
+`role_leak` fields) so the "no mercy" ledger stays auditable. Honest note:
+this gate is topical-overlap only — it cannot catch a fluent answer about
+the wrong thing; that needs the micro-quiz + dict-recall lanes (v2.9.1).
+
+**Regression test:** `test_bug029_coherence.py` — the round-3 it-security
+salad now FAILS against its own probe prompt; a real firewall answer
+PASSES; greeting probes without a knowledge shape are exempt (overlap -1).
