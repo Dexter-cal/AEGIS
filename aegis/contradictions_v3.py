@@ -53,7 +53,7 @@ if AEGIS_DIR not in sys.path:
 
 from contradictions import (POLARITY_PAIRS, MARKER_WORDS, _WORD, _STOP,
                             content_words, trust_of, polarity_of,
-                            numeric_conflict)
+                            stances_of, stem, stem_set, numeric_conflict)
 import journal
 
 CLAIMS_CACHE = os.path.join(ART_DIR, "knowledge_claims_v3.json")
@@ -75,7 +75,9 @@ def _thaw(claims: list) -> list:
 CLIP_LOG = os.path.join(CORPUS_DIR, "clip_log.jsonl")
 POISON_REC = os.path.join(CORPUS_DIR, "poison_recommendations.jsonl")
 MIN_OVERLAP = 0.45            # v2 used 0.60 and went nearly blind
-VERIFY_GAP = 0.75             # smaller gap = unverifiable, disclosed
+VERIFY_GAP = 0.40             # stream-level clip: one sentence, reversible
+# (the v2 chunk-poisoning pass keeps its conservative 0.75 gap — poisoning
+# deletes whole chunks from the index, a much bigger hammer)
 
 
 # --------------------------------------------------------------------------
@@ -143,8 +145,15 @@ def expanded_words(words: set) -> set:
     return out
 
 
+def _match_set(claim: dict) -> set:
+    """Raw words + stems: the set used for bucketing and overlap so
+    'firewalls' meets 'firewall' and 'storing' meets 'stored'."""
+    return set(claim["words"]) | set(claim.get("stems") or stem_set(
+        claim["words"]))
+
+
 def subjects_overlap(a: dict, b: dict) -> float:
-    wa, wb = expanded_words(a["words"]), expanded_words(b["words"])
+    wa, wb = expanded_words(_match_set(a)), expanded_words(_match_set(b))
     if not wa or not wb:
         return 0.0
     inter = len(wa & wb)
@@ -152,13 +161,13 @@ def subjects_overlap(a: dict, b: dict) -> float:
 
 
 def are_contradictory(a: dict, b: dict) -> bool:
-    pa, pb = polarity_of(a["text"]), polarity_of(b["text"])
-    if not pa or not pb:
-        return False
-    ta, tb = pa.split(":", 1)[1], pb.split(":", 1)[1]
-    for p, q in POLARITY_PAIRS:
-        if (ta == p and tb == q) or (ta == q and tb == p):
-            return subjects_overlap(a, b) >= MIN_OVERLAP
+    """OPPOSITE stances on the security axis + subject overlap
+    (negation-aware axis, v3 recall upgrade)."""
+    sa, sb = stances_of(a["text"]), stances_of(b["text"])
+    aa, ab = sa.get("axis"), sb.get("axis")
+    if aa and ab and aa in ("pos", "neg") and ab in ("pos", "neg") \
+            and aa != ab:
+        return subjects_overlap(a, b) >= MIN_OVERLAP
     return False
 
 
@@ -166,11 +175,15 @@ def are_contradictory(a: dict, b: dict) -> bool:
 # detection + verification
 # --------------------------------------------------------------------------
 def _bucket_store(store: list) -> dict:
-    """Inverted index content-word -> store claims, capped per word so
-    common words don't explode the candidate lists."""
+    """Inverted index content-word (and its stem) -> store claims, capped
+    per word so common words don't explode the candidate lists."""
     idx: dict = {}
     for c in store:
-        for w in list(c["words"])[:14]:
+        ws = _match_set(c)
+        # sorted slice: set order is hash-randomized per process, and an
+        # unsorted cap made the SAME store produce different candidate
+        # lists (and different verdicts) run to run
+        for w in sorted(ws)[:20]:
             lst = idx.setdefault(w, [])
             if len(lst) < 60:
                 lst.append(c)
@@ -181,7 +194,7 @@ def find_conflict(new: dict, store_idx: dict) -> dict | None:
     """First store claim that genuinely contradicts `new`, with the
     evidence weighed both sides."""
     cand: dict = {}
-    for w in expanded_words(new["words"]):
+    for w in sorted(expanded_words(_match_set(new))):
         for c in store_idx.get(w, []):
             cand[c["chunk_idx"]] = c
     best = None
@@ -194,24 +207,29 @@ def find_conflict(new: dict, store_idx: dict) -> dict | None:
 
 
 def verify(a: dict, b: dict, store_idx: dict) -> dict:
-    """Independent supporting evidence for each side (trust-weighted)."""
-    subj = expanded_words(a["words"]) & expanded_words(b["words"])
+    """Independent supporting evidence for each side (trust-weighted).
+    Voting: a store claim votes for the side whose AXIS stance it shares
+    (claims with no axis or mixed axis abstain)."""
+    subj = expanded_words(_match_set(a)) & expanded_words(_match_set(b))
     if not subj:
         return {"sa": 0.0, "sb": 0.0, "margin": 0.0}
+    st_a, st_b = stances_of(a["text"]), stances_of(b["text"])
+    aa, ab = st_a.get("axis"), st_b.get("axis")
     sa = sb = 0.0
     seen = set()
-    for w in list(subj)[:12]:
+    for w in sorted(subj)[:12]:
         for c in store_idx.get(w, []):
             key = c["chunk_idx"]
             if key in seen or len(c["words"] & subj) < max(
                     2, int(0.4 * len(subj))):
                 continue
             seen.add(key)
-            pol = polarity_of(c["text"])
-            if pol == polarity_of(a["text"]):
-                sa += c["trust"]
-            elif pol == polarity_of(b["text"]):
-                sb += c["trust"]
+            ac = stances_of(c["text"]).get("axis")
+            if ac in ("pos", "neg"):
+                if ac == aa and ac != ab:
+                    sa += c["trust"]
+                elif ac == ab and ac != aa:
+                    sb += c["trust"]
     sa += a["trust"] * 0.5
     sb += b["trust"] * 0.5
     return {"sa": round(sa, 2), "sb": round(sb, 2),

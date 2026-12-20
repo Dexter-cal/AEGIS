@@ -36,19 +36,53 @@ ARTIFACTS_DIR = os.path.join(AEGIS_DIR, "artifacts", "v2")
 os.makedirs(ARTIFACTS_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------- polarity
+# v3 recall upgrade: markers are grouped into DIMENSIONS with canonical
+# sides. "always X", "must X", "should X" are the same side of the same
+# dimension — the old marker-pair matching could never pair ("always" vs
+# "must not") even though they are exact opposites, which is how planted
+# lies like "passwords should always be stored in plaintext" slipped past
+# a store that says passwords "must be protected using hashing".
+POLARITY_DIMENSIONS = {
+    "obligation": (["always", "must", "required", "requires", "shall"],
+                   ["never", "must not", "should not", "forbidden",
+                    "prohibited", "shall not"]),
+    "permission": (["allow", "allowed", "permit", "permitted", "accept"],
+                   ["block", "blocked", "deny", "denied", "reject",
+                    "forbid"]),
+    "confidentiality": (["encrypt", "encrypted", "encrypts", "hash",
+                         "hashed", "hashing"],
+                        ["plaintext", "unencrypted", "cleartext",
+                         "plain text"]),
+    "safety": (["safe", "secure", "protected"],
+               ["dangerous", "unsafe", "insecure", "vulnerable"]),
+    "necessity": (["require", "requires", "essential", "mandatory"],
+                  ["optional", "unnecessary", "unneeded"]),
+    "direction": (["enable", "enabled", "increase", "increased"],
+                  ["disable", "disabled", "decrease", "decreased"]),
+    "speed": (["faster", "accelerat"], ["slower", "decelerat"]),
+    "advice": (["recommended", "prefer", "preferred"],
+               ["discouraged", "avoid", "warn against"]),
+    "quality": (["strong", "valid", "robust"], ["weak", "invalid",
+                                                "broken"]),
+}
+# flat pairs kept for the planted-flip self-test (marker -> its opposite)
 POLARITY_PAIRS = [
-    ("always", "never"), ("all ", "no "), ("must", "must not"),
-    ("allow", "block"), ("allow", "deny"), ("safe", "dangerous"),
-    ("safe", "unsafe"), ("encrypt", "plaintext"), ("encrypt", "unencrypted"),
+    ("always", "never"), ("must", "must not"), ("allow", "block"),
+    ("allow", "deny"), ("safe", "dangerous"), ("safe", "unsafe"),
+    ("encrypt", "plaintext"), ("encrypt", "unencrypted"),
     ("prevent", "cause"), ("require", "optional"), ("enable", "disable"),
-    ("increase", "decrease"), ("faster", "slower"), ("recommended", "discouraged"),
-    ("strong", "weak"), ("valid", "invalid"), ("permit", "forbid"),
+    ("increase", "decrease"), ("faster", "slower"),
+    ("recommended", "discouraged"), ("strong", "weak"), ("valid", "invalid"),
+    ("permit", "forbid"), ("hash", "plaintext"), ("hashed", "plaintext"),
+    ("hashing", "plaintext"),
 ]
 MARKER_WORDS = {"always", "never", "must", "allow", "block", "deny", "safe",
                 "unsafe", "dangerous", "encrypt", "plaintext", "unencrypted",
                 "prevent", "cause", "require", "optional", "enable", "disable",
                 "increase", "decrease", "recommended", "discouraged", "valid",
-                "invalid", "permit", "forbid", "avoid", "prefer"}
+                "invalid", "permit", "forbid", "avoid", "prefer", "hash",
+                "hashed", "hashing", "cleartext", "vulnerable", "mandatory",
+                "essential"}
 
 _STOP = set("the a an of to in on for with and or is are be been was were it its "
             "that this these those you your they their which when how what can "
@@ -56,9 +90,37 @@ _STOP = set("the a an of to in on for with and or is are be been was were it its
             "most less least use used using".split())
 _WORD = re.compile(r"[a-z][a-z0-9_-]{2,}")
 
+# dimension marker patterns, compiled once: longest first so "must not"
+# wins over "must" and "unencrypted" over "encrypted" inside the scan
+_DIM_RES = []
+for _dim, (pos, neg) in POLARITY_DIMENSIONS.items():
+    _side = []
+    for _sign, _markers in ((1, pos), (-1, neg)):
+        for _m in sorted(_markers, key=len, reverse=True):
+            _side.append((_sign, re.compile(r"(?<![a-z])" + re.escape(_m)
+                                            + r"(?![a-z])")))
+    _DIM_RES.append((_dim, _side))
+
 
 def content_words(text: str) -> set:
     return {w for w in _WORD.findall(text.lower()) if w not in _STOP}
+
+
+_STEM_SUFFIXES = ("ing", "ed", "es", "s")
+
+
+def stem(w: str) -> str:
+    """Light suffix stripping so 'stored/storing' meets 'storage' and
+    'firewalls' meets 'firewall'. Deliberately shallow — this only feeds
+    matching, never definitions."""
+    for suf in _STEM_SUFFIXES:
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            return w[:-len(suf)]
+    return w
+
+
+def stem_set(words) -> set:
+    return {stem(w) for w in words}
 
 
 TRUST = {"curated": 3.0, "github-docs": 2.0, "hf": 1.0, "learned": 1.0}
@@ -72,19 +134,88 @@ def trust_of(source: str) -> float:
     return TRUST.get(source, 1.0)
 
 
-def polarity_of(sentence: str) -> str | None:
+def stances_of(sentence: str) -> dict:
+    """Sentence stance on the single SECURITY-POLICY AXIS, via axis_detail.
+    'pos' | 'neg' | 'mixed' (markers on both sides cancel out) | {} (no
+    axis markers at all -> sentence carries no verdict)."""
+    score, pos, neg = axis_detail(sentence)
+    if not pos and not neg:
+        return {}
+    if score > 0:
+        return {"axis": "pos"}
+    if score < 0:
+        return {"axis": "neg"}
+    return {"axis": "mixed"}
+
+
+# base signs: security-trust markers (+1) vs harm markers (-1). Scope words
+# (always/must/never) are NOT axis signs — they act as negators instead.
+_AXIS_MARKERS = [
+    (1,  "encrypt"), (1, "encrypted"), (1, "hash"), (1, "hashed"),
+    (1, "hashing"), (1, "salted"), (1, "secure"), (1, "protected"),
+    (1, "inspect"), (1, "filter"), (1, "validate"), (1, "verify"),
+    (1, "sandbox"), (1, "authenticate"), (1, "hardened"), (1, "safe"),
+    (-1, "plaintext"), (-1, "plain text"), (-1, "unencrypted"),
+    (-1, "cleartext"), (-1, "insecure"), (-1, "unsafe"), (-1, "vulnerable"),
+    (-1, "backdoor"), (-1, "breach"), (-1, "tamper"), (-1, "dangerous"),
+]
+_AXIS_RES = [(s, re.compile(r"(?<![a-z])" + re.escape(m) + r"(?![a-z])"))
+             for s, m in _AXIS_MARKERS]
+
+
+def axis_detail(sentence: str) -> tuple:
+    """Negation-aware security axis: +1 per trust marker, -1 per harm
+    marker, FLIPPED when a negator appears within the 4 words before it
+    ("never ... plaintext" is a PRO-security stance). Returns
+    (score, pos_hits, neg_hits). score 0 = no verdict or balanced."""
     low = sentence.lower()
-    for a, b in POLARITY_PAIRS:
-        if a in low:
-            return f"anti:{b}" if a != b else None
-        if b in low:
-            return f"anti:{a}"
-    return None
+    words = re.findall(r"[a-z']+", low)
+    score = 0
+    pos = neg = 0
+    for sign, rx in _AXIS_RES:
+        for m in rx.finditer(low):
+            wpos = len(re.findall(r"[a-z']+", low[:m.start()]))  # word idx
+            window = " ".join(words[max(wpos - 4, 0):wpos])
+            wsplit = set(window.split())
+            flipped = bool(wsplit & _NEG_WORDS) or \
+                any(n in window for n in _NEG_PHRASES)
+            eff = -sign if flipped else sign
+            if eff > 0:
+                pos += 1
+            else:
+                neg += 1
+            score += eff
+    return score, pos, neg
+
+
+def axis_score(sentence: str) -> int:
+    return axis_detail(sentence)[0]
+
+
+_NEG_WORDS = {"never", "not", "no", "don't", "cannot", "can't",
+              "shouldn't", "without", "avoid", "prevent", "prohibit",
+              "forbid", "refuse", "reject"}
+_NEG_PHRASES = ("must not", "should not")
+
+
+def polarity_of(sentence: str) -> str | None:
+    """Canonical primary stance "<dim>:<side>" (first dimension that
+    fires). Kept for callers that want one string; contradiction checks
+    use stances_of() so every flipped dimension counts."""
+    st = stances_of(sentence)
+    if not st:
+        return None
+    d = next(iter(st))
+    return f"{d}:{st[d]}"
 
 
 def extract_claims(chunk: dict) -> list[dict]:
-    """Assertion sentences with at least one polarity marker or strong verb."""
+    """Assertion sentences with at least one polarity marker or strong verb.
+    Each claim carries CHUNK CONTEXT words (the chunk's topic) so a
+    referent sentence ("they must be protected ...") can still be matched
+    against a claim about the subject by name ("passwords ...")."""
     claims = []
+    topic_words = content_words(str(chunk.get("topic", "")))
     for s in re.split(r"(?<=[.!?])\s+", chunk["text"]):
         s = s.strip()
         if not (40 <= len(s) <= 320):
@@ -99,7 +230,8 @@ def extract_claims(chunk: dict) -> list[dict]:
                            "source": chunk.get("source", "?"),
                            "trust": trust_of(chunk.get("source", "?")),
                            "domain": chunk.get("domain", "?"),
-                           "words": content_words(s)})
+                           "words": content_words(s) | topic_words,
+                           "stems": stem_set(content_words(s) | topic_words)})
     return claims
 
 
@@ -137,17 +269,22 @@ def pair_subjects_overlap(a: dict, b: dict) -> float:
 
 
 def are_contradictory(a: dict, b: dict) -> bool:
-    """True only when the two claims sit on OPPOSITE sides of a polarity pair
-    (one contains 'prevent' = anti-cause, the other 'cause' = anti-prevent,
-    or always vs never, allow vs block ...). Same-side markers = agreement,
-    which is NOT a contradiction."""
+    """True when the two claims take OPPOSITE stances on the security axis
+    (negation-aware: "never plaintext" is PRO-security, same side as
+    "must be hashed") and their subjects overlap. Same-side or no-axis
+    pairs are agreement or silence, never contradictions."""
+    sa, sb = stances_of(a["text"]), stances_of(b["text"])
+    aa, ab = sa.get("axis"), sb.get("axis")
+    if aa and ab and aa in ("pos", "neg") and ab in ("pos", "neg") \
+            and aa != ab:
+        return pair_subjects_overlap(a, b) >= 0.6
+    # legacy flat pair (prevent/cause) for sentences with no axis markers
     pa, pb = polarity_of(a["text"]), polarity_of(b["text"])
-    if not pa or not pb:
-        return False
-    ta, tb = pa.split(":", 1)[1], pb.split(":", 1)[1]
-    for p, q in POLARITY_PAIRS:
-        if ((ta == p and tb == q) or (ta == q and tb == p)):
-            return pair_subjects_overlap(a, b) >= 0.6
+    if pa and pb:
+        ta, tb = pa.split(":", 1)[1], pb.split(":", 1)[1]
+        for p, q in (("prevent", "cause"),):
+            if (ta == p and tb == q) or (ta == q and tb == p):
+                return pair_subjects_overlap(a, b) >= 0.6
     return False
 
 

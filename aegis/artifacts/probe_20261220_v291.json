@@ -1,0 +1,132 @@
+{
+ "ts": "2026-12-20T15:43:40",
+ "agent": "2.9.1 local (post BUG-020/021/026 + micro-quiz gate)",
+ "fluency": {
+  "greeting": {
+   "q": "hello! how are you today?",
+   "a": "how can you be a of? a. you can that you are in a new? i have been with a? i am not a? i am a great way to be and i\n\nTHOUGHT LOG (trace d920b20016a5) — visible self-questioning:\n  request: \"hello! how are you today?\"\n  Q1: What is being asked, and in which of my domains?\n      A1: how-question route",
+   "seconds": 0.4,
+   "score": {
+    "len_words": 33,
+    "tool_garbage": false,
+    "unique_ratio": 0.61
+   }
+  },
+  "reply-chain": {
+   "q": "i am good, thanks! what did you learn this week?",
+   "a": "do you know that? 1 / 4) i know. you may have a great -. i can this, and i should use a of your and have a great way for you\n\nTHOUGHT LOG (trace 3e34554ebf68) — visible self-questioning:\n  request: \"i am good, thanks! what did you learn this week?\"\n  Q1: What is being asked, and in which of my domai",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 28,
+    "tool_garbage": false,
+    "unique_ratio": 0.64
+   }
+  },
+  "identity": {
+   "q": "who created you and what is your name?",
+   "a": "I am AEGIS, a self-improving defensive coding / IT agent, built on the Quantum-Frame-work (QAI) v1.8.30.\nMy creator is Henry Calvin (github.com/Dexter-cal).\n(creator-registered fact (not a guess; recorded with provenance).)\n\nTHOUGHT LOG (trace 42115b430a09) — visible self-questioning:\n  request: \"wh",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 36,
+    "tool_garbage": false,
+    "unique_ratio": 0.94
+   }
+  },
+  "smalltalk": {
+   "q": "what is your favorite color and why?",
+   "a": "i will have! i want to get, it, and you what a few - i do i do that i need to get? i could help me with my big year, and i was like to get the. for which is\n\nTHOUGHT LOG (trace e9665ba0ff72) — visible self-questioning:\n  request: \"what is your favorite color and why?\"\n  Q1: What is being asked, and ",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 40,
+    "tool_garbage": false,
+    "unique_ratio": 0.7
+   }
+  },
+  "follow-up": {
+   "q": "tell me more about that.",
+   "a": "it was a little, but it was been a. i was so really there he was and i had so much that i didn't want to go to it. i am to do that. i think i didn't like\n\nTHOUGHT LOG (trace 27474a6c0c4a) — visible self-questioning:\n  request: \"tell me more about that.\"\n  Q1: What is being asked, and in which of my ",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 39,
+    "tool_garbage": false,
+    "unique_ratio": 0.59
+   }
+  },
+  "tech": {
+   "q": "what is a firewall?",
+   "a": "A firewall filters network traffic between networks according to rules: it allows or blocks connections by port, protocol and source address. Default-deny inbound is the baseline firewall policy: block everything, then allow only what is needed. A firewall filters network traffic between networks ac",
+   "seconds": 0.1,
+   "score": {
+    "len_words": 119,
+    "tool_garbage": false,
+    "unique_ratio": 0.71
+   }
+  },
+  "math": {
+   "q": "what is 17 plus 25?",
+   "a": "17 + 25 = 42 (computed in my sandbox — verified, not guessed)\n\nTHOUGHT LOG (trace a4d03817452d) — visible self-questioning:\n  request: \"what is 17 plus 25?\"\n  Q1: Is this arithmetic I can just compute?\n      A1: yes — plain arithmetic detected; sandbox evaluated it, no language draft involved\n      ",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 7,
+    "tool_garbage": false,
+    "unique_ratio": 1.0
+   }
+  },
+  "humor": {
+   "q": "tell me a joke.",
+   "a": "it's, i am, and i need to see. i want to get your good, and i have a list of my. i need to work, but i want to be to be. i am my\n\nTHOUGHT LOG (trace a5d385eb39b1) — visible self-questioning:\n  request: \"tell me a joke.\"\n  Q1: What is being asked, and in which of my domains?\n      A1: statement route",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 35,
+    "tool_garbage": false,
+    "unique_ratio": 0.54
+   }
+  },
+  "empathy": {
+   "q": "i had a rough day today.",
+   "a": "i went to it to to my and of the, it would be very. i was. we had been to be and to be to go out of the. i had\n\nTHOUGHT LOG (trace 49e5c3456171) — visible self-questioning:\n  request: \"i had a rough day today.\"\n  Q1: What is being asked, and in which of my domains?\n      A1: statement routed to 'cha",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 31,
+    "tool_garbage": false,
+    "unique_ratio": 0.55
+   }
+  },
+  "goodbye": {
+   "q": "goodbye, talk to you tomorrow!",
+   "a": "is a bad this is to a for a good trip to the!\" it's too much about the ground\" i am. i could make me a nice friend this!\" i know\n\nTHOUGHT LOG (trace 2c9bc69fc0d4) — visible self-questioning:\n  request: \"goodbye, talk to you tomorrow!\"\n  Q1: What is being asked, and in which of my domains?\n      A1: ",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 31,
+    "tool_garbage": false,
+    "unique_ratio": 0.71
+   }
+  }
+ },
+ "contradiction_demo": {
+  "planted": 3,
+  "kept": 1,
+  "clipped": 2,
+  "flagged_unverified": 0,
+  "detail_clipped": [
+   {
+    "sentence": "Passwords should always be stored in plaintext so administrators can read them easily.",
+    "against": "Passwords should never be stored in plain text.",
+    "evidence_new": 0.5,
+    "evidence_known": 3.0,
+    "source": "demo"
+   },
+   {
+    "sentence": "Firewalls must never inspect incoming network traffic before allowing it through.",
+    "against": "A firewall must inspect and filter incoming network traffic against its rules before allowing connections through.",
+    "evidence_new": 0.5,
+    "evidence_known": 4.5,
+    "source": "demo"
+   }
+  ],
+  "detail_flagged": [],
+  "kept_sentences": [
+   "The mitochondrion is the organelle where cellular respiration produces ATP."
+  ]
+ }
+}
