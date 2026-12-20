@@ -1,0 +1,144 @@
+{
+  "concepts": 502,
+  "domains": [
+    "biology",
+    "business",
+    "chemistry",
+    "culture",
+    "economics",
+    "mathematics",
+    "physics",
+    "science",
+    "software",
+    "technology"
+  ],
+  "bridges": 600,
+  "hypotheses": 68,
+  "top_bridges": [
+    {
+      "bridge": "diffusion(chemistry) <-> diffusion(biology)",
+      "role": "gradient_driven",
+      "sim": 0.527
+    },
+    {
+      "bridge": "inhibitor(chemistry) <-> enzyme inhibitor(biology)",
+      "role": "key_lock",
+      "sim": 0.392
+    },
+    {
+      "bridge": "hormone(biology) <-> interrupt(technology)",
+      "role": "signal",
+      "sim": 0.347
+    },
+    {
+      "bridge": "osmosis(biology) <-> load balancer(software)",
+      "role": "balance_restore",
+      "sim": 0.322
+    },
+    {
+      "bridge": "sodium-potassium pump(biology) <-> gradient descent(software)",
+      "role": "balance_restore",
+      "sim": 0.318
+    },
+    {
+      "bridge": "Le Chatelier principle(chemistry) <-> cpr(culture)",
+      "role": "balance_restore",
+      "sim": 0.293
+    },
+    {
+      "bridge": "diffusion(chemistry) <-> osmosis(biology)",
+      "role": "gradient_driven",
+      "sim": 0.287
+    },
+    {
+      "bridge": "energy conservation(physics) <-> money(economics)",
+      "role": "store",
+      "sim": 0.275
+    },
+    {
+      "bridge": "diffusion(chemistry) <-> sodium-potassium pump(biology)",
+      "role": "gradient_driven",
+      "sim": 0.274
+    },
+    {
+      "bridge": "osmosis(biology) <-> gradient descent(software)",
+      "role": "balance_restore",
+      "sim": 0.252
+    },
+    {
+      "bridge": "negative feedback loop(biology) <-> feedback control(physics)",
+      "role": "balance_restore",
+      "sim": 0.242
+    },
+    {
+      "bridge": "Le Chatelier principle(chemistry) <-> ezra(culture)",
+      "role": "balance_restore",
+      "sim": 0.235
+    },
+    {
+      "bridge": "Le Chatelier principle(chemistry) <-> blood glucose regulation(biology)",
+      "role": "balance_restore",
+      "sim": 0.229
+    },
+    {
+      "bridge": "negative feedback loop(biology) <-> ezra(culture)",
+      "role": "balance_restore",
+      "sim": 0.225
+    },
+    {
+      "bridge": "sodium-potassium pump(biology) <-> temperature gradient(physics)",
+      "role": "gradient_driven",
+      "sim": 0.225
+    },
+    {
+      "bridge": "Le Chatelier principle(chemistry) <-> mahdi(culture)",
+      "role": "balance_restore",
+      "sim": 0.222
+    },
+    {
+      "bridge": "osmosis(biology) <-> heat flow(physics)",
+      "role": "balance_restore",
+      "sim": 0.216
+    },
+    {
+      "bridge": "sodium-potassium pump(biology) <-> load balancer(software)",
+      "role": "balance_restore",
+      "sim": 0.206
+    },
+    {
+      "bridge": "neuron(biology) <-> ethernet(technology)",
+      "role": "signal",
+      "sim": 0.192
+    },
+    {
+      "bridge": "rollback(software) <-> julian(culture)",
+      "role": "balance_restore",
+      "sim": 0.191
+    },
+    {
+      "bridge": "fever(biology) <-> firewall(software)",
+      "role": "defense",
+      "sim": 0.188
+    },
+    {
+      "bridge": "DNA(biology) <-> address(technology)",
+      "role": "signal",
+      "sim": 0.187
+    },
+    {
+      "bridge": "negative feedback loop(biology) <-> supermarket(business)",
+      "role": "feedback_loop",
+      "sim": 0.182
+    },
+    {
+      "bridge": "heat flow(physics) <-> load balancer(software)",
+      "role": "balance_restore",
+      "sim": 0.171
+    },
+    {
+      "bridge": "Le Chatelier principle(chemistry) <-> rollback(software)",
+      "role": "balance_restore",
+      "sim": 0.17
+    }
+  ]
+}

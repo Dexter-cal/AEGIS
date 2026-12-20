@@ -253,6 +253,13 @@ class AEGIS2:
             body += "\n\nSources:\n" + src
         return self._finish(body, question, winner="knowledge+BM25", confidence=conf)
 
+    def ask_persistent(self, question: str, attempts: int = 3) -> str:
+        """The retry loop Henry asked for: try up to N times (user decides),
+        escalating strategies (direct -> warm -> guided -> brain shelf ->
+        consistency check); honest 'not sure' when everything fails."""
+        from persistent import ask_persistent as _loop
+        return _loop(self, question, attempts=attempts)
+
     def chat(self, message: str) -> str:
         self.actions = []
         fin = extract_input_features(message)

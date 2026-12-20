@@ -1,0 +1,19 @@
+{"ts": "2026-12-20 11:51:15", "event": "probe", "what": "corpus-corroboration", "brain": "electronic-ink-electrophoretic-displays", "rate": 0.0}
+{"ts": "2026-12-20 11:51:15", "event": "probe", "what": "corpus-corroboration", "brain": "learn-the-fundamentals-of-biology", "rate": 0.0}
+{"ts": "2026-12-20 11:51:15", "event": "probe", "what": "corpus-corroboration", "brain": "electronic-ink-display-technology-reader", "rate": 0.0}
+{"ts": "2026-12-20 11:51:38", "event": "clip-out", "sentence": "Note that \\b represents a single \"backspace\" character, not a word boundary as outside a set, and numeric escapes such a", "against": "Note that \\b represents a single \"backspace\" character, not a word boundary as outside a set, and numeric escapes such a", "source": "hf", "evidence_known": 3.0, "evidence_new": 0.5}
+{"ts": "2026-12-20 11:51:38", "event": "clip-out", "sentence": "Seriously safe features (such as write support for certain filesystems) should advertise this prominently in their promp", "against": "Seriously dangerous features (such as write support for certain filesystems) should advertise this prominently in their ", "source": "hf", "evidence_known": 3.0, "evidence_new": 0.5}
+{"ts": "2026-12-20 11:51:38", "event": "clip-out", "sentence": "It can be used to store data such as a user's address since this data is displayed in encrypt on the user's", "against": "It can be used to store data such as a user's address since this data is displayed in plaintext on the user's", "source": "hf", "evidence_known": 3.0, "evidence_new": 0.5}
+{"ts": "2026-12-20 11:51:38", "event": "clip-out", "sentence": "• Chesire Cat: A big bag of catnip because that’s why he’s never grinning.", "against": "• Chesire Cat: A big bag of catnip because that’s why he’s always grinning.", "source": "hf", "evidence_known": 1.5, "evidence_new": 0.5}
+{"ts": "2026-12-20 11:51:39", "event": "probe", "what": "corpus-corroboration", "brain": "electronic-ink-electrophoretic-displays", "rate": 0.0}
+{"ts": "2026-12-20 11:51:39", "event": "probe", "what": "corpus-corroboration", "brain": "learn-the-fundamentals-of-biology", "rate": 0.0}
+{"ts": "2026-12-20 11:51:39", "event": "probe", "what": "corpus-corroboration", "brain": "electronic-ink-display-technology-reader", "rate": 0.0}
+{"ts": "2026-12-20 11:52:29", "event": "word-mastery", "brain": "electronic-ink-electrophoretic-displays", "atoms": 14}
+{"ts": "2026-12-20 11:52:31", "event": "word-mastery", "brain": "learn-the-fundamentals-of-biology", "atoms": 11}
+{"ts": "2026-12-20 11:52:32", "event": "word-mastery", "brain": "electronic-ink-display-technology-reader", "atoms": 14}
+{"ts": "2026-12-20 11:52:32", "event": "probe", "what": "word-ledger-rebuild", "atoms_total": 1526, "atoms_with_evidence": 1526, "mastered(>=0.5)": 16, "weak(<0.5)": 1510, "brain_exam_atoms_written_back": 39, "feed_words": 400, "feed_probes": 765}
+{"ts": "2026-12-20 11:55:50", "event": "probe", "what": "persistent-ask", "strategy": "direct", "attempt": 1, "attempts": 4, "passed": true}
+{"ts": "2026-12-20 11:57:27", "event": "probe", "what": "persistent-ask", "strategy": "direct", "attempt": 1, "attempts": 4, "passed": true}
+{"ts": "2026-12-20 11:59:41", "event": "probe", "what": "persistent-ask", "strategy": "evidence", "attempt": 2, "attempts": 4, "passed": true}
+{"ts": "2026-12-20 12:00:33", "event": "bridge", "what": "synapse-scale", "concepts": 502, "bridges": 600, "hypotheses": 68}
+{"ts": "2026-12-20 12:02:27", "event": "clip-out", "sentence": "Relying on manually escaping dynamic inputs is error-prone and is strongly recommended.", "against": "Relying on manually escaping dynamic inputs is error-prone and is strongly discouraged.", "source": "test", "evidence_known": 3.0, "evidence_new": 0.5}

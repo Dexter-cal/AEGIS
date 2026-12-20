@@ -43,6 +43,8 @@ import time
 import numpy as np
 import torch
 
+import journal
+
 QAI_DIR = "/home/z/my-project/qai-framework"
 AEGIS_DIR = "/home/z/my-project/aegis"
 for p in (QAI_DIR, AEGIS_DIR):
@@ -375,6 +377,24 @@ class LearnBrain:
         if audit_fn is not None:
             audit_ok = audit_fn(audit)
 
+        # 3.5 CONTRADICTION CLIP (learning-time law) --------------------------
+        # "when it's learning and it sees something it knows but different,
+        # that's a contradiction -> find out which is right -> if wrong,
+        # clip it so the weights never learn the lie." Runs BEFORE the
+        # split: both the training stream AND the held-out exam stay clean.
+        try:
+            from contradictions_v3 import clip_learning_stream, knowledge_store
+            sents, clip_report = clip_learning_stream(
+                sents, knowledge_store(), source="web", domain=slug)
+            report["contradiction_clip"] = clip_report
+            journal.log_event("clip-out", stage="learnbrain", topic=topic,
+                              clipped=clip_report["clipped"],
+                              corrections=clip_report["corrections"],
+                              unverified=clip_report["unverified_kept"])
+        except Exception as e:
+            clip_report = {"error": f"{type(e).__name__}: {str(e)[:120]}"}
+            report["contradiction_clip"] = clip_report
+
         # 4. SPLIT (held-out = the exam; never trained on) --------------------
         rng = np.random.RandomState(42)
         order = rng.permutation(len(sents))
@@ -508,6 +528,8 @@ class LearnBrain:
                          "arch": report.get("hp_arch"),
                          "cross_verified_rate":
                              report.get("cross_verified_rate"),
+                         "clipped_out": (report.get("contradiction_clip")
+                                         or {}).get("clipped", 0),
                          "state": "active"}
             self._save_registry(reg)
         return report

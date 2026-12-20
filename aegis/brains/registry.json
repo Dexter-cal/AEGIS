@@ -19,7 +19,9 @@
   "state": "active",
   "detached_reason": "",
   "detached_ts": "2026-12-20 10:19:26",
-  "shelf": "technology"
+  "shelf": "technology",
+  "corpus_corroboration_rate": 0.0,
+  "corpus_corroboration_ts": "2026-12-20 11:51:39"
  },
  "learn-the-fundamentals-of-biology": {
   "topic": "learn the fundamentals of biology",
@@ -43,7 +45,9 @@
    "n_layers": 2
   },
   "cross_verified_rate": 0.0,
-  "state": "active"
+  "state": "active",
+  "corpus_corroboration_rate": 0.0,
+  "corpus_corroboration_ts": "2026-12-20 11:51:39"
  },
  "electronic-ink-display-technology-reader": {
   "topic": "electronic ink display technology reader",
@@ -64,6 +68,8 @@
    "n_layers": 2
   },
   "cross_verified_rate": 0.0,
-  "state": "active"
+  "state": "active",
+  "corpus_corroboration_rate": 0.0,
+  "corpus_corroboration_ts": "2026-12-20 11:51:39"
  }
 }

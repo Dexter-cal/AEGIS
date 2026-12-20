@@ -1,0 +1,502 @@
+{"domain": "chemistry", "concept": "catalyst", "def": "a catalyst speeds up a chemical reaction by lowering the activation energy without being consumed itself"}
+{"domain": "chemistry", "concept": "inhibitor", "def": "an inhibitor slows or prevents a reaction by blocking an active site or raising the barrier"}
+{"domain": "chemistry", "concept": "chemical equilibrium", "def": "equilibrium is the balance point where forward and reverse reaction rates are equal and concentrations stop changing"}
+{"domain": "chemistry", "concept": "Le Chatelier principle", "def": "when a system at equilibrium is disturbed, the reaction shifts to restore the balance and oppose the change"}
+{"domain": "chemistry", "concept": "activation energy", "def": "activation energy is the barrier that reactants must climb before a reaction can proceed"}
+{"domain": "chemistry", "concept": "buffer solution", "def": "a buffer resists pH change by absorbing added acid or base and keeping the balance stable"}
+{"domain": "chemistry", "concept": "concentration gradient", "def": "a concentration gradient is a difference in concentration across space that drives diffusion from high to low"}
+{"domain": "chemistry", "concept": "diffusion", "def": "diffusion is the transport of particles down their gradient until evenly spread"}
+{"domain": "chemistry", "concept": "exothermic reaction", "def": "an exothermic reaction releases stored chemical energy as heat to the surroundings"}
+{"domain": "chemistry", "concept": "entropy", "def": "entropy measures disorder and tends to increase as energy spreads out irreversibly"}
+{"domain": "chemistry", "concept": "covalent bond", "def": "a covalent bond stores energy by sharing electron pairs between atoms"}
+{"domain": "chemistry", "concept": "ionic bond", "def": "an ionic bond is an attraction between oppositely charged ions after electron transfer"}
+{"domain": "chemistry", "concept": "hydrogen bond", "def": "a weak attraction between a hydrogen and a nearby electronegative atom that stabilizes structure"}
+{"domain": "chemistry", "concept": "polymer", "def": "a polymer is a long chain built by linking many repeating monomer units together"}
+{"domain": "chemistry", "concept": "monomer", "def": "a monomer is a small repeating unit that serves as the building block of polymers"}
+{"domain": "chemistry", "concept": "oxidation", "def": "oxidation is the loss of electrons in a transfer reaction"}
+{"domain": "chemistry", "concept": "reduction", "def": "reduction is the gain of electrons in a transfer reaction"}
+{"domain": "chemistry", "concept": "solvent", "def": "a solvent dissolves solute particles by surrounding and separating them"}
+{"domain": "chemistry", "concept": "solubility", "def": "solubility is how much solute can dissolve before saturation stops further dissolving"}
+{"domain": "chemistry", "concept": "pH", "def": "pH measures acidity as the concentration of hydrogen ions on a logarithmic scale"}
+{"domain": "chemistry", "concept": "reaction rate", "def": "reaction rate is how fast concentration changes per unit time, controlled by temperature and catalysts"}
+{"domain": "chemistry", "concept": "crystal lattice", "def": "a crystal lattice is an ordered repeating network of bonded particles that stores structural energy"}
+{"domain": "chemistry", "concept": "coordination complex", "def": "a coordination complex is a central metal bonded to surrounding ligand molecules that donate electron pairs"}
+{"domain": "chemistry", "concept": "ligand", "def": "a ligand is a molecule that binds a central metal atom like a key fitting a site"}
+{"domain": "chemistry", "concept": "isotope", "def": "isotopes are atoms of the same element with different neutron counts, useful as tracers"}
+{"domain": "chemistry", "concept": "valence electrons", "def": "valence electrons are the outer shell electrons that determine bonding behavior"}
+{"domain": "chemistry", "concept": "endothermic reaction", "def": "an endothermic reaction absorbs energy from surroundings, requiring continuous input to proceed"}
+{"domain": "chemistry", "concept": "precipitate", "def": "a precipitate forms when dissolved ions combine into an insoluble solid that leaves the solution"}
+{"domain": "chemistry", "concept": "mole", "def": "a mole is a fixed counting unit of particles that links mass to number of atoms"}
+{"domain": "chemistry", "concept": "autocatalysis", "def": "autocatalysis is a feedback process where the product of a reaction catalyzes its own production, accelerating growth"}
+{"domain": "biology", "concept": "enzyme", "def": "an enzyme is a biological catalyst that speeds up a reaction by lowering activation energy without being consumed"}
+{"domain": "biology", "concept": "substrate", "def": "a substrate is the molecule an enzyme acts on, fitting its active site like a key in a lock"}
+{"domain": "biology", "concept": "homeostasis", "def": "homeostasis is the active balance the body maintains around a set point, correcting deviations via feedback"}
+{"domain": "biology", "concept": "negative feedback loop", "def": "a negative feedback loop restores balance: the output of a process reduces its own further activation"}
+{"domain": "biology", "concept": "hormone", "def": "a hormone is a chemical signal released by a gland and carried in blood to target cells far away"}
+{"domain": "biology", "concept": "receptor", "def": "a receptor is a protein that binds a specific signaling molecule like a lock to its key and triggers a response"}
+{"domain": "biology", "concept": "signal transduction", "def": "signal transduction is the relay chain that converts an external signal into a cellular response"}
+{"domain": "biology", "concept": "cell membrane", "def": "the cell membrane is a selective barrier that controls what enters and leaves the cell"}
+{"domain": "biology", "concept": "diffusion", "def": "diffusion is passive transport of molecules down their concentration gradient without energy input"}
+{"domain": "biology", "concept": "osmosis", "def": "osmosis is water transport across a membrane down its gradient to balance concentration"}
+{"domain": "biology", "concept": "ATP", "def": "ATP is the cell's energy store that releases energy when its phosphate bond is broken"}
+{"domain": "biology", "concept": "metabolism", "def": "metabolism is the network of reactions that converts food into energy and building blocks"}
+{"domain": "biology", "concept": "catabolism", "def": "catabolism breaks large molecules apart, releasing stored energy"}
+{"domain": "biology", "concept": "anabolism", "def": "anabolism builds large molecules from small units, consuming energy in the process"}
+{"domain": "biology", "concept": "DNA", "def": "DNA stores hereditary information as a code and serves as the template for making proteins"}
+{"domain": "biology", "concept": "transcription", "def": "transcription copies a DNA template into messenger RNA"}
+{"domain": "biology", "concept": "translation", "def": "translation converts the mRNA code into a chain of amino acids"}
+{"domain": "biology", "concept": "antibody", "def": "an antibody is a defense protein that binds a specific foreign antigen like a key to mark it for destruction"}
+{"domain": "biology", "concept": "antigen", "def": "an antigen is a foreign marker recognized by the immune system's defense machinery"}
+{"domain": "biology", "concept": "neuron", "def": "a neuron is a cell that transmits electrical signals along its length and passes them onward at synapses"}
+{"domain": "biology", "concept": "synapse", "def": "a synapse is the junction where one neuron passes a chemical signal to the next cell"}
+{"domain": "biology", "concept": "action potential", "def": "an action potential is a traveling voltage spike driven by ion gradients across the membrane"}
+{"domain": "biology", "concept": "sodium-potassium pump", "def": "the pump spends energy to transport ions against their gradient, maintaining the balance cells need"}
+{"domain": "biology", "concept": "ecosystem", "def": "an ecosystem is a network of organisms exchanging energy and nutrients in interdependent loops"}
+{"domain": "biology", "concept": "natural selection", "def": "natural selection keeps variants that fit the environment better, gradually shifting the population"}
+{"domain": "biology", "concept": "mutation", "def": "a mutation is a random change in the genetic code that can alter a trait"}
+{"domain": "biology", "concept": "photosynthesis", "def": "photosynthesis captures light energy and stores it as chemical energy in sugar"}
+{"domain": "biology", "concept": "mitochondrion", "def": "the mitochondrion is the organelle that converts stored food energy into ATP energy currency"}
+{"domain": "biology", "concept": "blood glucose regulation", "def": "insulin and glucagon form opposing feedback signals that restore blood sugar balance after a change"}
+{"domain": "biology", "concept": "fever", "def": "fever raises body temperature as a defense response that slows pathogens and speeds immune reactions"}
+{"domain": "biology", "concept": "enzyme inhibitor", "def": "an inhibitor drug blocks an enzyme's active site to slow a harmful reaction, like a false key jamming the lock"}
+{"domain": "physics", "concept": "force", "def": "a force is a push or pull that changes an object's motion"}
+{"domain": "physics", "concept": "friction", "def": "friction resists relative motion between surfaces, converting kinetic energy to heat"}
+{"domain": "physics", "concept": "inertia", "def": "inertia resists changes in motion: an object keeps its state unless a force acts"}
+{"domain": "physics", "concept": "momentum", "def": "momentum is mass in motion, conserved in a closed system during transfers between bodies"}
+{"domain": "physics", "concept": "kinetic energy", "def": "kinetic energy is the energy stored in motion of a moving body"}
+{"domain": "physics", "concept": "potential energy", "def": "potential energy is energy stored by an object's position in a field, ready to convert to motion"}
+{"domain": "physics", "concept": "energy conservation", "def": "energy is never created or destroyed, only transferred between stores and forms"}
+{"domain": "physics", "concept": "wave", "def": "a wave transports energy through a medium without transporting matter"}
+{"domain": "physics", "concept": "resonance", "def": "resonance is the growth of amplitude when driving frequency matches a system's natural frequency"}
+{"domain": "physics", "concept": "damping", "def": "damping removes energy from an oscillating system, slowing it toward rest"}
+{"domain": "physics", "concept": "feedback control", "def": "feedback control measures output and corrects the input to hold a system at a target, restoring balance"}
+{"domain": "physics", "concept": "static equilibrium", "def": "static equilibrium is the balance of all forces canceling so nothing accelerates"}
+{"domain": "physics", "concept": "capacitor", "def": "a capacitor stores charge and energy between two plates, releasing it quickly when needed"}
+{"domain": "physics", "concept": "battery", "def": "a battery stores chemical energy and converts it to electrical energy on demand"}
+{"domain": "physics", "concept": "electric current", "def": "current is the transport of charge through a conductor driven by voltage"}
+{"domain": "physics", "concept": "voltage", "def": "voltage is the potential difference that drives charge like a gradient drives flow"}
+{"domain": "physics", "concept": "resistance", "def": "resistance opposes current flow and converts electrical energy to heat"}
+{"domain": "physics", "concept": "insulator", "def": "an insulator is a barrier that blocks charge from passing through"}
+{"domain": "physics", "concept": "conductor", "def": "a conductor allows charge to move freely through it"}
+{"domain": "physics", "concept": "temperature gradient", "def": "a temperature gradient drives heat flow from hot to cold regions"}
+{"domain": "physics", "concept": "heat flow", "def": "heat flows spontaneously from higher temperature to lower until balance is reached"}
+{"domain": "physics", "concept": "entropy", "def": "entropy measures disorder and never decreases in a closed system, making heat flow irreversible"}
+{"domain": "physics", "concept": "pressure", "def": "pressure is force spread over an area, pushing equally in all directions in a fluid"}
+{"domain": "physics", "concept": "buoyancy", "def": "buoyancy is the upward force a fluid exerts opposing gravity on a submerged object"}
+{"domain": "physics", "concept": "magnetic field", "def": "a magnetic field is an invisible influence region that pushes moving charges and aligns magnets"}
+{"domain": "physics", "concept": "interference", "def": "interference is when two waves combine, reinforcing or canceling each other's amplitude"}
+{"domain": "physics", "concept": "oscillator", "def": "an oscillator repeats the same cycle of motion, converting energy between two stores back and forth"}
+{"domain": "physics", "concept": "action-reaction pairs", "def": "every force comes with an equal and opposite reaction force on the other body"}
+{"domain": "physics", "concept": "critical mass", "def": "critical mass is the threshold amount of fissile material needed for a chain reaction to sustain and grow itself"}
+{"domain": "physics", "concept": "tension", "def": "tension is the pulling force transmitted through a stretched rope or cable"}
+{"domain": "physics", "concept": "thermodynamic equilibrium", "def": "thermodynamic equilibrium is the final balance where no net energy flows between parts anymore"}
+{"domain": "economics", "concept": "supply", "def": "supply is the amount producers offer at each price, rising when price makes production worth it"}
+{"domain": "economics", "concept": "demand", "def": "demand is how much buyers want at each price, falling as price rises"}
+{"domain": "economics", "concept": "market equilibrium", "def": "market equilibrium is the price balance where supply equals demand and neither side pushes to change"}
+{"domain": "economics", "concept": "price signal", "def": "prices are signals that carry information through the market network, telling producers what to make"}
+{"domain": "economics", "concept": "incentive", "def": "an incentive is anything that motivates behavior, speeding responses to rewards"}
+{"domain": "economics", "concept": "scarcity", "def": "scarcity forces choice because resources are limited against unlimited wants"}
+{"domain": "economics", "concept": "opportunity cost", "def": "opportunity cost is the value of the best alternative given up when choosing"}
+{"domain": "economics", "concept": "tariff", "def": "a tariff is a tax barrier on imports that slows trade flow across the border"}
+{"domain": "economics", "concept": "subsidy", "def": "a subsidy speeds an activity by lowering its cost, like a catalyst for production"}
+{"domain": "economics", "concept": "regulation", "def": "regulation is a rule barrier that blocks or slows certain market activities"}
+{"domain": "economics", "concept": "inflation", "def": "inflation is a sustained rise in the general price level that erodes stored money value"}
+{"domain": "economics", "concept": "interest rate", "def": "the interest rate is the price of borrowed money, steering how much is spent versus saved"}
+{"domain": "economics", "concept": "capital", "def": "capital is stored wealth in tools and machines used to produce further value"}
+{"domain": "economics", "concept": "investment", "def": "investment converts stored money into productive assets, expecting future returns"}
+{"domain": "economics", "concept": "liquidity", "def": "liquidity is how easily an asset converts to cash without losing stored value"}
+{"domain": "economics", "concept": "diversification", "def": "diversification spreads risk across many assets so one failure cannot destroy the whole store"}
+{"domain": "economics", "concept": "boom-bust cycle", "def": "a boom-bust cycle is a feedback loop where optimism fuels more optimism until the reversal"}
+{"domain": "economics", "concept": "externality", "def": "an externality is a cost or benefit of a transaction that hits bystanders who never chose it"}
+{"domain": "economics", "concept": "information asymmetry", "def": "information asymmetry is when one side of a deal knows more, distorting the signals between them"}
+{"domain": "economics", "concept": "contract", "def": "a contract is a binding agreement that stores mutual promises and defenses against betrayal"}
+{"domain": "economics", "concept": "default", "def": "default is failing to repay borrowed money, breaking the promise store"}
+{"domain": "economics", "concept": "central bank", "def": "the central bank steers the economy by setting interest rates and regulating money flow"}
+{"domain": "economics", "concept": "money", "def": "money is a medium of exchange and a store of value that makes trade transportable"}
+{"domain": "economics", "concept": "competition", "def": "competition drives rivals to improve and lowers prices through opposing efforts"}
+{"domain": "economics", "concept": "monopoly", "def": "a monopoly controls a market when barriers block all competitors from entering"}
+{"domain": "economics", "concept": "elasticity", "def": "elasticity measures how strongly demand responds to a change in price"}
+{"domain": "economics", "concept": "multiplier effect", "def": "the multiplier effect is a chain where one person's spending becomes another's income, amplifying the original change"}
+{"domain": "economics", "concept": "recession", "def": "a recession is a sustained fall in output and spending, damped confidence spreading through the network"}
+{"domain": "economics", "concept": "insurance", "def": "insurance pools many small payments into a defense fund against rare large losses"}
+{"domain": "economics", "concept": "arbitrage", "def": "arbitrage exploits a price gradient between two markets, transporting goods until the gap closes"}
+{"domain": "software", "concept": "cache", "def": "a cache stores copies of expensive results close to where they are needed, speeding repeated access"}
+{"domain": "software", "concept": "buffer", "def": "a buffer is a holding store that absorbs bursts between a fast producer and slow consumer"}
+{"domain": "software", "concept": "queue", "def": "a queue holds incoming work in order, smoothing bursts until workers process it"}
+{"domain": "software", "concept": "mutex", "def": "a mutex is a lock barrier that blocks two threads from entering the same critical section"}
+{"domain": "software", "concept": "semaphore", "def": "a semaphore limits how many threads may pass a point at once, throttling flow"}
+{"domain": "software", "concept": "rate limiter", "def": "a rate limiter slows or blocks requests that exceed an allowed rate, protecting the service"}
+{"domain": "software", "concept": "load balancer", "def": "a load balancer distributes incoming work across servers to balance the flow"}
+{"domain": "software", "concept": "feedback control loop", "def": "a control loop measures output, compares to target and corrects input, restoring balance"}
+{"domain": "software", "concept": "retry with backoff", "def": "retry with backoff repeats a failed operation with growing delays until it succeeds or the budget is spent"}
+{"domain": "software", "concept": "timeout", "def": "a timeout stops waiting after a deadline so one slow call cannot stall the whole system"}
+{"domain": "software", "concept": "garbage collector", "def": "a garbage collector reclaims memory no longer reachable, keeping the store clean"}
+{"domain": "software", "concept": "memory", "def": "memory stores the data and code a running program works on"}
+{"domain": "software", "concept": "register", "def": "a register is the fastest tiny store inside the CPU for values being used right now"}
+{"domain": "software", "concept": "pipeline", "def": "a pipeline passes work through stages, each transforming it before handing onward"}
+{"domain": "software", "concept": "protocol", "def": "a protocol is an agreed code both sides follow so messages are understood"}
+{"domain": "software", "concept": "handshake", "def": "a handshake is the exchange that establishes trust and parameters before real data flows"}
+{"domain": "software", "concept": "encryption", "def": "encryption scrambles data with a key so only key holders can restore it"}
+{"domain": "software", "concept": "authentication", "def": "authentication checks that a claimed identity really holds the right key, a defense against impostors"}
+{"domain": "software", "concept": "firewall", "def": "a firewall is a defense barrier filtering traffic, blocking hostile packets and letting safe ones pass"}
+{"domain": "software", "concept": "checksum", "def": "a checksum is a short fingerprint code that detects corrupted data"}
+{"domain": "software", "concept": "exception", "def": "an exception is a signal raised when something unexpected happens, relayed to a handler"}
+{"domain": "software", "concept": "deadlock", "def": "a deadlock is when two threads each hold a lock and wait on the other, freezing both"}
+{"domain": "software", "concept": "race condition", "def": "a race condition is when concurrent access corrupts a store because timing changed the outcome"}
+{"domain": "software", "concept": "idempotency", "def": "an idempotent operation gives the same result no matter how many times it repeats"}
+{"domain": "software", "concept": "scheduler", "def": "a scheduler decides which task runs when, balancing the CPU across competing work"}
+{"domain": "software", "concept": "dependency", "def": "a dependency is external code your code binds to, like a key fitting a library's interface"}
+{"domain": "software", "concept": "interface", "def": "an interface is the binding surface where two code parts meet and exchange calls"}
+{"domain": "software", "concept": "version control", "def": "version control stores every change history so work can be rolled back safely"}
+{"domain": "software", "concept": "rollback", "def": "a rollback restores the last good state after a bad deployment, undoing the change"}
+{"domain": "software", "concept": "circuit breaker", "def": "a circuit breaker blocks calls to a failing service so failures do not cascade through the network"}
+{"domain": "software", "concept": "watchdog timer", "def": "a watchdog restarts a hung system when its heartbeat signal stops arriving"}
+{"domain": "software", "concept": "gradient descent", "def": "gradient descent repeatedly steps downhill along the error gradient, steadily improving the model's balance"}
+{"domain": "software", "concept": "memoization", "def": "memoization stores computed answers keyed by input, speeding repeat calls"}
+{"domain": "technology", "concept": "it", "def": "the branch of engineering that deals with the use of computers and telecommunications to retrieve and store and transmit information"}
+{"domain": "culture", "concept": "know", "def": "the fact of being aware of information that is known to few people"}
+{"domain": "culture", "concept": "story", "def": "a message that tells the particulars of an act or occurrence or course of events; presented in writing or drama or cinema or as a radio or television program"}
+{"domain": "technology", "concept": "phone", "def": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds"}
+{"domain": "technology", "concept": "current", "def": "a flow of electricity through a conductor"}
+{"domain": "science", "concept": "road", "def": "an open way (generally public) for travel or transportation"}
+{"domain": "science", "concept": "fight", "def": "a hostile meeting of opposing military forces in the course of a war"}
+{"domain": "culture", "concept": "george", "def": "Christian martyr; patron saint of England; hero of the legend of Saint George and the Dragon in which he slew a dragon and saved a princess (?-303)"}
+{"domain": "culture", "concept": "section", "def": "a self-contained part of a larger composition (written or musical)"}
+{"domain": "technology", "concept": "message", "def": "a communication (usually brief) that is written or spoken or signaled"}
+{"domain": "technology", "concept": "j", "def": "a unit of electrical energy equal to the work done when a current of one ampere passes through a resistance of one ohm for one second"}
+{"domain": "culture", "concept": "statement", "def": "a message that is stated or declared; a communication (oral or written) setting forth particulars or facts etc"}
+{"domain": "science", "concept": "letter", "def": "a written message addressed to a person or organization"}
+{"domain": "science", "concept": "battle", "def": "a hostile meeting of opposing military forces in the course of a war"}
+{"domain": "science", "concept": "cancer", "def": "any malignant growth or tumor caused by abnormal and uncontrolled cell division; it may spread to other parts of the body through the lymphatic system or the blood stream"}
+{"domain": "technology", "concept": "address", "def": "(computer science) the code that identifies where a piece of information is stored"}
+{"domain": "science", "concept": "glad", "def": "any of numerous plants of the genus Gladiolus native chiefly to tropical and South Africa having sword-shaped leaves and one-sided spikes of brightly colored funnel-shaped flowers; widely cultivated"}
+{"domain": "science", "concept": "heat", "def": "a form of energy that is transferred by a difference in temperature"}
+{"domain": "technology", "concept": "channel", "def": "a path over which electrical signals can pass"}
+{"domain": "business", "concept": "fund", "def": "a reserve of money set aside for some purpose"}
+{"domain": "mathematics", "concept": "proud", "def": "feeling self-respect or pleasure in something by which you measure your self-worth; or being a reason for pride"}
+{"domain": "technology", "concept": "software", "def": "(computer science) written programs or procedures or rules and associated documentation pertaining to the operation of a computer system and that are stored in read/write memory"}
+{"domain": "culture", "concept": "vehicle", "def": "a conveyance that transports people or objects"}
+{"domain": "culture", "concept": "frank", "def": "a member of the ancient Germanic peoples who spread from the Rhine into the Roman Empire in the 4th century"}
+{"domain": "technology", "concept": "iron", "def": "a heavy ductile magnetic metallic element; is silver-white in pure form but readily rusts; used in construction and tools and armament; plays a role in the transport of oxygen by the blood"}
+{"domain": "science", "concept": "taste", "def": "the sensation that results when taste buds in the tongue and throat convey information about the chemical composition of a soluble stimulus"}
+{"domain": "culture", "concept": "fixed", "def": "restore by replacing a part or putting together what is torn or broken"}
+{"domain": "technology", "concept": "email", "def": "(computer science) a system of world-wide electronic communication in which a computer user can compose a message at one terminal that can be regenerated at the recipient's terminal when the recipient logs in"}
+{"domain": "technology", "concept": "download", "def": "transfer a file or program from a central computer to a smaller computer or to a computer at a remote location"}
+{"domain": "science", "concept": "comfortable", "def": "providing or experiencing physical well-being or relief (`comfy' is informal)"}
+{"domain": "technology", "concept": "signal", "def": "any nonverbal action or gesture that encodes a message"}
+{"domain": "culture", "concept": "stream", "def": "a natural body of running water flowing on or under the earth"}
+{"domain": "technology", "concept": "assembly", "def": "a group of machine parts that fit together to form a self-contained unit"}
+{"domain": "business", "concept": "ticket", "def": "a commercial document showing that the holder is entitled to something (as to ride on public transportation or to enter a public entertainment)"}
+{"domain": "technology", "concept": "motion", "def": "the use of movements (especially of the hands) to communicate familiar or prearranged signals"}
+{"domain": "technology", "concept": "recording", "def": "a signal that encodes something (e.g., picture or sound) that has been recorded"}
+{"domain": "science", "concept": "dna", "def": "(biochemistry) a long linear polymer found in the nucleus of a cell and formed from nucleotides and shaped like a double helix; associated with the transmission of genetic information"}
+{"domain": "technology", "concept": "circuit", "def": "an electrical device that provides a path for electrical current to flow"}
+{"domain": "technology", "concept": "audio", "def": "the audible part of a transmitted signal"}
+{"domain": "culture", "concept": "chart", "def": "a visual display of information"}
+{"domain": "technology", "concept": "format", "def": "the organization of information according to preset specifications (usually for computer processing)"}
+{"domain": "science", "concept": "egg", "def": "animal reproductive body consisting of an ovum or embryo together with nutritive and protective envelopes; especially the thin-shelled reproductive body laid by e.g. female birds"}
+{"domain": "science", "concept": "railway", "def": "line that is the commercial organization responsible for operating a system of transportation for trains that pull passengers or freight"}
+{"domain": "business", "concept": "tag", "def": "a label written or printed on paper, cardboard, or plastic that is attached to something to indicate its owner, nature, price, etc."}
+{"domain": "business", "concept": "savings", "def": "a fund of money put by as a reserve"}
+{"domain": "science", "concept": "ear", "def": "the sense organ for hearing and equilibrium"}
+{"domain": "culture", "concept": "judges", "def": "a book of the Old Testament that tells the history of Israel under the leaders known as judges"}
+{"domain": "technology", "concept": "telephone", "def": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds"}
+{"domain": "culture", "concept": "narrative", "def": "a message that tells the particulars of an act or occurrence or course of events; presented in writing or drama or cinema or as a radio or television program"}
+{"domain": "technology", "concept": "seattle", "def": "a major port of entry and the largest city in Washington; located in west central Washington on the protected waters of Puget Sound with the snow-capped peaks of the Cascade Range and Mount Ranier visible to the south and east; an aerospace and computer center; site of the University of Washington"}
+{"domain": "business", "concept": "banking", "def": "engaging in the business of keeping money for savings and checking accounts or for exchange or for issuing loans and credit etc."}
+{"domain": "technology", "concept": "input", "def": "signal going into an electronic system"}
+{"domain": "technology", "concept": "indicate", "def": "be a signal for or a symptom of"}
+{"domain": "science", "concept": "railroad", "def": "line that is the commercial organization responsible for operating a system of transportation for trains that pull passengers or freight"}
+{"domain": "science", "concept": "engagement", "def": "a hostile meeting of opposing military forces in the course of a war"}
+{"domain": "technology", "concept": "rocket", "def": "any vehicle self-propelled by a rocket engine"}
+{"domain": "technology", "concept": "database", "def": "an organized body of related information"}
+{"domain": "culture", "concept": "tale", "def": "a message that tells the particulars of an act or occurrence or course of events; presented in writing or drama or cinema or as a radio or television program"}
+{"domain": "technology", "concept": "filter", "def": "device that removes something from whatever passes through it"}
+{"domain": "culture", "concept": "clip", "def": "a metal frame or container holding cartridges; can be inserted into an automatic gun"}
+{"domain": "science", "concept": "aids", "def": "a serious (often fatal) disease of the immune system transmitted through blood products especially by sexual contact or contaminated needles"}
+{"domain": "culture", "concept": "nail", "def": "horny plate covering and protecting part of the dorsal surface of the digits"}
+{"domain": "technology", "concept": "laser", "def": "an acronym for light amplification by stimulated emission of radiation; an optical device that produces an intense monochromatic beam of coherent light"}
+{"domain": "science", "concept": "bacteria", "def": "(microbiology) single-celled or noncellular spherical or spiral or rod-shaped organisms lacking chlorophyll that reproduce by fission; important as pathogens and for biochemical properties; taxonomy is difficult; often considered to be plants"}
+{"domain": "technology", "concept": "ram", "def": "the most common computer memory which can be used by programs to perform necessary tasks while the computer is on; an integrated circuit memory chip allows information to be stored or accessed in any order and all storage locations are equally accessible"}
+{"domain": "culture", "concept": "bias", "def": "a partiality that prevents objective consideration of an issue or situation"}
+{"domain": "science", "concept": "medication", "def": "(medicine) something that treats or prevents or alleviates the symptoms of disease"}
+{"domain": "business", "concept": "wallet", "def": "a pocket-size case for holding papers and paper money"}
+{"domain": "science", "concept": "immune", "def": "a person who is immune to a particular infection"}
+{"domain": "technology", "concept": "tattoo", "def": "a drumbeat or bugle call that signals the military to return to their quarters"}
+{"domain": "technology", "concept": "beam", "def": "a signal transmitted along a narrow path; guides airplane pilots in darkness or bad weather"}
+{"domain": "science", "concept": "valve", "def": "a structure in a hollow organ (like the heart) with a flap to insure one-way flow of fluid through it"}
+{"domain": "technology", "concept": "receiver", "def": "set that receives radio or tv signals"}
+{"domain": "culture", "concept": "hub", "def": "the central part of a car wheel (or fan or propeller etc) through which the shaft or axle passes"}
+{"domain": "culture", "concept": "bud", "def": "a partially opened flower"}
+{"domain": "science", "concept": "cannabis", "def": "any plant of the genus Cannabis; a coarse bushy annual with palmate leaves and clusters of small green flowers; yields tough fibers and narcotic drugs"}
+{"domain": "technology", "concept": "gps", "def": "a navigational system involving satellites and computers that can determine the latitude and longitude of a receiver on Earth by computing the time difference for signals from different satellites to reach the receiver"}
+{"domain": "culture", "concept": "ferry", "def": "a boat that transports people or vehicles across a body of water and operates on a regular schedule"}
+{"domain": "technology", "concept": "anchor", "def": "a mechanical device that prevents a vessel from moving"}
+{"domain": "technology", "concept": "voltage", "def": "the rate at which energy is drawn from a source that produces a flow of electricity in a circuit; expressed in volts"}
+{"domain": "culture", "concept": "celtic", "def": "a branch of the Indo-European languages that (judging from inscriptions and place names) was spread widely over Europe in the pre-Christian era"}
+{"domain": "culture", "concept": "julian", "def": "Roman Emperor and nephew of Constantine; he restored paganism as the official religion of the Roman Empire and destroyed Christian temples but his decision was reversed after his death (331?-363)"}
+{"domain": "technology", "concept": "upload", "def": "transfer a file or program to a central computer from a smaller computer or a computer at a remote location"}
+{"domain": "culture", "concept": "artillery", "def": "large but transportable armament"}
+{"domain": "culture", "concept": "reservation", "def": "a district that is reserved for particular purpose"}
+{"domain": "science", "concept": "chi", "def": "the circulating life energy that in Chinese philosophy is thought to be inherent in all things; in traditional Chinese medicine the balance of negative and positive forms in the body is believed to be essential for good health"}
+{"domain": "science", "concept": "lily", "def": "any liliaceous plant of the genus Lilium having showy pendulous flowers"}
+{"domain": "technology", "concept": "wifi", "def": "a local area network that uses high frequency radio signals to transmit and receive data over distances of a few hundred feet; uses ethernet protocol"}
+{"domain": "science", "concept": "noah", "def": "the Hebrew patriarch who saved himself and his family and the animals by building an ark in which they survived 40 days and 40 nights of rain; the story of Noah and the flood is told in the Book of Genesis"}
+{"domain": "science", "concept": "bloom", "def": "the organic process of bearing flowers"}
+{"domain": "technology", "concept": "sensor", "def": "any device that receives a signal or stimulus (as heat or pressure or light or motion etc.) and responds to it in a distinctive manner"}
+{"domain": "culture", "concept": "delaware", "def": "a river that rises in the Catskills in southeastern New York and flows southward along the border of Pennsylvania with New York and New Jersey to northern Delaware where it empties into Delaware Bay"}
+{"domain": "technology", "concept": "fe", "def": "a heavy ductile magnetic metallic element; is silver-white in pure form but readily rusts; used in construction and tools and armament; plays a role in the transport of oxygen by the blood"}
+{"domain": "science", "concept": "moss", "def": "tiny leafy-stemmed flowerless plants"}
+{"domain": "culture", "concept": "gossip", "def": "light informal conversation for social occasions"}
+{"domain": "science", "concept": "ki", "def": "the circulating life energy that in Chinese philosophy is thought to be inherent in all things; in traditional Chinese medicine the balance of negative and positive forms in the body is believed to be essential for good health"}
+{"domain": "science", "concept": "cooperative", "def": "a jointly owned commercial enterprise (usually organized by farmers or consumers) that produces and distributes goods and services and is run for the benefit of its owners"}
+{"domain": "science", "concept": "nsa", "def": "the United States cryptologic organization that coordinates and directs highly specialized activities to protect United States information systems and to produce foreign intelligence information"}
+{"domain": "business", "concept": "recession", "def": "the state of the economy declines; a widespread decline in the GDP and employment and trade lasting from six months to a year"}
+{"domain": "science", "concept": "bark", "def": "tough protective covering of the woody stems and roots of trees and other woody plants"}
+{"domain": "science", "concept": "vanilla", "def": "any of numerous climbing plants of the genus Vanilla having fleshy leaves and clusters of large waxy highly fragrant white or green or topaz flowers"}
+{"domain": "culture", "concept": "disclose", "def": "make known to the public information that was previously known only to a few people or that was meant to be kept a secret"}
+{"domain": "culture", "concept": "dividend", "def": "that part of the earnings of a corporation that is distributed to its shareholders; usually paid quarterly"}
+{"domain": "science", "concept": "insulin", "def": "hormone secreted by the isles of Langerhans in the pancreas; regulates storage of glycogen in the liver and accelerates oxidation of sugar in cells"}
+{"domain": "culture", "concept": "epidemic", "def": "a widespread outbreak of an infectious disease; many people are infected at the same time"}
+{"domain": "culture", "concept": "disclosed", "def": "make known to the public information that was previously known only to a few people or that was meant to be kept a secret"}
+{"domain": "science", "concept": "trent", "def": "a river in central England that flows generally northeastward to join with the Ouse River and form the Humber"}
+{"domain": "science", "concept": "res", "def": "a widely distributed system consisting of all the cells able to ingest bacteria or colloidal particles etc, except for certain white blood cells"}
+{"domain": "culture", "concept": "prejudice", "def": "a partiality that prevents objective consideration of an issue or situation"}
+{"domain": "science", "concept": "buffer", "def": "(chemistry) an ionic compound that resists changes in its pH"}
+{"domain": "business", "concept": "supermarket", "def": "a large self-service grocery store selling groceries and dairy products and household goods"}
+{"domain": "science", "concept": "daisy", "def": "any of numerous composite plants having flower heads with well-developed ray flowers usually arranged in a single whorl"}
+{"domain": "culture", "concept": "kidnapping", "def": "(law) the unlawful act of capturing and carrying away a person against their will and holding them in false imprisonment"}
+{"domain": "culture", "concept": "vein", "def": "a blood vessel that carries blood from the capillaries toward the heart"}
+{"domain": "technology", "concept": "antenna", "def": "an electrical device that sends or receives radio or television signals"}
+{"domain": "science", "concept": "herb", "def": "a plant lacking a permanent woody stem; many are flowering garden plants or potherbs; some having medicinal properties; some are pests"}
+{"domain": "science", "concept": "iris", "def": "plants with sword-shaped leaves and erect stalks bearing bright-colored flowers composed of three petals and three drooping sepals"}
+{"domain": "science", "concept": "catalyst", "def": "(chemistry) a substance that initiates or accelerates a chemical reaction without itself being affected"}
+{"domain": "culture", "concept": "tray", "def": "an open receptacle for holding or displaying or serving articles or food"}
+{"domain": "technology", "concept": "waving", "def": "the act of signaling by a movement of the hand"}
+{"domain": "science", "concept": "nt", "def": "an organization concerned to preserve historic monuments and buildings and places of historical interest or natural beauty; founded in 1895 and supported by endowment and private subscription"}
+{"domain": "science", "concept": "thrill", "def": "the swift release of a store of affective force"}
+{"domain": "technology", "concept": "detector", "def": "any device that receives a signal or stimulus (as heat or pressure or light or motion etc.) and responds to it in a distinctive manner"}
+{"domain": "culture", "concept": "pentagon", "def": "a government building with five sides that serves as the headquarters of the United States Department of Defense"}
+{"domain": "science", "concept": "ec", "def": "an international organization of European countries formed after World War II to reduce trade barriers and increase cooperation among its members"}
+{"domain": "technology", "concept": "broadband", "def": "of or relating to or being a communications network in which the bandwidth can be divided and shared by multiple simultaneous signals (as for voice or data or video)"}
+{"domain": "technology", "concept": "timer", "def": "a timepiece that measures a time interval and signals its end"}
+{"domain": "science", "concept": "rna", "def": "(biochemistry) a long linear polymer of nucleotides found in the nucleus but mainly in the cytoplasm of a cell where it is associated with microsomes; it transmits genetic information from DNA to the cytoplasm and controls certain chemical processes in the cell"}
+{"domain": "science", "concept": "judith", "def": "Jewish heroine in one of the books of the Apocrypha; she saved her people by decapitating the Assyrian general Holofernes"}
+{"domain": "culture", "concept": "translator", "def": "a person who translates written messages from one language to another"}
+{"domain": "technology", "concept": "freezer", "def": "electric refrigerator (trade name Deepfreeze) in which food is frozen and stored for long periods of time"}
+{"domain": "science", "concept": "prevalence", "def": "the quality of prevailing generally; being widespread"}
+{"domain": "culture", "concept": "evenly", "def": "in equal amounts or shares; in a balanced or impartial way"}
+{"domain": "culture", "concept": "artery", "def": "a blood vessel that carries blood from the heart to the body"}
+{"domain": "science", "concept": "cellphone", "def": "a hand-held mobile radiotelephone for use in an area divided into small sections, each with its own short-range transmitter/receiver"}
+{"domain": "technology", "concept": "signaling", "def": "any nonverbal action or gesture that encodes a message"}
+{"domain": "technology", "concept": "ev", "def": "a unit of energy equal to the work done by an electron accelerated through a potential difference of 1 volt"}
+{"domain": "science", "concept": "quarantine", "def": "enforced isolation of patients suffering from a contagious disease in order to prevent the spread of disease"}
+{"domain": "culture", "concept": "icc", "def": "a former independent federal agency that supervised and set rates for carriers that transported goods and people between states; was terminated in 1995"}
+{"domain": "science", "concept": "comfy", "def": "providing or experiencing physical well-being or relief (`comfy' is informal)"}
+{"domain": "culture", "concept": "accessory", "def": "clothing that is worn or carried, but not part of your main clothing"}
+{"domain": "science", "concept": "gee", "def": "a unit of force equal to the force exerted by gravity; used to indicate the force to which a body is subjected when it is accelerated"}
+{"domain": "science", "concept": "ig", "def": "a class of proteins produced in lymph tissue in vertebrates and that function as antibodies in the immune response"}
+{"domain": "technology", "concept": "fuse", "def": "an electrical device that can interrupt the flow of electrical current when it is overloaded"}
+{"domain": "technology", "concept": "regulator", "def": "any of various controls or devices for regulating or controlling fluid flow, pressure, temperature, etc."}
+{"domain": "technology", "concept": "bandwidth", "def": "a data transmission rate; the maximum amount of information (bits/second) that can be transmitted along a channel"}
+{"domain": "technology", "concept": "interrupt", "def": "a signal that temporarily stops the execution of a program so that another procedure can be carried out"}
+{"domain": "business", "concept": "consul", "def": "a diplomat appointed by a government to protect its commercial interests and help its citizens in a foreign country"}
+{"domain": "culture", "concept": "muse", "def": "in ancient Greek mythology any of 9 daughters of Zeus and Mnemosyne; protector of an art or science"}
+{"domain": "technology", "concept": "ew", "def": "military action involving the use of electromagnetic energy to determine or exploit or reduce or prevent hostile use of the electromagnetic spectrum"}
+{"domain": "technology", "concept": "telecom", "def": "(often plural) systems used in transmitting messages over a distance electronically"}
+{"domain": "culture", "concept": "relocation", "def": "the transportation of people (as a family or colony) to a new settlement (as after an upheaval of some kind)"}
+{"domain": "science", "concept": "flux", "def": "the rate of flow of energy or particles across a given surface"}
+{"domain": "technology", "concept": "encryption", "def": "the activity of converting data or information into code"}
+{"domain": "technology", "concept": "taps", "def": "(military) signal to turn the lights out"}
+{"domain": "science", "concept": "garner", "def": "a storehouse for threshed grain or animal feed"}
+{"domain": "culture", "concept": "slang", "def": "informal language consisting of words and expressions that are not considered appropriate for formal occasions; often vituperative or vulgar"}
+{"domain": "business", "concept": "stash", "def": "a secret store of valuables or money"}
+{"domain": "technology", "concept": "fidelity", "def": "accuracy with which an electronic system reproduces the sound or image of its input signal"}
+{"domain": "technology", "concept": "morse", "def": "a telegraph code in which letters and numbers are represented by strings of dots and dashes (short and long signals)"}
+{"domain": "science", "concept": "ang", "def": "a civilian reserve component of the United States Air Force that provides prompt mobilization during war and assistance during national emergencies"}
+{"domain": "culture", "concept": "ezra", "def": "a Jewish priest and scribe sent by the Persian king to restore Jewish law and worship in Jerusalem"}
+{"domain": "technology", "concept": "locomotive", "def": "a wheeled vehicle consisting of a self-propelled engine that is used to draw trains along railway tracks"}
+{"domain": "science", "concept": "broccoli", "def": "plant with dense clusters of tight green flower buds"}
+{"domain": "culture", "concept": "faa", "def": "an agency in the Department of Transportation that is responsible for the safety of civilian aviation"}
+{"domain": "science", "concept": "chromosome", "def": "a threadlike strand of DNA in the cell nucleus that carries the genes in a linear order"}
+{"domain": "science", "concept": "containment", "def": "a policy of creating strategic alliances in order to check the expansion of a hostile power or ideology or to force it to negotiate peacefully"}
+{"domain": "science", "concept": "pollen", "def": "the fine spores that contain male gametes and that are borne by an anther in a flowering plant"}
+{"domain": "science", "concept": "antibody", "def": "any of a large variety of proteins normally present in the body or produced in response to an antigen which it neutralizes, thus producing an immune response"}
+{"domain": "technology", "concept": "amplifier", "def": "electronic equipment that increases strength of signals passing through it"}
+{"domain": "technology", "concept": "beep", "def": "a short high tone produced as a signal or warning"}
+{"domain": "science", "concept": "everlasting", "def": "any of various plants of various genera of the family Compositae having flowers that can be dried without loss of form or color"}
+{"domain": "business", "concept": "blackmail", "def": "extortion of money by threats to divulge discrediting information"}
+{"domain": "culture", "concept": "questionnaire", "def": "a form containing a set of questions; submitted to people to gain statistical information"}
+{"domain": "science", "concept": "ob", "def": "a major river of western Siberia; flows generally northward and westward to the Gulf of Ob and the Kara Sea"}
+{"domain": "culture", "concept": "cpr", "def": "an emergency procedure consisting of external cardiac massage and artificial respiration; the first treatment for a person who has collapsed and has no pulse and has stopped breathing; attempts to restore circulation of the blood and prevent death or brain damage due to lack of oxygen"}
+{"domain": "culture", "concept": "coronary", "def": "obstruction of blood flow in a coronary artery by a blood clot (thrombus)"}
+{"domain": "technology", "concept": "windshield", "def": "transparent screen (as of glass) to protect occupants of a vehicle"}
+{"domain": "technology", "concept": "buzzer", "def": "a push button at an outer door that gives a ringing or buzzing signal when pushed"}
+{"domain": "technology", "concept": "encoding", "def": "the activity of converting data or information into code"}
+{"domain": "business", "concept": "antitrust", "def": "of laws and regulations; designed to protect trade and commerce from unfair business practices"}
+{"domain": "business", "concept": "nrl", "def": "the United States Navy's defense laboratory that conducts basic and applied research for the Navy in a variety of scientific and technical disciplines"}
+{"domain": "technology", "concept": "www", "def": "computer network consisting of a collection of internet sites that offer text and graphics and sound and animation resources through the hypertext transfer protocol"}
+{"domain": "technology", "concept": "curfew", "def": "the time that the curfew signal is sounded"}
+{"domain": "culture", "concept": "barrister", "def": "a British or Canadian lawyer who speaks in the higher courts of law on behalf of either the defense or prosecution"}
+{"domain": "science", "concept": "payload", "def": "the front part of a guided missile or rocket or torpedo that carries the nuclear or explosive charge or the chemical or biological agents"}
+{"domain": "technology", "concept": "sos", "def": "an internationally recognized distress signal in radio code"}
+{"domain": "science", "concept": "sunflower", "def": "any plant of the genus Helianthus having large flower heads with dark disk florets and showy yellow rays"}
+{"domain": "science", "concept": "hops", "def": "twining perennials having cordate leaves and flowers arranged in conelike spikes; the dried flowers of this plant are used in brewing to add the characteristic bitter taste to beer"}
+{"domain": "technology", "concept": "afp", "def": "an abnormally large amount of this fetoprotein in the fetus can signal an abnormality of the neural tube (as spina bifida or anencephaly)"}
+{"domain": "business", "concept": "aspirin", "def": "the acetylated derivative of salicylic acid; used as an analgesic anti-inflammatory drug (trade names Bayer, Empirin, and St. Joseph) usually taken in tablet form; used as an antipyretic; slows clotting of the blood by poisoning platelets"}
+{"domain": "culture", "concept": "dod", "def": "the federal department responsible for safeguarding national security of the United States; created in 1947"}
+{"domain": "culture", "concept": "dia", "def": "an intelligence agency of the United States in the Department of Defense; is responsible for providing intelligence in support of military planning and operations and weapons acquisition"}
+{"domain": "science", "concept": "dracula", "def": "comprises tropical American species usually placed in genus Masdevallia: diminutive plants having bizarre and often sinister-looking flowers with pendulous scapes and motile lips"}
+{"domain": "science", "concept": "blooming", "def": "the organic process of bearing flowers"}
+{"domain": "technology", "concept": "retrieval", "def": "(computer science) the operation of accessing information from the computer's memory"}
+{"domain": "culture", "concept": "dashboard", "def": "protective covering consisting of a panel to protect people from the splashing water or mud etc."}
+{"domain": "technology", "concept": "bonfire", "def": "a large outdoor fire that is lighted as a signal or in celebration"}
+{"domain": "science", "concept": "hb", "def": "a hemoprotein composed of globin and heme that gives red blood cells their characteristic color; function primarily to transport oxygen from the lungs to the body tissues"}
+{"domain": "mathematics", "concept": "redundancy", "def": "repetition of messages to reduce the probability of errors in transmission"}
+{"domain": "technology", "concept": "voicemail", "def": "a computerized system for answering and routing telephone calls; telephone messages can be recorded and stored and relayed"}
+{"domain": "culture", "concept": "narration", "def": "a message that tells the particulars of an act or occurrence or course of events; presented in writing or drama or cinema or as a radio or television program"}
+{"domain": "technology", "concept": "photon", "def": "a quantum of electromagnetic radiation; an elementary particle that is its own antiparticle"}
+{"domain": "technology", "concept": "scuba", "def": "a device (trade name Aqua-Lung) that lets divers breathe under water; scuba is an acronym for self-contained underwater breathing apparatus"}
+{"domain": "science", "concept": "denomination", "def": "a group of religious congregations having its own organization and a distinctive faith"}
+{"domain": "technology", "concept": "formatting", "def": "the organization of information according to preset specifications (usually for computer processing)"}
+{"domain": "business", "concept": "embargo", "def": "a government order imposing a trade barrier"}
+{"domain": "culture", "concept": "scientology", "def": "a new religion founded by L. Ron Hubbard in 1955 and characterized by a belief in the power of a person's spirit to clear itself of past painful experiences through self-knowledge and spiritual fulfillment"}
+{"domain": "mathematics", "concept": "unequal", "def": "poorly balanced or matched in quantity or value or measure"}
+{"domain": "technology", "concept": "headphone", "def": "electro-acoustic transducer for converting electric signals into sounds; it is held over or inserted into the ear"}
+{"domain": "science", "concept": "orchid", "def": "any of numerous plants of the orchid family usually having flowers of unusual shapes and beautiful colors"}
+{"domain": "technology", "concept": "sunscreen", "def": "a cream spread on the skin; contains a chemical (as PABA) to filter out ultraviolet light and so protect from sunburn"}
+{"domain": "culture", "concept": "dossier", "def": "a collection of papers containing detailed information about a particular person or subject (usually a person's record)"}
+{"domain": "science", "concept": "manson", "def": "Scottish physician who discovered that elephantiasis is spread by mosquitos and suggested that mosquitos also spread malaria (1844-1922)"}
+{"domain": "science", "concept": "qi", "def": "the circulating life energy that in Chinese philosophy is thought to be inherent in all things; in traditional Chinese medicine the balance of negative and positive forms in the body is believed to be essential for good health"}
+{"domain": "technology", "concept": "ethernet", "def": "a type of network technology for local area networks; coaxial cable carries radio frequency signals between computers at a rate of 10 megabits per second"}
+{"domain": "science", "concept": "fern", "def": "any of numerous flowerless and seedless vascular plants having true roots from a rhizome and fronds that uncurl upward; reproduce by spores"}
+{"domain": "business", "concept": "bayer", "def": "the acetylated derivative of salicylic acid; used as an analgesic anti-inflammatory drug (trade names Bayer, Empirin, and St. Joseph) usually taken in tablet form; used as an antipyretic; slows clotting of the blood by poisoning platelets"}
+{"domain": "science", "concept": "biennial", "def": "(botany) a plant having a life cycle that normally takes two seasons from germination to death to complete; flowering biennials usually bloom and fruit in the second season"}
+{"domain": "technology", "concept": "floppy", "def": "a small plastic magnetic disk enclosed in a stiff envelope with a radial slit; used to store data or programs for a microcomputer"}
+{"domain": "culture", "concept": "athena", "def": "(Greek mythology) goddess of wisdom and useful arts and prudent warfare; guardian of Athens; identified with Roman Minerva"}
+{"domain": "culture", "concept": "bandage", "def": "a piece of soft material that covers and protects an injured part of the body"}
+{"domain": "science", "concept": "marshals", "def": "the United States' oldest federal law enforcement agency is responsible today for protecting the Federal Judiciary and transporting federal prisoners and protecting federal witnesses and managing assets seized from criminals and generally ensuring the effective operation of the federal judicial system"}
+{"domain": "science", "concept": "torturing", "def": "the deliberate, systematic, or wanton infliction of physical or mental suffering by one or more persons in an attempt to force another person to yield information or to make a confession or for any other reason"}
+{"domain": "technology", "concept": "firmware", "def": "(computer science) coded instructions that are stored permanently in read-only memory"}
+{"domain": "business", "concept": "hoard", "def": "a secret store of valuables or money"}
+{"domain": "science", "concept": "cretaceous", "def": "from 135 million to 63 million years ago; end of the age of reptiles; appearance of modern insects and flowering plants"}
+{"domain": "technology", "concept": "transistor", "def": "a semiconductor device capable of amplification"}
+{"domain": "science", "concept": "antigen", "def": "any substance (as a toxin or enzyme) that stimulates an immune response in the body (especially the production of antibodies)"}
+{"domain": "technology", "concept": "bespoke", "def": "be a signal for or a symptom of"}
+{"domain": "technology", "concept": "telly", "def": "an electronic device that receives television signals and displays them on a screen"}
+{"domain": "culture", "concept": "gnome", "def": "a legendary creature resembling a tiny old man; lives in the depths of the earth and guards buried treasure"}
+{"domain": "science", "concept": "cauliflower", "def": "a plant having a large edible head of crowded white flower buds"}
+{"domain": "science", "concept": "mrna", "def": "the template for protein synthesis; the form of RNA that carries information from DNA in the nucleus to the ribosome sites of protein synthesis in the cell"}
+{"domain": "culture", "concept": "shopper", "def": "someone who visits stores in search of articles to buy"}
+{"domain": "culture", "concept": "coolant", "def": "a fluid agent (gas or liquid) that produces cooling; especially one used to cool a system by transferring heat away from one part to another"}
+{"domain": "culture", "concept": "padding", "def": "artifact consisting of soft or resilient material used to fill or give shape or protect or add comfort"}
+{"domain": "science", "concept": "snowball", "def": "plant having heads of fragrant white trumpet-shaped flowers; grows in sandy arid regions"}
+{"domain": "science", "concept": "whistleblower", "def": "an informant who exposes wrongdoing within an organization in the hope of stopping it"}
+{"domain": "science", "concept": "autoimmune", "def": "of or relating to the immune response of the body against substance normally present in the body"}
+{"domain": "technology", "concept": "capacitor", "def": "an electrical device characterized by its capacity to store an electric charge"}
+{"domain": "culture", "concept": "seine", "def": "a French river that flows through the heart of Paris and then northward into the English Channel"}
+{"domain": "culture", "concept": "juno", "def": "(Roman mythology) queen of the Olympian gods who protected marriage; wife and sister of Jupiter; counterpart of Greek Hera"}
+{"domain": "business", "concept": "swagger", "def": "an itinerant Australian laborer who carries his personal belongings in a bundle as he travels around in search of work"}
+{"domain": "technology", "concept": "dynamo", "def": "generator consisting of a coil (the armature) that rotates between the poles of an electromagnet (the field magnet) causing a current to flow in the armature"}
+{"domain": "technology", "concept": "telecommunication", "def": "(often plural) systems used in transmitting messages over a distance electronically"}
+{"domain": "science", "concept": "peacekeeping", "def": "the activity of keeping the peace by military forces (especially when international military forces enforce a truce between hostile groups or nations)"}
+{"domain": "culture", "concept": "wholeheartedly", "def": "without reserve; without reservation"}
+{"domain": "culture", "concept": "embankment", "def": "a long artificial mound of stone or earth; built to hold back water or to support a road or as protection"}
+{"domain": "science", "concept": "mucus", "def": "protective secretion of the mucus membranes; in the gut it lubricates the passage of food and protects the epithelial cells; in the nose and throat and lungs it can make it difficult for bacteria to penetrate the body through the epithelium"}
+{"domain": "technology", "concept": "impedance", "def": "a material's opposition to the flow of electric current; measured in ohms"}
+{"domain": "technology", "concept": "byte", "def": "a sequence of 8 bits (enough to represent one character of alphanumeric data) processed as a single unit of information"}
+{"domain": "culture", "concept": "resettlement", "def": "the transportation of people (as a family or colony) to a new settlement (as after an upheaval of some kind)"}
+{"domain": "science", "concept": "spleen", "def": "a large dark-red oval organ on the left side of the body between the stomach and the diaphragm; produces cells involved in immune responses"}
+{"domain": "culture", "concept": "modernism", "def": "genre of art and literature that makes a self-conscious break with previous genres"}
+{"domain": "technology", "concept": "ect", "def": "the administration of a strong electric current that passes through the brain to induce convulsions and coma"}
+{"domain": "culture", "concept": "harem", "def": "living quarters reserved for wives and concubines and female relatives in a Muslim household"}
+{"domain": "science", "concept": "viscosity", "def": "resistance of a liquid to shear forces (and hence to flow)"}
+{"domain": "science", "concept": "schema", "def": "an internal representation of the world; an organization of concepts and actions that can be revised by new information about the world"}
+{"domain": "technology", "concept": "pinning", "def": "a mutual promise of a couple not to date anyone else; on college campuses it was once signaled by the giving of a fraternity pin"}
+{"domain": "science", "concept": "mak", "def": "a terrorist organization founded by Osama bin Laden in the 1980s to provide money and recruit fighters around the world; enlisted and transported thousands of men to Afghanistan to fight the Russians; a split in the group led bin Laden and the extremist faction of MAK to form al-Qaeda"}
+{"domain": "technology", "concept": "grapple", "def": "a tool consisting of several hooks for grasping and holding; often thrown with a rope"}
+{"domain": "technology", "concept": "dah", "def": "the longer of the two telegraphic signals used in Morse code"}
+{"domain": "science", "concept": "lilac", "def": "any of various plants of the genus Syringa having large panicles of usually fragrant flowers"}
+{"domain": "culture", "concept": "conversational", "def": "characteristic of informal spoken language or conversation"}
+{"domain": "science", "concept": "immunology", "def": "the branch of medical science that studies the body's immune system"}
+{"domain": "culture", "concept": "alibi", "def": "(law) a defense by an accused person purporting to show that he or she could not have committed the crime in question"}
+{"domain": "science", "concept": "placenta", "def": "that part of the ovary of a flowering plant where the ovules form"}
+{"domain": "culture", "concept": "prerogative", "def": "a right reserved exclusively by a particular person or group (especially a hereditary or official right)"}
+{"domain": "technology", "concept": "bleep", "def": "a short high tone produced as a signal or warning"}
+{"domain": "technology", "concept": "dispatcher", "def": "the official who signals the beginning of a race or competition"}
+{"domain": "business", "concept": "airliner", "def": "a commercial airplane that carries passengers"}
+{"domain": "technology", "concept": "transponder", "def": "electrical device designed to receive a specific signal and automatically transmit a specific reply"}
+{"domain": "science", "concept": "flamboyant", "def": "showy tropical tree or shrub native to Madagascar; widely planted in tropical regions for its immense racemes of scarlet and orange flowers; sometimes placed in genus Poinciana"}
+{"domain": "culture", "concept": "thwart", "def": "a crosspiece spreading the gunnels of a boat; used as a seat in a rowboat"}
+{"domain": "science", "concept": "almanac", "def": "an annual publication including weather forecasts and other miscellaneous information arranged according to the calendar of a given year"}
+{"domain": "science", "concept": "aloe", "def": "succulent plants having rosettes of leaves usually with fiber like hemp and spikes of showy flowers; found chiefly in Africa"}
+{"domain": "science", "concept": "respiration", "def": "the metabolic processes whereby certain organisms obtain energy from organic molecules; processes that take place in the cells and tissues during which energy is released and carbon dioxide is produced and absorbed by the blood to be transported to the lungs"}
+{"domain": "science", "concept": "bacterium", "def": "(microbiology) single-celled or noncellular spherical or spiral or rod-shaped organisms lacking chlorophyll that reproduce by fission; important as pathogens and for biochemical properties; taxonomy is difficult; often considered to be plants"}
+{"domain": "technology", "concept": "doorbell", "def": "a push button at an outer door that gives a ringing or buzzing signal when pushed"}
+{"domain": "technology", "concept": "isn", "def": "Switzerland's information network for security and defense studies and for peace and conflict research and for international relations"}
+{"domain": "technology", "concept": "neumann", "def": "United States mathematician who contributed to the development of atom bombs and of stored-program digital computers (1903-1957)"}
+{"domain": "science", "concept": "warhead", "def": "the front part of a guided missile or rocket or torpedo that carries the nuclear or explosive charge or the chemical or biological agents"}
+{"domain": "culture", "concept": "siegfried", "def": "(German mythology) mythical German warrior hero of the Nibelungenlied who takes possession of the accursed treasure of the Nibelungs by slaying the dragon that guards it and awakens Brynhild and is eventually killed; Sigurd is the Norse counterpart"}
+{"domain": "business", "concept": "leveraging", "def": "investing with borrowed money as a way to amplify potential gains (at the risk of greater losses)"}
+{"domain": "science", "concept": "immunization", "def": "the act of making immune (especially by inoculation)"}
+{"domain": "technology", "concept": "resistor", "def": "an electrical device that resists the flow of electrical current"}
+{"domain": "technology", "concept": "ohm", "def": "a unit of electrical resistance equal to the resistance between two points on a conductor when a potential difference of one volt between them produces a current of one ampere"}
+{"domain": "science", "concept": "spore", "def": "a small usually single-celled asexual reproductive body produced by many nonflowering plants and fungi and some bacteria and protozoans and that are capable of developing into a new individual without sexual fusion"}
+{"domain": "technology", "concept": "bbs", "def": "a computer that is running software that allows users to leave messages and access information of general interest"}
+{"domain": "technology", "concept": "toolbox", "def": "a box or chest or cabinet for holding hand tools"}
+{"domain": "business", "concept": "informer", "def": "one who reveals confidential information in return for money"}
+{"domain": "science", "concept": "federalism", "def": "the idea of a federal organization of more or less self-governing units"}
+{"domain": "science", "concept": "pollination", "def": "transfer of pollen from the anther to the stigma of a plant"}
+{"domain": "technology", "concept": "recombination", "def": "(physics) a combining of charges or transfer of electrons in a gas that results in the neutralization of ions; important for ions arising from the passage of high-energy particles"}
+{"domain": "technology", "concept": "coax", "def": "a transmission line for high-frequency signals"}
+{"domain": "technology", "concept": "firework", "def": "(usually plural) a device with an explosive that burns at a low rate and with colored flames; can be used to illuminate areas or send signals etc."}
+{"domain": "business", "concept": "valium", "def": "a tranquilizer (trade name Valium) used to relieve anxiety and relax muscles; acts by enhancing the inhibitory actions of the neurotransmitter GABA; can also be used as an anticonvulsant drug in cases of nerve agent poisoning"}
+{"domain": "technology", "concept": "loudspeaker", "def": "electro-acoustic transducer that converts electrical signals into sounds loud enough to be heard at a distance"}
+{"domain": "technology", "concept": "spf", "def": "the degree to which a sunscreen protects the skin from the direct rays of the sun"}
+{"domain": "culture", "concept": "origami", "def": "the Japanese art of folding paper into shapes representing objects (e.g., flowers or birds)"}
+{"domain": "science", "concept": "honeycomb", "def": "a structure of small hexagonal cells constructed from beeswax by bees and used to store honey and larvae"}
+{"domain": "technology", "concept": "interoperability", "def": "(computer science) the ability to exchange and use information (usually in a large heterogeneous network made up of several local area networks)"}
+{"domain": "science", "concept": "wbc", "def": "blood cells that engulf and digest bacteria and fungi; an important part of the body's defense system"}
+{"domain": "science", "concept": "ovary", "def": "the organ that bears the ovules of a flower"}
+{"domain": "science", "concept": "senna", "def": "any of various plants of the genus Senna having pinnately compound leaves and showy usually yellow flowers; many are used medicinally"}
+{"domain": "culture", "concept": "colloquial", "def": "characteristic of informal spoken language or conversation"}
+{"domain": "culture", "concept": "divulge", "def": "make known to the public information that was previously known only to a few people or that was meant to be kept a secret"}
+{"domain": "culture", "concept": "aorta", "def": "the large trunk artery that carries blood from the left ventricle of the heart to branch arteries"}
+{"domain": "technology", "concept": "ascii", "def": "(computer science) a code for information exchange between computers made by different companies; a string of 7 binary digits represents each character; used in most microcomputers"}
+{"domain": "culture", "concept": "ldl", "def": "a lipoprotein that transports cholesterol in the blood; composed of moderate amount of protein and a large amount of cholesterol; high levels are thought to be associated with increased risk of coronary heart disease and atherosclerosis"}
+{"domain": "science", "concept": "hemoglobin", "def": "a hemoprotein composed of globin and heme that gives red blood cells their characteristic color; function primarily to transport oxygen from the lungs to the body tissues"}
+{"domain": "technology", "concept": "windscreen", "def": "transparent screen (as of glass) to protect occupants of a vehicle"}
+{"domain": "technology", "concept": "mayday", "def": "an internationally recognized distress signal via radiotelephone (from the French m'aider)"}
+{"domain": "science", "concept": "columbine", "def": "a plant of the genus Aquilegia having irregular showy spurred flowers; north temperate regions especially mountains"}
+{"domain": "science", "concept": "primrose", "def": "any of numerous short-stemmed plants of the genus Primula having tufted basal leaves and showy flowers clustered in umbels or heads"}
+{"domain": "science", "concept": "emporium", "def": "a large retail store organized into departments offering a variety of merchandise; commonly part of a retail chain"}
+{"domain": "culture", "concept": "protectorate", "def": "a state or territory partly controlled by (but not a possession of) a stronger state but autonomous in internal affairs; protectorates are established by treaty"}
+{"domain": "technology", "concept": "interrogate", "def": "transmit (a signal) for setting off an appropriate response, as in telecommunication"}
+{"domain": "technology", "concept": "xt", "def": "the presence of an unwanted signal via an accidental coupling"}
+{"domain": "technology", "concept": "asynchronous", "def": "(digital communication) pertaining to a transmission technique that does not require a common clock between the communicating devices; timing signals are derived from special characters in the data stream itself"}
+{"domain": "culture", "concept": "airlift", "def": "transportation of people or goods by air (especially when other means of access are unavailable)"}
+{"domain": "technology", "concept": "cowl", "def": "protective covering consisting of a metal part that covers the engine"}
+{"domain": "science", "concept": "turmeric", "def": "widely cultivated tropical plant of India having yellow flowers and a large aromatic deep yellow rhizome; source of a condiment and a yellow dye"}
+{"domain": "culture", "concept": "metastasis", "def": "the spreading of a disease (especially cancer) to another part of the body"}
+{"domain": "culture", "concept": "heartburn", "def": "a painful burning sensation in the chest caused by gastroesophageal reflux (backflow from the stomach irritating the esophagus); symptomatic of an ulcer or a diaphragmatic hernia or other disorder"}
+{"domain": "technology", "concept": "capacitance", "def": "an electrical phenomenon whereby an electric charge is stored"}
+{"domain": "technology", "concept": "condenser", "def": "an electrical device characterized by its capacity to store an electric charge"}
+{"domain": "technology", "concept": "injector", "def": "a contrivance for injecting (e.g., water into the boiler of a steam engine or particles into an accelerator etc.)"}
+{"domain": "technology", "concept": "oled", "def": "a self-luminous diode (it glows when an electrical field is applied to the electrodes) that does not require backlighting or diffusers"}
+{"domain": "science", "concept": "dahlia", "def": "any of several plants of or developed from the species Dahlia pinnata having tuberous roots and showy rayed variously colored flower heads; native to the mountains of Mexico and Central America and Colombia"}
+{"domain": "science", "concept": "lupin", "def": "any plant of the genus Lupinus; bearing erect spikes of usually purplish-blue flowers"}
+{"domain": "technology", "concept": "fae", "def": "a device consisting of a container of fuel and two explosive charges; the first charge bursts open the fuel container at a predetermined height and spreads the fuel in a cloud that mixes with atmospheric oxygen; the second charge detonates the cloud which creates an enormous blast wave and incinerates whatever is below"}
+{"domain": "technology", "concept": "dit", "def": "the shorter of the two telegraphic signals used in Morse code"}
+{"domain": "science", "concept": "licorice", "def": "deep-rooted coarse-textured plant native to the Mediterranean region having blue flowers and pinnately compound leaves; widely cultivated in Europe for its long thick sweet roots"}
+{"domain": "science", "concept": "entrapment", "def": "a defense that claims the defendant would not have broken the law if not tricked into doing it by law enforcement officials"}
+{"domain": "science", "concept": "collider", "def": "an accelerator in which two beams of particles are forced to collide head on"}
+{"domain": "science", "concept": "cline", "def": "American geneticist who succeeded in transferring a functioning gene from one mouse to another (born in 1934)"}
+{"domain": "culture", "concept": "gab", "def": "light informal conversation for social occasions"}
+{"domain": "culture", "concept": "mahdi", "def": "(Islam) a messianic leader who (according to popular Muslim belief) will appear before the end of the world and restore justice and religion"}
+{"domain": "technology", "concept": "pto", "def": "a device that transfers power from an engine (as in a tractor or other motor vehicle) to another piece of equipment (as to a pump or jackhammer)"}
+{"domain": "science", "concept": "alfalfa", "def": "important European leguminous forage plant with trifoliate leaves and blue-violet flowers grown widely as a pasture and hay crop"}
+{"domain": "science", "concept": "magdalena", "def": "a river that rises in the Andes mountains in southwestern Colombia and flows generally northward to empty into the Caribbean Sea at Barranquilla"}
+{"domain": "technology", "concept": "dsl", "def": "a generic name for digital lines that are provided by telephone companies to their local subscribers and that carry data at high speeds"}
+{"domain": "science", "concept": "fuchs", "def": "British physicist who was born in Germany and fled Nazi persecution; in the 1940s he passed secret information to the USSR about the development of the atom bomb in the United States (1911-1988)"}
+{"domain": "technology", "concept": "dressage", "def": "maneuvers of a horse in response to body signals by the rider"}
+{"domain": "culture", "concept": "hrt", "def": "hormones (estrogen and progestin) are given to postmenopausal women; believed to protect them from heart disease and osteoporosis"}
