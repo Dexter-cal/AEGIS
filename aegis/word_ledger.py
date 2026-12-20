@@ -97,14 +97,29 @@ def build_ledger() -> dict:
         return ledger[word]
 
     # evidence source 1: generated vocab QA (definition/synonym/reverse)
+<<<<<<< HEAD
+=======
+    # parsing rule: the quoted span must be a real WORD — no spaces, no
+    # backticks, bounded by non-word chars (lesson from the first build:
+    # WordNet definitions like "(`relationship' is often used where
+    # `relation' would serve") leaked phrase fragments in as "words"),
+    # and the word must exist in the 47,876-entry dictionary.
+    _WORD_RE = re.compile(r"(?<![\w`])'([A-Za-z][A-Za-z\-]{0,29})'(?![\w])")
+>>>>>>> 6f58af0 (AEGIS 2.9.1 WORD-EXAM round: micro-quiz exam gate (per-word definition MCQ, dictionary ground truth, NLL-scored, OOV disclosed, verdicts written back to word ledger) - FIRST BASELINE chat expert 0.208 vs chance 0.25 BELOW CHANCE gate FAIL (honest); BUG-022 word ledger junk atoms fixed (WordNet backtick fragments leaked in as words); BUG-023 flaky clipper test fixed (set-iteration order picked intensity markers like strongly->weakly that do not flip polarity); BUG-024 corpus corroboration dual-reference (own_study via persisted study_corpus.jsonl + main_corpus, old brains disclose own_study=null); synapse expansion: sim-only weak bridges (floor 0.35, labeled, ranked below role-proven) + test_hypothesis() falsifiable role-transfer test (study role neighborhood, bridge evidence held out as probe; first 2 chem<->bio tests: honest NO TRANSFER -16%/-3%); learn-time contradiction clipper wired in learnbrain 3.5 + word-atom mastery ledger + persistent retry loop + 502-concept synapse (2.9.0 work committed); v10 kernel drafted (tokenizer resolution chain, wider core, dict-recall gate for expert_chat))
     if os.path.exists(VOCAB_QA):
         by_word = defaultdict(list)
         for line in open(VOCAB_QA, encoding="utf-8"):
             d = json.loads(line)
             q = d.get("q", "")
+<<<<<<< HEAD
             m = re.search(r"'(.+?)'", q)
             if m:
                 by_word[m.group(1)].append(d)
+=======
+            m = _WORD_RE.search(q)
+            if m and m.group(1).lower() in dict_words:
+                by_word[m.group(1).lower()].append(d)
+>>>>>>> 6f58af0 (AEGIS 2.9.1 WORD-EXAM round: micro-quiz exam gate (per-word definition MCQ, dictionary ground truth, NLL-scored, OOV disclosed, verdicts written back to word ledger) - FIRST BASELINE chat expert 0.208 vs chance 0.25 BELOW CHANCE gate FAIL (honest); BUG-022 word ledger junk atoms fixed (WordNet backtick fragments leaked in as words); BUG-023 flaky clipper test fixed (set-iteration order picked intensity markers like strongly->weakly that do not flip polarity); BUG-024 corpus corroboration dual-reference (own_study via persisted study_corpus.jsonl + main_corpus, old brains disclose own_study=null); synapse expansion: sim-only weak bridges (floor 0.35, labeled, ranked below role-proven) + test_hypothesis() falsifiable role-transfer test (study role neighborhood, bridge evidence held out as probe; first 2 chem<->bio tests: honest NO TRANSFER -16%/-3%); learn-time contradiction clipper wired in learnbrain 3.5 + word-atom mastery ledger + persistent retry loop + 502-concept synapse (2.9.0 work committed); v10 kernel drafted (tokenizer resolution chain, wider core, dict-recall gate for expert_chat))
         for w, items in by_word.items():
             r = rec(w)
             kinds = defaultdict(int)
