@@ -1,0 +1,26 @@
+{
+ "ts": "2026-12-20 10:33:39",
+ "seconds_budget": 10,
+ "elapsed_s": 0.2,
+ "tokens_generated": 605,
+ "token_budget": 600,
+ "power_estimate_wh": 0.127,
+ "satisfied": true,
+ "rounds": 2,
+ "activities": [
+  {
+   "round": 1,
+   "topic": "learn the fundamentals of biology",
+   "best_match": 0.81,
+   "confidence": 0.85,
+   "tokens": 219
+  },
+  {
+   "round": 2,
+   "topic": "electronic ink (electrophoretic displays)",
+   "best_match": 0.82,
+   "confidence": 0.85,
+   "tokens": 386
+  }
+ ]
+}

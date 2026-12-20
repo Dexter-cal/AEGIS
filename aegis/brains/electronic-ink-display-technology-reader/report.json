@@ -1,0 +1,218 @@
+{
+ "strategy": "baseline",
+ "hp": {
+  "d_model": 128,
+  "n_layers": 2,
+  "epochs": 30
+ },
+ "ppl_brain": 539.0,
+ "ppl_control": 903.75,
+ "quiz": [
+  {
+   "prefix": "We’ve already covered the major ePaper competitors (LCD and paper) as well as th",
+   "target": "technology",
+   "trained_nll": 5.107,
+   "control_nll": 6.575,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "E Ink Marquee™ Highlights Technological Breakthrough for",
+   "target": "electrophoretic",
+   "trained_nll": 6.382,
+   "control_nll": 6.862,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Mar Case Study: The Power-Free Digital Display Philips Tableaux, powered by E In",
+   "target": "consumption",
+   "trained_nll": 5.597,
+   "control_nll": 6.547,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Here’s how this",
+   "target": "remarkable",
+   "trained_nll": 6.617,
+   "control_nll": 6.854,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "May E Ink and MediaTek Deepen Collaboration for Education and Digital Reading wi",
+   "target": "experience",
+   "trained_nll": 6.862,
+   "control_nll": 7.061,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Feb ISE 2025 Recap 33 of our",
+   "target": "partners",
+   "trained_nll": 6.704,
+   "control_nll": 7.002,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Dec E Ink Earns Spot on DJSI World and Emerging Markets Indices for the Third Co",
+   "target": "sustainability",
+   "trained_nll": 5.505,
+   "control_nll": 6.573,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Let’s recap some of the new",
+   "target": "consumer",
+   "trained_nll": 6.942,
+   "control_nll": 6.949,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The booths looked amazing, and some even won awards for the",
+   "target": "products",
+   "trained_nll": 6.976,
+   "control_nll": 6.933,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "One crucial aspect often overlooked is the",
+   "target": "impact",
+   "trained_nll": 6.779,
+   "control_nll": 7.144,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Mar E Ink Partners with Realtek to Introduce Second-Generation System-on-Panel E",
+   "target": "electronic",
+   "trained_nll": 6.378,
+   "control_nll": 7.059,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "This next-generation device features the",
+   "target": "advanced",
+   "trained_nll": 6.978,
+   "control_nll": 7.351,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "This event marked not just the unveiling of their new dragon boat but also the t",
+   "target": "dragon",
+   "trained_nll": 6.622,
+   "control_nll": 7.498,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "We Make Surfaces Smart and Green E Ink Website English ■■■■ ■■■■ ■■■ ■■■ English",
+   "target": "applications",
+   "trained_nll": 7.303,
+   "control_nll": 6.726,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.596,
+  "ppl_pass": true,
+  "win_rate": 0.571,
+  "win_pass": true,
+  "hit_rate": 0.214,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": ""
+ },
+ "topic": "electronic ink display technology reader",
+ "slug": "electronic-ink-display-technology-reader",
+ "ts": "2026-12-20 10:44:02",
+ "fetch": {
+  "transport": "pre_fetched",
+  "pages": [
+   {
+    "url": "file:/tmp/eink_book.pdf",
+    "chars": 20005
+   }
+  ]
+ },
+ "extract": {
+  "kept": 114,
+  "dropped_duplicate": 0,
+  "dropped_short": 56
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 114,
+  "avg_doc_chars": 161.9
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 92,
+  "heldout_sents": 22,
+  "quiz_items": 14
+ },
+ "sources_used": 1,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 128,
+  "n_layers": 2
+ },
+ "persistence": "PASSED after 1/3 attempts in 7.4s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": true,
+   "detail": "all gates passed",
+   "score": 1.0,
+   "seconds": 7.411
+  }
+ ],
+ "attempts_used": 1,
+ "elapsed_s": 7.4,
+ "merged": true
+}

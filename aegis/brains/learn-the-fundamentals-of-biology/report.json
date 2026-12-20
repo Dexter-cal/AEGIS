@@ -1,0 +1,217 @@
+{
+ "strategy": "longer",
+ "hp": {
+  "d_model": 128,
+  "n_layers": 2,
+  "epochs": 60
+ },
+ "ppl_brain": 362.64,
+ "ppl_control": 473.02,
+ "quiz": [
+  {
+   "prefix": "Become an Affiliate Log In Sign Up en Select Site Language View the site in your",
+   "target": "language",
+   "trained_nll": 5.91,
+   "control_nll": 6.089,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Log In By signing up, I accept",
+   "target": "alison",
+   "trained_nll": 5.272,
+   "control_nll": 6.48,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "chrome_reader_mode Enter Reader Mode Lumen Learning Campus",
+   "target": "bookshelves",
+   "trained_nll": 4.811,
+   "control_nll": 6.261,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Michelle Mischke",
+   "target": "departments",
+   "trained_nll": 3.224,
+   "control_nll": 5.966,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Reset Password Cancel Reset password form here CERTIFIED COURSES Business Engine",
+   "target": "development",
+   "trained_nll": 5.83,
+   "control_nll": 6.555,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Course Format This",
+   "target": "course",
+   "trained_nll": 4.2,
+   "control_nll": 6.175,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Explore Course Categories Explore Courses View All Free Courses Information",
+   "target": "technology",
+   "trained_nll": 6.421,
+   "control_nll": 6.33,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Yes No Recommended articles Article type Book or Unit Cover Page yes OER program",
+   "target": "fundamentals",
+   "trained_nll": 6.42,
+   "control_nll": 6.12,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "These principles are necessary to",
+   "target": "understanding",
+   "trained_nll": 4.502,
+   "control_nll": 6.102,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Download Course Over 2,500 courses &",
+   "target": "materials",
+   "trained_nll": 6.299,
+   "control_nll": 6.193,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Problem Sets you do on your own and check your answers against the",
+   "target": "solutions",
+   "trained_nll": 5.907,
+   "control_nll": 6.396,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.767,
+  "ppl_pass": true,
+  "win_rate": 0.636,
+  "win_pass": true,
+  "hit_rate": 0.364,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: ppl_pass"
+ },
+ "topic": "learn the fundamentals of biology",
+ "slug": "learn-the-fundamentals-of-biology",
+ "ts": "2026-12-20 10:21:54",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/",
+    "http": 200,
+    "bytes": 106675,
+    "chars": 5597
+   },
+   {
+    "url": "https://alison.com/course/fundamentals-of-biology-revised",
+    "http": 200,
+    "bytes": 268510,
+    "chars": 8158
+   },
+   {
+    "url": "https://learn.mit.edu/search?resource=5759&amp;resource_title=fundamentals-of-biology",
+    "http": 200,
+    "bytes": 491266,
+    "chars": 6930
+   },
+   {
+    "url": "https://bio.libretexts.org/Courses/Lumen_Learning/Fundamentals_of_Biology_I_(Lumen)",
+    "http": 200,
+    "bytes": 197880,
+    "chars": 43606
+   }
+  ]
+ },
+ "extract": {
+  "kept": 52,
+  "dropped_duplicate": 0,
+  "dropped_short": 50
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 52,
+  "avg_doc_chars": 176.0
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 40,
+  "heldout_sents": 12,
+  "quiz_items": 11
+ },
+ "sources_used": 4,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 128,
+  "n_layers": 2
+ },
+ "persistence": "PASSED after 2/3 attempts in 15.2s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: ppl_pass",
+   "score": 1.0,
+   "seconds": 6.731
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": true,
+   "detail": "all gates passed",
+   "score": 2.0,
+   "seconds": 8.464
+  }
+ ],
+ "attempts_used": 2,
+ "elapsed_s": 16.4,
+ "merged": true
+}

@@ -1,0 +1,99 @@
+[09:03:46] core done
+[09:03:46] $ python3 train_v4.py --only expert_code
+[09:10:55] $ python3 train_v4.py --only expert_chat
+[09:13:22] core done
+[09:13:22] $ python3 train_v4.py --only expert_chat
+[09:20:13] $ python3 train_v4.py --only expert_plan
+[09:31:29] $ python3 train_v4.py --only expert_tool-use
+[09:33:58] $ python3 train_v4.py --only expert_it-security
+[09:35:19] all experts trained
+[09:35:19] ppl core: champion=32.18 candidate=82.48 gain=-156.31%
+[09:35:19] ppl expert_code: champion=19.75 candidate=45.88 gain=-132.3%
+[09:35:19] ppl expert_chat: champion=88.88 candidate=225.09 gain=-153.25%
+[09:35:19] ppl expert_plan: champion=50.43 candidate=35.01 gain=30.58%
+[09:35:19] ppl expert_tool-use: champion=5.15 candidate=33.74 gain=-555.15%
+[09:35:19] ppl expert_it-security: champion=62.5 candidate=593.9 gain=-850.24%
+[09:35:19] $ python3 -m selfimprove.gate --candidate-dir artifacts/v4-candidate --champion-dir artifacts/v3 --models core,expert_code,expert_chat,expert_plan,expert_tool-use,expert_it-security --suites gsm8k,mmlu,humaneval --limit-gsm 40 --limit-mmlu 30 --limit-he 20
+[09:44:00] verdict core: benchmark=False ppl_gain=-156.31% -> FAIL
+[09:44:00] verdict expert_code: benchmark=False ppl_gain=-132.3% -> FAIL
+[09:44:00] verdict expert_chat: benchmark=False ppl_gain=-153.25% -> FAIL
+[09:44:00] verdict expert_plan: benchmark=False ppl_gain=30.58% -> FAIL
+[09:44:00] verdict expert_tool-use: benchmark=False ppl_gain=-555.15% -> FAIL
+[09:44:00] verdict expert_it-security: benchmark=False ppl_gain=-850.24% -> FAIL
+[09:44:00] REJECTED: generation fails the strict gate; v3 stays champion
+[09:44:00] round complete in 1838.1s
+[09:51:16] $ python3 train_v4.py --only core
+[10:39:28] core done
+[10:39:28] $ python3 train_v4.py --only expert_code
+[10:54:36] $ python3 train_v4.py --only expert_chat
+[11:10:37] $ python3 train_v4.py --only expert_plan
+[11:33:08] $ python3 train_v4.py --only expert_tool-use
+[11:39:07] $ python3 train_v4.py --only expert_it-security
+[11:42:06] all experts trained
+[11:42:06] ppl core: champion=32.18 candidate=58.19 gain=-80.83%
+[11:42:06] ppl expert_code: champion=19.75 candidate=20.45 gain=-3.54%
+[11:42:06] ppl expert_chat: champion=88.88 candidate=120.54 gain=-35.62%
+[11:42:06] ppl expert_plan: champion=50.43 candidate=19.44 gain=61.45%
+[11:42:06] ppl expert_tool-use: champion=5.15 candidate=2.59 gain=49.71%
+[11:42:06] ppl expert_it-security: champion=62.5 candidate=187.14 gain=-199.42%
+[11:42:06] $ python3 -m selfimprove.gate --candidate-dir artifacts/v4-candidate --champion-dir artifacts/v3 --models core,expert_plan --suites gsm8k,mmlu,humaneval --limit-gsm 200 --limit-mmlu 30 --limit-he 20
+[11:52:19] coherence expert_code: ratio=2.0 sane=False
+[11:52:19] coherence expert_chat: ratio=1.52 sane=True
+[11:52:20] coherence expert_tool-use: ratio=1.41 sane=True
+[11:52:20] coherence expert_it-security: ratio=1.5 sane=True
+[11:52:20] coherence core: ratio=1.39 sane=True
+[11:52:21] coherence expert_plan: ratio=1.81 sane=False
+[11:52:21] verdict core: benchmark=False ppl_gain=-80.83% -> FAIL
+[11:52:21] verdict expert_code: benchmark=False ppl_gain=-3.54% -> FAIL
+[11:52:21] verdict expert_chat: benchmark=False ppl_gain=-35.62% -> PASS
+[11:52:21] verdict expert_plan: benchmark=False ppl_gain=61.45% -> FAIL
+[11:52:21] verdict expert_tool-use: benchmark=False ppl_gain=49.71% -> PASS
+[11:52:21] verdict expert_it-security: benchmark=False ppl_gain=-199.42% -> PASS
+[11:52:21] REJECTED: generation fails the strict gate; v3 stays champion
+[11:52:21] round complete in 7264.2s
+[11:57:25] core done
+[11:57:25] all experts trained
+[11:57:25] ppl core: champion=32.18 candidate=58.19 gain=-80.83%
+[11:57:25] ppl expert_code: champion=19.75 candidate=20.45 gain=-3.54%
+[11:57:25] ppl expert_chat: champion=88.88 candidate=120.54 gain=-35.62%
+[11:57:25] ppl expert_plan: champion=50.43 candidate=19.44 gain=61.45%
+[11:57:25] ppl expert_tool-use: champion=5.15 candidate=2.59 gain=49.71%
+[11:57:25] ppl expert_it-security: champion=62.5 candidate=187.14 gain=-199.42%
+[11:57:25] $ python3 -m selfimprove.gate --candidate-dir artifacts/v4-candidate --champion-dir artifacts/v3 --models core,expert_plan --suites gsm8k,mmlu,humaneval --limit-gsm 200 --limit-mmlu 30 --limit-he 20
+[12:07:43] coherence expert_code: ratio=1.56 sane=True
+[12:07:43] coherence expert_chat: ratio=1.95 sane=True
+[12:07:43] coherence expert_tool-use: ratio=1.25 sane=True
+[12:07:44] coherence expert_it-security: ratio=2.0 sane=True
+[12:07:44] coherence core: ratio=1.41 sane=True
+[12:07:45] coherence expert_plan: ratio=1.79 sane=True
+[12:07:45] verdict core: benchmark=False ppl_gain=-80.83% -> FAIL
+[12:07:45] verdict expert_code: benchmark=False ppl_gain=-3.54% -> PASS
+[12:07:45] verdict expert_chat: benchmark=False ppl_gain=-35.62% -> PASS
+[12:07:45] verdict expert_plan: benchmark=False ppl_gain=61.45% -> FAIL
+[12:07:45] verdict expert_tool-use: benchmark=False ppl_gain=49.71% -> PASS
+[12:07:45] verdict expert_it-security: benchmark=False ppl_gain=-199.42% -> PASS
+[12:07:45] REJECTED: generation fails the strict gate; v3 stays champion
+[12:07:45] round complete in 619.1s
+[12:16:32] core done
+[12:16:32] all experts trained
+[12:16:32] ppl core: champion=32.18 candidate=58.19 gain=-80.83%
+[12:16:32] ppl expert_code: champion=19.75 candidate=20.45 gain=-3.54%
+[12:16:32] ppl expert_chat: champion=88.88 candidate=120.54 gain=-35.62%
+[12:16:32] ppl expert_plan: champion=50.43 candidate=19.44 gain=61.45%
+[12:16:32] ppl expert_tool-use: champion=5.15 candidate=2.59 gain=49.71%
+[12:16:32] ppl expert_it-security: champion=62.5 candidate=187.14 gain=-199.42%
+[12:16:32] $ python3 -m selfimprove.gate --candidate-dir artifacts/v4-candidate --champion-dir artifacts/v3 --models core,expert_plan --suites gsm8k,mmlu,humaneval --limit-gsm 200 --limit-mmlu 30 --limit-he 20
+[12:43:15] coherence expert_code: ratio=1.48 sane=True
+[12:43:15] coherence expert_chat: ratio=3.0 sane=False
+[12:43:15] coherence expert_tool-use: ratio=1.25 sane=True
+[12:43:16] coherence expert_it-security: ratio=1.6 sane=True
+[12:43:16] coherence core: ratio=1.61 sane=True
+[12:43:16] coherence expert_plan: ratio=1.79 sane=True
+[12:43:16] verdict core: benchmark=False ppl_gain=-80.83% -> FAIL
+[12:43:16] verdict expert_code: benchmark=False ppl_gain=-3.54% -> PASS
+[12:43:16] verdict expert_chat: benchmark=False ppl_gain=-35.62% -> FAIL
+[12:43:16] verdict expert_plan: benchmark=False ppl_gain=61.45% -> FAIL
+[12:43:16] verdict expert_tool-use: benchmark=False ppl_gain=49.71% -> PASS
+[12:43:16] verdict expert_it-security: benchmark=False ppl_gain=-199.42% -> PASS
+[12:43:16] REJECTED: generation fails the strict gate; v3 stays champion
+[12:43:16] round complete in 1604.5s

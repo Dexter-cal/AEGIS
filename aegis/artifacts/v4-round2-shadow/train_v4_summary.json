@@ -1,0 +1,29 @@
+{
+  "models": {
+    "expert_it-security": {
+      "model": "expert_it-security",
+      "config": {
+        "d_model": 160,
+        "n_heads": 4,
+        "n_layers": 3,
+        "max_seq_len": 128,
+        "epochs": 5,
+        "lr": 0.0003,
+        "dropout": 0.1
+      },
+      "tokenizer": "WordTokenizer(min_freq=2, max_vocab=16000) shared-v4",
+      "vocab_size": 16004,
+      "docs": 533,
+      "chars": 662432,
+      "train_seconds": 171.1,
+      "heldout_perplexity": 187.14,
+      "heldout_avg_nll": 5.2318,
+      "generations": {
+        "A firewall filters": "a firewall filters that a in. the a( to a).::::\" in a): if(\" class:: =::{:",
+        "SQL injection is": "sql injection is the) - end $ - - - - - - - - - - - - - - -. - -} -) - - the) - -"
+      },
+      "framework": "QAI 1.8.30"
+    }
+  },
+  "total_seconds": 171.7
+}

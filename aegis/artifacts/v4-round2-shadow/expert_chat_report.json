@@ -1,0 +1,23 @@
+{
+  "model": "expert_chat",
+  "config": {
+    "d_model": 192,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 5,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=16000) shared-v4",
+  "vocab_size": 16004,
+  "docs": 3660,
+  "chars": 2995656,
+  "train_seconds": 953.2,
+  "heldout_perplexity": 120.54,
+  "heldout_avg_nll": 4.792,
+  "generations": {
+    "USER: how do I stay motivated learning to code": "user: how do i stay motivated learning to code for each of an language to provide some of your email. include a list of the story about the - answer t"
+  },
+  "framework": "QAI 1.8.30"
+}

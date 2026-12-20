@@ -1,0 +1,154 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 234.3,
+ "ppl_control": 201.87,
+ "quiz": [
+  {
+   "prefix": "Cooling pumps circulate oil",
+   "target": "through",
+   "trained_nll": 5.705,
+   "control_nll": 5.943,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Fiber optic links carry",
+   "target": "sensor",
+   "trained_nll": 6.331,
+   "control_nll": 5.211,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Crews replace main bearings",
+   "target": "during",
+   "trained_nll": 5.998,
+   "control_nll": 5.955,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The emergency feathering",
+   "target": "system",
+   "trained_nll": 4.867,
+   "control_nll": 5.841,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Automatic shutdown protects the",
+   "target": "turbine",
+   "trained_nll": 5.13,
+   "control_nll": 5.599,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The yaw motor rotates the heavy",
+   "target": "nacelle",
+   "trained_nll": 6.426,
+   "control_nll": 5.433,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 1.161,
+  "ppl_pass": false,
+  "win_rate": 0.333,
+  "win_pass": false,
+  "hit_rate": 0.0,
+  "control_hit_rate": 0.0,
+  "hit_pass": false,
+  "pass": false,
+  "why": "failed: ppl_pass, win_pass, hit_pass",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: ppl_pass, win_pass | attempt 2 (longer) failed: failed: ppl_pass, win_pass"
+ },
+ "topic": "the zephyr wind turbine engine manual",
+ "slug": "the-zephyr-wind-turbine-engine-manual",
+ "ts": "2026-12-20 10:41:54",
+ "fetch": {
+  "transport": "pre_fetched",
+  "pages": [
+   {
+    "url": "file:/tmp/aegis_zephyr.pdf",
+    "chars": 3342
+   }
+  ]
+ },
+ "extract": {
+  "kept": 45,
+  "dropped_duplicate": 0,
+  "dropped_short": 1
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 45,
+  "avg_doc_chars": 73.2
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 33,
+  "heldout_sents": 12,
+  "quiz_items": 6
+ },
+ "sources_used": 1,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 192,
+  "n_layers": 3
+ },
+ "persistence": "FAILED after 3/3 attempts in 8.2s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: ppl_pass, win_pass",
+   "score": 1.0,
+   "seconds": 3.249
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: ppl_pass, win_pass",
+   "score": 2.0,
+   "seconds": 1.647
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": false,
+   "detail": "failed: ppl_pass, win_pass, hit_pass",
+   "score": 3.0,
+   "seconds": 3.305
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 8.2,
+ "merged": false
+}

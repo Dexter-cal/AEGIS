@@ -1,0 +1,240 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 389.31,
+ "ppl_control": 1823.51,
+ "quiz": [
+  {
+   "prefix": "Jun E Ink Debuts 75-inch Color ePaper Advertising Display at Taoyuan",
+   "target": "international",
+   "trained_nll": 10.314,
+   "control_nll": 7.153,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false
+  },
+  {
+   "prefix": "In this blog, we will go through some of our",
+   "target": "partners",
+   "trained_nll": 7.358,
+   "control_nll": 7.307,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false
+  },
+  {
+   "prefix": "E Ink fans will create their own",
+   "target": "projects",
+   "trained_nll": 9.468,
+   "control_nll": 7.191,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false
+  },
+  {
+   "prefix": "Apr E Ink Marquee™ Highlights Technological Breakthrough for",
+   "target": "electrophoretic",
+   "trained_nll": 4.639,
+   "control_nll": 7.341,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "Jan 2024 in Review: Newest E Ink Consumer Products 2024 was a big year for relea",
+   "target": "capabilities",
+   "trained_nll": 8.801,
+   "control_nll": 7.9,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false
+  },
+  {
+   "prefix": "Jul Embracing Energy Efficiency in Extreme Weather: The Case for ePaper Signage ",
+   "target": "consumption",
+   "trained_nll": 7.412,
+   "control_nll": 7.906,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "INVESTOR Relationship Listed in the DJSI World Index and Emerging Markets Index ",
+   "target": "sustainability",
+   "trained_nll": 1.705,
+   "control_nll": 7.564,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "E Ink’s ESLs also aid in reducing food waste by allowing",
+   "target": "dynamic",
+   "trained_nll": 9.277,
+   "control_nll": 7.569,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false
+  },
+  {
+   "prefix": "The booths looked amazing, and some even won awards for the",
+   "target": "products",
+   "trained_nll": 6.186,
+   "control_nll": 7.394,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "From the moment we check emails on our smartphones to the time we finalize prese",
+   "target": "professional",
+   "trained_nll": 9.593,
+   "control_nll": 8.074,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false
+  },
+  {
+   "prefix": "Aug E Ink Announces Sharp Corporation Is Releasing ePoster Color Electronic Pape",
+   "target": "corporation",
+   "trained_nll": 6.254,
+   "control_nll": 7.384,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "CENTER Press Releases Blog INVESTOR RELATIONS ESG AREA OUR COMPANY CAREERS PRIVA",
+   "target": "whistleblowing",
+   "trained_nll": 2.886,
+   "control_nll": 7.979,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "Also in 2022, E Ink was the first",
+   "target": "display",
+   "trained_nll": 5.229,
+   "control_nll": 7.522,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true
+  },
+  {
+   "prefix": "Document Management: ePaper can be used for digital documents, reducing the need",
+   "target": "traditional",
+   "trained_nll": 6.874,
+   "control_nll": 7.78,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.213,
+  "ppl_pass": true,
+  "win_rate": 0.571,
+  "win_pass": true,
+  "hit_rate": 0.286,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass | attempt 2 (longer) failed: failed: hit_pass"
+ },
+ "topic": "electronic ink (electrophoretic displays)",
+ "slug": "electronic-ink-electrophoretic-displays",
+ "ts": "2026-12-20 09:54:26",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://www.eink.com/tech/index.html",
+    "http": 200,
+    "bytes": 201505,
+    "chars": 35150
+   },
+   {
+    "url": "https://blog.eink.com/epaper-module-components",
+    "http": 200,
+    "bytes": 67091,
+    "chars": 5923
+   },
+   {
+    "url": "https://blog.eink.com/the-display-you-see-everywhere",
+    "http": 200,
+    "bytes": 70194,
+    "chars": 8662
+   },
+   {
+    "url": "https://blog.eink.com/epaper-in-the-workplace",
+    "http": 200,
+    "bytes": 67248,
+    "chars": 6808
+   },
+   {
+    "url": "https://www.eink.com/about",
+    "http": 200,
+    "bytes": 57932,
+    "chars": 4496
+   }
+  ]
+ },
+ "extract": {
+  "kept": 310,
+  "dropped_duplicate": 11,
+  "dropped_short": 111
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 310,
+  "avg_doc_chars": 164.0
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 248,
+  "heldout_sents": 62,
+  "quiz_items": 14
+ },
+ "persistence": "PASSED after 3/3 attempts in 126.3s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 19.62
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 2.0,
+   "seconds": 34.782
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": true,
+   "detail": "all gates passed",
+   "score": 3.0,
+   "seconds": 71.889
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 129.2,
+ "merged": true
+}

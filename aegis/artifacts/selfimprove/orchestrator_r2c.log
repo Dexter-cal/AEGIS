@@ -1,0 +1,42 @@
+[12:16:32] core done
+[12:16:32] all experts trained
+[12:16:32] ppl core: champion=32.18 candidate=58.19 gain=-80.83%
+[12:16:32] ppl expert_code: champion=19.75 candidate=20.45 gain=-3.54%
+[12:16:32] ppl expert_chat: champion=88.88 candidate=120.54 gain=-35.62%
+[12:16:32] ppl expert_plan: champion=50.43 candidate=19.44 gain=61.45%
+[12:16:32] ppl expert_tool-use: champion=5.15 candidate=2.59 gain=49.71%
+[12:16:32] ppl expert_it-security: champion=62.5 candidate=187.14 gain=-199.42%
+[12:16:32] $ python3 -m selfimprove.gate --candidate-dir artifacts/v4-candidate --champion-dir artifacts/v3 --models core,expert_plan --suites gsm8k,mmlu,humaneval --limit-gsm 200 --limit-mmlu 30 --limit-he 20
+
+=== GATE core (cand=artifacts/v4-candidate champ=artifacts/v3) ===
+[gate] core verdict=FAIL
+  [ ] R gsm8k: cand 2.0% vs champ 2.5%; need 3.0% (blocking)
+  [x] R mmlu: cand 13.3% vs champ 13.3%; recorded only (metric invalid at this scale)
+  [x] R humaneval: cand 0.0% vs champ 0.0%; recorded only (metric invalid at this scale)
+  gsm8k: cand=2.0% champ=2.5% (4/200)
+  mmlu: cand=13.3% champ=13.3% (4/30)
+  humaneval: cand=0.0% champ=0.0% (0/20)
+
+=== GATE expert_plan (cand=artifacts/v4-candidate champ=artifacts/v3) ===
+[gate] expert_plan verdict=FAIL
+  [ ] R gsm8k: cand 2.5% vs champ 4.5%; need 4.5% (blocking)
+  [x] R mmlu: cand 13.3% vs champ 16.7%; recorded only (metric invalid at this scale)
+  [x] R humaneval: cand 0.0% vs champ 0.0%; recorded only (metric invalid at this scale)
+  gsm8k: cand=2.5% champ=4.5% (5/200)
+  mmlu: cand=13.3% champ=16.7% (4/30)
+  humaneval: cand=0.0% champ=0.0% (0/20)
+[gate] history -> /home/z/my-project/aegis/artifacts/selfimprove/gate_history.json
+[12:43:15] coherence expert_code: ratio=1.48 sane=True
+[12:43:15] coherence expert_chat: ratio=3.0 sane=False
+[12:43:15] coherence expert_tool-use: ratio=1.25 sane=True
+[12:43:16] coherence expert_it-security: ratio=1.6 sane=True
+[12:43:16] coherence core: ratio=1.61 sane=True
+[12:43:16] coherence expert_plan: ratio=1.79 sane=True
+[12:43:16] verdict core: benchmark=False ppl_gain=-80.83% -> FAIL
+[12:43:16] verdict expert_code: benchmark=False ppl_gain=-3.54% -> PASS
+[12:43:16] verdict expert_chat: benchmark=False ppl_gain=-35.62% -> FAIL
+[12:43:16] verdict expert_plan: benchmark=False ppl_gain=61.45% -> FAIL
+[12:43:16] verdict expert_tool-use: benchmark=False ppl_gain=49.71% -> PASS
+[12:43:16] verdict expert_it-security: benchmark=False ppl_gain=-199.42% -> PASS
+[12:43:16] REJECTED: generation fails the strict gate; v3 stays champion
+[12:43:16] round complete in 1604.5s

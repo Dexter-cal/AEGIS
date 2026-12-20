@@ -1,0 +1,23 @@
+{
+  "model": "expert_tool-use",
+  "config": {
+    "d_model": 160,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 5,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=16000) shared-v4",
+  "vocab_size": 16004,
+  "docs": 784,
+  "chars": 1300796,
+  "train_seconds": 350.4,
+  "heldout_perplexity": 2.59,
+  "heldout_avg_nll": 0.9498,
+  "generations": {
+    "SYSTEM: You are a helpful assistant with access to functions": "system: you are a helpful assistant with access to functions. < | endoftext | >[{\" type\":\" function\",\" function\":{\" name\":\"\",\" description\""
+  },
+  "framework": "QAI 1.8.30"
+}

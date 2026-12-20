@@ -1,0 +1,69 @@
+{
+ "electronic-ink-electrophoretic-displays": {
+  "topic": "electronic ink (electrophoretic displays)",
+  "dir": "/home/z/my-project/aegis/brains/electronic-ink-electrophoretic-displays",
+  "strategy": "wider",
+  "ppl_brain": 389.31,
+  "ppl_control": 1823.51,
+  "win_rate": 0.571,
+  "hit_rate": 0.286,
+  "attempts_used": 3,
+  "ts": "2026-12-20 09:54:26",
+  "sources": [
+   "https://www.eink.com/tech/index.html",
+   "https://blog.eink.com/epaper-module-components",
+   "https://blog.eink.com/the-display-you-see-everywhere",
+   "https://blog.eink.com/epaper-in-the-workplace",
+   "https://www.eink.com/about"
+  ],
+  "state": "active",
+  "detached_reason": "",
+  "detached_ts": "2026-12-20 10:19:26",
+  "shelf": "technology"
+ },
+ "learn-the-fundamentals-of-biology": {
+  "topic": "learn the fundamentals of biology",
+  "dir": "/home/z/my-project/aegis/brains/learn-the-fundamentals-of-biology",
+  "strategy": "longer",
+  "ppl_brain": 362.64,
+  "ppl_control": 473.02,
+  "win_rate": 0.636,
+  "hit_rate": 0.364,
+  "attempts_used": 2,
+  "ts": "2026-12-20 10:21:54",
+  "sources": [
+   "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/",
+   "https://alison.com/course/fundamentals-of-biology-revised",
+   "https://learn.mit.edu/search?resource=5759&amp;resource_title=fundamentals-of-biology",
+   "https://bio.libretexts.org/Courses/Lumen_Learning/Fundamentals_of_Biology_I_(Lumen)"
+  ],
+  "shelf": "science",
+  "arch": {
+   "d_model": 128,
+   "n_layers": 2
+  },
+  "cross_verified_rate": 0.0,
+  "state": "active"
+ },
+ "electronic-ink-display-technology-reader": {
+  "topic": "electronic ink display technology reader",
+  "dir": "/home/z/my-project/aegis/brains/electronic-ink-display-technology-reader",
+  "strategy": "baseline",
+  "ppl_brain": 539.0,
+  "ppl_control": 903.75,
+  "win_rate": 0.571,
+  "hit_rate": 0.214,
+  "attempts_used": 1,
+  "ts": "2026-12-20 10:44:02",
+  "sources": [
+   "file:/tmp/eink_book.pdf"
+  ],
+  "shelf": "technology",
+  "arch": {
+   "d_model": 128,
+   "n_layers": 2
+  },
+  "cross_verified_rate": 0.0,
+  "state": "active"
+ }
+}

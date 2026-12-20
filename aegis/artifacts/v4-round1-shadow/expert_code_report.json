@@ -1,0 +1,23 @@
+{
+  "model": "expert_code",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 3,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=16000) shared-v4",
+  "vocab_size": 16004,
+  "docs": 5408,
+  "chars": 2498822,
+  "train_seconds": 420.5,
+  "heldout_perplexity": 45.88,
+  "heldout_avg_nll": 3.826,
+  "generations": {
+    "Task: write a python function to reverse a string": "task: write a python function to reverse a string of a string of the list for a given list:\"\"\" =\",\" string\",\"\"\",\"\"\"] python solution:"
+  },
+  "framework": "QAI 1.8.30"
+}

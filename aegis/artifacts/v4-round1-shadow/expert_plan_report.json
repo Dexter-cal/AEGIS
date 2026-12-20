@@ -1,0 +1,23 @@
+{
+  "model": "expert_plan",
+  "config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 3,
+    "max_seq_len": 128,
+    "epochs": 3,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=16000) shared-v4",
+  "vocab_size": 16004,
+  "docs": 7400,
+  "chars": 3749698,
+  "train_seconds": 667.2,
+  "heldout_perplexity": 35.01,
+  "heldout_avg_nll": 3.5556,
+  "generations": {
+    "Q: Natalia sold clips to 48 of her friends in April, then so": "q: natalia sold clips to 48 of her friends in april, then sold half as many in may. how many clips did she sell in all? think step by step, then end w"
+  },
+  "framework": "QAI 1.8.30"
+}

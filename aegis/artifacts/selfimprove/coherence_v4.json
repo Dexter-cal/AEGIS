@@ -1,0 +1,38 @@
+{
+ "expert_code": {
+  "probe": "Task: write a python function to reverse a string",
+  "repetition_ratio": 1.48,
+  "sane": true,
+  "sample": "task: write a python function to reverse a string. python code only, no prose: def( string):\"\"\" generate a list of strin"
+ },
+ "expert_chat": {
+  "probe": "USER: how do I stay motivated learning to code",
+  "repetition_ratio": 3.0,
+  "sane": false,
+  "sample": "user: how do i stay motivated learning to code.()? aegis: the world of the of the of the same time. the is the and is a "
+ },
+ "expert_tool-use": {
+  "probe": "SYSTEM: You are a helpful assistant with access to",
+  "repetition_ratio": 1.25,
+  "sane": true,
+  "sample": "system: you are a helpful assistant with access to functions. you are provided with function signatures within < tools >"
+ },
+ "expert_it-security": {
+  "probe": "A firewall filters",
+  "repetition_ratio": 1.6,
+  "sane": true,
+  "sample": "a firewall filters..()::(:) in a: ='). to the <. a,} ` ` ` ` ` ` ` ` ` ` ` `: / =((\"). if a(\"()){' to:);})"
+ },
+ "core": {
+  "probe": "Q: Natalia sold clips to 48 of her friends in Apri",
+  "repetition_ratio": 1.61,
+  "sane": true,
+  "sample": "q: natalia sold clips to 48 of her friends in april and sold half as many in may. how many clips did she sell in all? th"
+ },
+ "expert_plan": {
+  "probe": "Q: Tom has 3 apples and buys 5 more. How many appl",
+  "repetition_ratio": 1.79,
+  "sane": true,
+  "sample": "q: tom has 3 apples and buys 5 more. how many apples does he have? think step by step, then end with a line of the form'"
+ }
+}

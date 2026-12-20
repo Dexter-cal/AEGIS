@@ -1,0 +1,235 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 476.14,
+ "ppl_control": 1900.42,
+ "quiz": [
+  {
+   "prefix": "He will then argue back that it is we, mistaken ones, that\r\nhave killed her by o",
+   "target": "always",
+   "trained_nll": 7.542,
+   "control_nll": 7.536,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Haven’t I got enough to worry, and pain, and distract me already,\r\nwithout",
+   "target": "thinking",
+   "trained_nll": 8.337,
+   "control_nll": 7.387,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I quite understood; my only doubt was as to whether any\r\ndream could be more",
+   "target": "terrible",
+   "trained_nll": 8.852,
+   "control_nll": 7.432,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I shall be at hand all the night from",
+   "target": "sunset",
+   "trained_nll": 6.46,
+   "control_nll": 7.587,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Holmwood fell in love with her seeing her\r\nonly in the drawing-room, I",
+   "target": "wonder",
+   "trained_nll": 8.516,
+   "control_nll": 7.967,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "There are some who look with dread on such a\r\npossibility, lest later on it",
+   "target": "should",
+   "trained_nll": 6.466,
+   "control_nll": 7.842,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Here in the crisp autumn air in the",
+   "target": "bright",
+   "trained_nll": 7.46,
+   "control_nll": 7.548,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The clock was",
+   "target": "striking",
+   "trained_nll": 8.631,
+   "control_nll": 7.231,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I lay a while, but could not quite sleep, so I got out\r\nand",
+   "target": "looked",
+   "trained_nll": 8.139,
+   "control_nll": 7.376,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I counsel you, put down in",
+   "target": "record",
+   "trained_nll": 9.412,
+   "control_nll": 7.836,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "We could see now the sandy\r\nroad lying white",
+   "target": "before",
+   "trained_nll": 8.654,
+   "control_nll": 7.808,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Van Helsing seemed to throw his whole\r\nsoul into the effort; at last, in",
+   "target": "obedience",
+   "trained_nll": 6.502,
+   "control_nll": 7.503,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I am longing to be with you, and by the sea, where we can talk",
+   "target": "together",
+   "trained_nll": 11.526,
+   "control_nll": 7.525,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I kept away from my",
+   "target": "friend",
+   "trained_nll": 6.193,
+   "control_nll": 7.796,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.251,
+  "ppl_pass": true,
+  "win_rate": 0.286,
+  "win_pass": false,
+  "hit_rate": 0.0,
+  "control_hit_rate": 0.0,
+  "hit_pass": false,
+  "pass": false,
+  "why": "failed: win_pass, hit_pass",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: win_pass, hit_pass | attempt 2 (longer) failed: failed: win_pass, hit_pass"
+ },
+ "topic": "the gothic novel dracula by bram stoker",
+ "slug": "the-gothic-novel-dracula-by-bram-stoker",
+ "ts": "2026-12-20 10:33:38",
+ "fetch": {
+  "transport": "pre_fetched",
+  "pages": [
+   {
+    "url": "https://www.gutenberg.org/files/345/345-0.txt",
+    "chars": 861450
+   }
+  ]
+ },
+ "extract": {
+  "kept": 5587,
+  "dropped_duplicate": 0,
+  "dropped_short": 2253,
+  "sampled_to": 400
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 400,
+  "avg_doc_chars": 128.4
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 320,
+  "heldout_sents": 80,
+  "quiz_items": 14
+ },
+ "sources_used": 1,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 192,
+  "n_layers": 3
+ },
+ "persistence": "FAILED after 3/3 attempts in 178.5s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: win_pass, hit_pass",
+   "score": 1.0,
+   "seconds": 26.129
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: win_pass, hit_pass",
+   "score": 2.0,
+   "seconds": 47.286
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": false,
+   "detail": "failed: win_pass, hit_pass",
+   "score": 3.0,
+   "seconds": 105.12
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 178.6,
+ "merged": false
+}

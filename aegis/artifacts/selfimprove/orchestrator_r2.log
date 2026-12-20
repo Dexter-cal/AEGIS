@@ -1,0 +1,111 @@
+[09:51:16] $ python3 train_v4.py --only core
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [core] training: 17788 docs, 11,207,771 chars, d=192, L=3, epochs=3 ===
+[qai] Training complete. technique=transformer n_samples=17788 time=2882.540s
+[core] held-out ppl: 58.2 (NLL 4.064) in 2883s
+[core] gen 'sql injection is' -> 'sql injection is a - - - - - - - - - - - - - - - - - - - - - - - - - - - -'
+[core] gen 'Q: Natalia sold clips to 48 of her friends i' -> 'q: natalia sold clips to 48 of her friends in april and sold half as many in may. how many'
+[core] gen 'Instruction: write a function that adds two ' -> 'instruction: write a function that adds two numbers and returns the number of numbers in a'
+
+[train-v4] DONE in 2885s
+  core                     ppl=    58.2  2882.7s 11,207,771 chars
+[10:39:28] core done
+[10:39:28] $ python3 train_v4.py --only expert_code
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [expert_code] training: 5408 docs, 2,498,822 chars, d=160, L=3, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=5408 time=899.878s
+[expert_code] held-out ppl: 20.4 (NLL 3.018) in 900s
+[expert_code] gen 'Task: write a python function to reverse a s' -> 'task: write a python function to reverse a string, the number of the length. python code o'
+
+[train-v4] DONE in 901s
+  expert_code              ppl=    20.4   899.9s 2,498,822 chars
+[10:54:36] $ python3 train_v4.py --only expert_chat
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [expert_chat] training: 3660 docs, 2,995,656 chars, d=192, L=3, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=3660 time=953.208s
+[expert_chat] held-out ppl: 120.5 (NLL 4.792) in 953s
+[expert_chat] gen 'USER: how do I stay motivated learning to co' -> 'user: how do i stay motivated learning to code for each of an language to provide some of '
+
+[train-v4] DONE in 954s
+  expert_chat              ppl=   120.5   953.2s 2,995,656 chars
+[11:10:37] $ python3 train_v4.py --only expert_plan
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [expert_plan] training: 7400 docs, 3,749,698 chars, d=160, L=3, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=7400 time=1343.161s
+[expert_plan] held-out ppl: 19.4 (NLL 2.968) in 1343s
+[expert_plan] gen 'Q: Natalia sold clips to 48 of her friends i' -> 'q: natalia sold clips to 48 of her friends in april, then sold half as many in may. how ma'
+
+[train-v4] DONE in 1344s
+  expert_plan              ppl=    19.4  1343.2s 3,749,698 chars
+[11:33:08] $ python3 train_v4.py --only expert_tool-use
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [expert_tool-use] training: 784 docs, 1,300,796 chars, d=160, L=3, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=784 time=350.414s
+[expert_tool-use] held-out ppl: 2.6 (NLL 0.950) in 350s
+[expert_tool-use] gen 'SYSTEM: You are a helpful assistant with acc' -> 'system: you are a helpful assistant with access to functions. < | endoftext | >[{" type":"'
+
+[train-v4] DONE in 351s
+  expert_tool-use          ppl=     2.6   350.4s 1,300,796 chars
+[11:39:07] $ python3 train_v4.py --only expert_it-security
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [expert_it-security] training: 533 docs, 662,432 chars, d=160, L=3, epochs=5 ===
+[qai] Training complete. technique=transformer n_samples=533 time=171.047s
+[expert_it-security] held-out ppl: 187.1 (NLL 5.232) in 171s
+[expert_it-security] gen 'A firewall filters' -> 'a firewall filters that a in. the a( to a).::::" in a): if(" class:: =::{:'
+[expert_it-security] gen 'SQL injection is' -> 'sql injection is the) - end $ - - - - - - - - - - - - - - -. - -} -) - - the) - -'
+
+[train-v4] DONE in 172s
+  expert_it-security       ppl=   187.1   171.1s 662,432 chars
+[11:42:06] all experts trained
+[11:42:06] ppl core: champion=32.18 candidate=58.19 gain=-80.83%
+[11:42:06] ppl expert_code: champion=19.75 candidate=20.45 gain=-3.54%
+[11:42:06] ppl expert_chat: champion=88.88 candidate=120.54 gain=-35.62%
+[11:42:06] ppl expert_plan: champion=50.43 candidate=19.44 gain=61.45%
+[11:42:06] ppl expert_tool-use: champion=5.15 candidate=2.59 gain=49.71%
+[11:42:06] ppl expert_it-security: champion=62.5 candidate=187.14 gain=-199.42%
+[11:42:06] $ python3 -m selfimprove.gate --candidate-dir artifacts/v4-candidate --champion-dir artifacts/v3 --models core,expert_plan --suites gsm8k,mmlu,humaneval --limit-gsm 200 --limit-mmlu 30 --limit-he 20
+
+=== GATE core (cand=artifacts/v4-candidate champ=artifacts/v3) ===
+[gate] core verdict=FAIL
+  [ ] R gsm8k: cand 3.0% vs champ 3.0%; need 5.0% (blocking)
+  [x] R mmlu: cand 13.3% vs champ 13.3%; recorded only (metric invalid at this scale)
+  [x] R humaneval: cand 0.0% vs champ 0.0%; recorded only (metric invalid at this scale)
+  gsm8k: cand=3.0% champ=3.0% (6/200)
+  mmlu: cand=13.3% champ=13.3% (4/30)
+  humaneval: cand=0.0% champ=0.0% (0/20)
+
+=== GATE expert_plan (cand=artifacts/v4-candidate champ=artifacts/v3) ===
+[gate] expert_plan verdict=FAIL
+  [ ] R gsm8k: cand 4.0% vs champ 1.5%; need 5.0% (blocking)
+  [x] R mmlu: cand 13.3% vs champ 16.7%; recorded only (metric invalid at this scale)
+  [x] R humaneval: cand 0.0% vs champ 0.0%; recorded only (metric invalid at this scale)
+  gsm8k: cand=4.0% champ=1.5% (8/200)
+  mmlu: cand=13.3% champ=16.7% (4/30)
+  humaneval: cand=0.0% champ=0.0% (0/20)
+[gate] history -> /home/z/my-project/aegis/artifacts/selfimprove/gate_history.json
+[11:52:19] coherence expert_code: ratio=2.0 sane=False
+[11:52:19] coherence expert_chat: ratio=1.52 sane=True
+[11:52:20] coherence expert_tool-use: ratio=1.41 sane=True
+[11:52:20] coherence expert_it-security: ratio=1.5 sane=True
+[11:52:20] coherence core: ratio=1.39 sane=True
+[11:52:21] coherence expert_plan: ratio=1.81 sane=False
+[11:52:21] verdict core: benchmark=False ppl_gain=-80.83% -> FAIL
+[11:52:21] verdict expert_code: benchmark=False ppl_gain=-3.54% -> FAIL
+[11:52:21] verdict expert_chat: benchmark=False ppl_gain=-35.62% -> PASS
+[11:52:21] verdict expert_plan: benchmark=False ppl_gain=61.45% -> FAIL
+[11:52:21] verdict expert_tool-use: benchmark=False ppl_gain=49.71% -> PASS
+[11:52:21] verdict expert_it-security: benchmark=False ppl_gain=-199.42% -> PASS
+[11:52:21] REJECTED: generation fails the strict gate; v3 stays champion
+[11:52:21] round complete in 7264.2s

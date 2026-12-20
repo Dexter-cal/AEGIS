@@ -1,0 +1,91 @@
+{
+ "ts": "2026-12-15 12:43:16",
+ "candidate": "artifacts/v4-candidate",
+ "champion": "artifacts/v3",
+ "data": "corpus_v4.jsonl (DataBank-cleaned 18,890 docs / 11.9M chars)",
+ "ppl_rows": [
+  {
+   "model": "core",
+   "champion_ppl": 32.18,
+   "candidate_ppl": 58.19,
+   "gain_pct": -80.83
+  },
+  {
+   "model": "expert_code",
+   "champion_ppl": 19.75,
+   "candidate_ppl": 20.45,
+   "gain_pct": -3.54
+  },
+  {
+   "model": "expert_chat",
+   "champion_ppl": 88.88,
+   "candidate_ppl": 120.54,
+   "gain_pct": -35.62
+  },
+  {
+   "model": "expert_plan",
+   "champion_ppl": 50.43,
+   "candidate_ppl": 19.44,
+   "gain_pct": 61.45
+  },
+  {
+   "model": "expert_tool-use",
+   "champion_ppl": 5.15,
+   "candidate_ppl": 2.59,
+   "gain_pct": 49.71
+  },
+  {
+   "model": "expert_it-security",
+   "champion_ppl": 62.5,
+   "candidate_ppl": 187.14,
+   "gain_pct": -199.42
+  }
+ ],
+ "verdicts": [
+  {
+   "model": "core",
+   "benchmark_pass": false,
+   "coherence_pass": true,
+   "ppl_gain_pct": -80.83,
+   "final": false
+  },
+  {
+   "model": "expert_code",
+   "benchmark_pass": false,
+   "coherence_pass": true,
+   "ppl_gain_pct": -3.54,
+   "final": true
+  },
+  {
+   "model": "expert_chat",
+   "benchmark_pass": false,
+   "coherence_pass": false,
+   "ppl_gain_pct": -35.62,
+   "final": false
+  },
+  {
+   "model": "expert_plan",
+   "benchmark_pass": false,
+   "coherence_pass": true,
+   "ppl_gain_pct": 61.45,
+   "final": false
+  },
+  {
+   "model": "expert_tool-use",
+   "benchmark_pass": false,
+   "coherence_pass": true,
+   "ppl_gain_pct": 49.71,
+   "final": true
+  },
+  {
+   "model": "expert_it-security",
+   "benchmark_pass": false,
+   "coherence_pass": true,
+   "ppl_gain_pct": -199.42,
+   "final": true
+  }
+ ],
+ "generation_pass": false,
+ "seconds": 1604.5,
+ "promotion": "REJECTED \u2014 candidate generation stays in shadow"
+}

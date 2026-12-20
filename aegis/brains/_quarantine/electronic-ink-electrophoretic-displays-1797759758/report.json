@@ -1,0 +1,57 @@
+{
+ "topic": "electronic ink (electrophoretic displays)",
+ "slug": "electronic-ink-electrophoretic-displays",
+ "ts": "2026-12-20 09:42:38",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": []
+ },
+ "extract": {
+  "kept": 310,
+  "dropped_duplicate": 11,
+  "dropped_short": 111
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 310,
+  "avg_doc_chars": 164.0
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 248,
+  "heldout_sents": 62,
+  "quiz_items": 14
+ },
+ "persistence": "FAILED after 3/3 attempts in 28.8s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "task error: AttributeError: 'NoneType' object has no attribute 'eval'",
+   "seconds": 5.544
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "task error: AttributeError: 'NoneType' object has no attribute 'eval'",
+   "seconds": 7.87
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": false,
+   "detail": "task error: AttributeError: 'NoneType' object has no attribute 'eval'",
+   "seconds": 15.403
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 32.4,
+ "merged": false
+}

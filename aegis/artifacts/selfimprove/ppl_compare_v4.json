@@ -1,0 +1,38 @@
+[
+ {
+  "model": "core",
+  "champion_ppl": 32.18,
+  "candidate_ppl": 58.19,
+  "gain_pct": -80.83
+ },
+ {
+  "model": "expert_code",
+  "champion_ppl": 19.75,
+  "candidate_ppl": 20.45,
+  "gain_pct": -3.54
+ },
+ {
+  "model": "expert_chat",
+  "champion_ppl": 88.88,
+  "candidate_ppl": 120.54,
+  "gain_pct": -35.62
+ },
+ {
+  "model": "expert_plan",
+  "champion_ppl": 50.43,
+  "candidate_ppl": 19.44,
+  "gain_pct": 61.45
+ },
+ {
+  "model": "expert_tool-use",
+  "champion_ppl": 5.15,
+  "candidate_ppl": 2.59,
+  "gain_pct": 49.71
+ },
+ {
+  "model": "expert_it-security",
+  "champion_ppl": 62.5,
+  "candidate_ppl": 187.14,
+  "gain_pct": -199.42
+ }
+]

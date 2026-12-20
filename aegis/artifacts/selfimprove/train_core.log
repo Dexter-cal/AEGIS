@@ -1,0 +1,12 @@
+[train-v4] corpus v4: 18890 docs, 11,915,350 chars
+[train-v4] shared tokenizer vocab: 16004
+
+=== [core] training: 17788 docs, 11,207,771 chars, d=192, L=3, epochs=2 ===
+[qai] Training complete. technique=transformer n_samples=17788 time=2033.029s
+[core] held-out ppl: 82.5 (NLL 4.413) in 2033s
+[core] gen 'sql injection is' -> 'sql injection is a function and from with the input. the input and the given the data. the'
+[core] gen 'Q: Natalia sold clips to 48 of her friends i' -> 'q: natalia sold clips to 48 of her friends in april and sold half as many in may. how many'
+[core] gen 'Instruction: write a function that adds two ' -> 'instruction: write a function that adds two numbers to returns a list. python solution: de'
+
+[train-v4] DONE in 2035s
+  core                     ppl=    82.5  2033.2s 11,207,771 chars

@@ -1,0 +1,23 @@
+{
+  "model": "expert_tool-use",
+  "config": {
+    "d_model": 96,
+    "n_heads": 4,
+    "n_layers": 2,
+    "max_seq_len": 128,
+    "epochs": 3,
+    "lr": 0.0003,
+    "dropout": 0.1
+  },
+  "tokenizer": "WordTokenizer(min_freq=2, max_vocab=16000) shared-v4",
+  "vocab_size": 16004,
+  "docs": 784,
+  "chars": 1300796,
+  "train_seconds": 140.9,
+  "heldout_perplexity": 33.74,
+  "heldout_avg_nll": 3.5186,
+  "generations": {
+    "SYSTEM: You are a helpful assistant with access to functions": "system: you are a helpful assistant with access to functions. the data\" a,\"}}\" type\" for the\",\" name\" <\"{\" arguments i,\"\" description tool_call\""
+  },
+  "framework": "QAI 1.8.30"
+}
