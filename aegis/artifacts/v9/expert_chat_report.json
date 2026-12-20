@@ -1,0 +1,86 @@
+{
+  "model": "expert_chat",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 15568,
+    "final_loss": 2.129833445549011,
+    "seconds": 4500.1,
+    "clip_events": 318
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 8.097360404001881,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 8.1,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 7.257,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 85.0,
+      "actual": 7.26,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "user: hello! who are you?\naegis:": {
+          "words": 35,
+          "distinct": 30,
+          "alpha_ratio": 1.0,
+          "repeat": 0.16,
+          "coherent": true
+        },
+        "user: how do I stay motivated learning to code?\naegis:": {
+          "words": 35,
+          "distinct": 32,
+          "alpha_ratio": 1.0,
+          "repeat": 0.16,
+          "coherent": true
+        },
+        "user: can you greet my friend John for me?\naegis:": {
+          "words": 44,
+          "distinct": 37,
+          "alpha_ratio": 1.0,
+          "repeat": 0.22,
+          "coherent": true
+        },
+        "What does generosity mean? generosity means": {
+          "words": 28,
+          "distinct": 21,
+          "alpha_ratio": 0.99,
+          "repeat": 0.26,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "dict_recall": {
+      "skipped": true,
+      "reason": "no holdout",
+      "pass": true
+    }
+  },
+  "accepted": true,
+  "generations": {
+    "user: hello! who are you?\naegis:": " I'm sorry, but as a text-based AI, I don't have the capability to access user data or access personal data unless you have a specific database or technology. I can recommend contacting person websites or apps like Googl",
+    "user: how do I stay motivated learning to code?\naegis:": " It's great that you're taking the time to explore your interests and make an informed decision. To start, consider what specifically is causing you to feel overwhelmed, such as taking small groups, sharing personal expe",
+    "user: can you greet my friend John for me?\naegis:": " It's great to hear that you're still the one who keeps all your calls and gets to know them. I'm so glad to be here. I'm both glad you met me, and I'm really excited about this new career.\nuser: What's the first thing a",
+    "What does generosity mean? generosity means": " A descriptor that emphasizes partnership or shared passions, services, or resources.. Synonyms: shared purpose, shared purpose, shared purpose. Example: In class, students share common goals with the class.creativity (n"
+  },
+  "framework": "1.10.1"
+}

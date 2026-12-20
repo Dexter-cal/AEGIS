@@ -1,0 +1,415 @@
+{
+  "models": {
+    "core": {
+      "model": "core",
+      "params": 70182400,
+      "config": {
+        "d_model": 640,
+        "n_layers": 10,
+        "n_heads": 10,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 21338,
+        "final_loss": 1.826774240732193,
+        "seconds": 13680.4,
+        "clip_events": 350
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 5.388958044840984,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 5.79,
+            "coherent": false
+          },
+          {
+            "inc": 1,
+            "ppl": 5.39,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 5.218,
+      "variant": "soup",
+      "gates": {
+        "ppl": {
+          "target": 80.0,
+          "actual": 5.22,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "user: hi, can you help me plan my week?\naegis:": {
+              "words": 40,
+              "distinct": 33,
+              "alpha_ratio": 1.0,
+              "repeat": 0.15,
+              "coherent": true
+            },
+            "Q: what is sql injection and how do I prevent it?\nA:": {
+              "words": 40,
+              "distinct": 31,
+              "alpha_ratio": 1.0,
+              "repeat": 0.29,
+              "coherent": true
+            },
+            "What does gravity mean? gravity means": {
+              "words": 35,
+              "distinct": 21,
+              "alpha_ratio": 1.0,
+              "repeat": 0.33,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "gsm8k_holdout16": {
+          "target": ">0 informational for core",
+          "actual": -1.0,
+          "pass": false
+        },
+        "dict_recall": {
+          "skipped": true,
+          "reason": "no holdout",
+          "pass": true
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "user: hi, can you help me plan my week?\naegis:": " Absolutely, I'd be happy to help you plan your week. The weather in California is mild and pleasant, but you can expect to see some of the most popular attractions along the way.\n\nLet's start with the weather. The follo",
+        "Q: what is sql injection and how do I prevent it?\nA:": "\naegis: sql injection is a type of error that can occur when two or more objects or data members are not properly declared within the same class. It can occur when the same object already exists and is not properly decla",
+        "What does gravity mean? gravity means": " The physical or mechanical nature of a system or system, such as its vs. its potential or its limitations, as well as its potential for energy transfer or reputational expansion in a system or system.. Synonyms: energy,"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_chat": {
+      "model": "expert_chat",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 15568,
+        "final_loss": 2.129833445549011,
+        "seconds": 4500.1,
+        "clip_events": 318
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 8.097360404001881,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 8.1,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 7.257,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 85.0,
+          "actual": 7.26,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "user: hello! who are you?\naegis:": {
+              "words": 35,
+              "distinct": 30,
+              "alpha_ratio": 1.0,
+              "repeat": 0.16,
+              "coherent": true
+            },
+            "user: how do I stay motivated learning to code?\naegis:": {
+              "words": 35,
+              "distinct": 32,
+              "alpha_ratio": 1.0,
+              "repeat": 0.16,
+              "coherent": true
+            },
+            "user: can you greet my friend John for me?\naegis:": {
+              "words": 44,
+              "distinct": 37,
+              "alpha_ratio": 1.0,
+              "repeat": 0.22,
+              "coherent": true
+            },
+            "What does generosity mean? generosity means": {
+              "words": 28,
+              "distinct": 21,
+              "alpha_ratio": 0.99,
+              "repeat": 0.26,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "dict_recall": {
+          "skipped": true,
+          "reason": "no holdout",
+          "pass": true
+        }
+      },
+      "accepted": true,
+      "generations": {
+        "user: hello! who are you?\naegis:": " I'm sorry, but as a text-based AI, I don't have the capability to access user data or access personal data unless you have a specific database or technology. I can recommend contacting person websites or apps like Googl",
+        "user: how do I stay motivated learning to code?\naegis:": " It's great that you're taking the time to explore your interests and make an informed decision. To start, consider what specifically is causing you to feel overwhelmed, such as taking small groups, sharing personal expe",
+        "user: can you greet my friend John for me?\naegis:": " It's great to hear that you're still the one who keeps all your calls and gets to know them. I'm so glad to be here. I'm both glad you met me, and I'm really excited about this new career.\nuser: What's the first thing a",
+        "What does generosity mean? generosity means": " A descriptor that emphasizes partnership or shared passions, services, or resources.. Synonyms: shared purpose, shared purpose, shared purpose. Example: In class, students share common goals with the class.creativity (n"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_it-security": {
+      "model": "expert_it-security",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 15595,
+        "final_loss": 2.1199424028396607,
+        "seconds": 4500.3,
+        "clip_events": 313
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 1.1382760301935515,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 1.14,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 1.106,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 110.0,
+          "actual": 1.11,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Q: how does a firewall filter traffic?\nA:": {
+              "words": 6,
+              "distinct": 2,
+              "alpha_ratio": 0.67,
+              "repeat": 0.59,
+              "coherent": false
+            }
+          },
+          "pass": false
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "Q: how does a firewall filter traffic?\nA:": "\na) C: D: C: C: C: C: C: C: D: HOF5: HOF5: HOF5: HOF5: HMDFK-C3F3A5: HOF5A5/"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_plan": {
+      "model": "expert_plan",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 15574,
+        "final_loss": 2.2491815340518952,
+        "seconds": 4500.1,
+        "clip_events": 310
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 5.405986012688812,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 4.88,
+            "coherent": false
+          },
+          {
+            "inc": 1,
+            "ppl": 5.41,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 4.102,
+      "variant": "sft",
+      "gates": {
+        "ppl": {
+          "target": 90.0,
+          "actual": 4.1,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Q: Natalia sold clips to 48 of her friends in April, then so": {
+              "words": 18,
+              "distinct": 9,
+              "alpha_ratio": 0.84,
+              "repeat": 0.4,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "gsm8k_holdout16": {
+          "target": ">0",
+          "actual": -1.0,
+          "pass": false
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": " owe N glue\nB: owe N lays\nC:iiasing 10% of Nitates\nD:iiasing 15% of N focal\na:iiasing 18% of N2014\nb:iiasing 5% of N bent\nc:iiasing 2% of Nnone\n"
+      },
+      "framework": "1.10.1"
+    },
+    "expert_code": {
+      "model": "expert_code",
+      "params": 23221248,
+      "config": {
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "block": 512,
+        "batch": 24,
+        "vocab": 32768,
+        "tokenizer": "bpe_fast 32k"
+      },
+      "phase_a": {
+        "steps": 15582,
+        "final_loss": 2.222546285390854,
+        "seconds": 4500.1,
+        "clip_events": 291
+      },
+      "auto_train": {
+        "met": true,
+        "ppl": 9.530825098641632,
+        "history": [
+          {
+            "inc": 0,
+            "ppl": 8.36,
+            "coherent": false
+          },
+          {
+            "inc": 1,
+            "ppl": 9.53,
+            "coherent": true
+          }
+        ]
+      },
+      "heldout_ppl_final": 9.531,
+      "variant": "pretrain+auto",
+      "gates": {
+        "ppl": {
+          "target": 90.0,
+          "actual": 9.53,
+          "pass": true
+        },
+        "coherence": {
+          "target": "all probes coherent",
+          "actual": {
+            "Task: write a python function that reverses a string\nSolutio": {
+              "words": 30,
+              "distinct": 22,
+              "alpha_ratio": 0.96,
+              "repeat": 0.3,
+              "coherent": true
+            }
+          },
+          "pass": true
+        },
+        "code_gate": {
+          "target": ">=0.4",
+          "actual": 0.0,
+          "pass": false,
+          "detail": {
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "accepted": false,
+      "generations": {
+        "Task: write a python function that reverses a string\nSolutio": "\n1. Apply a method\n2. Remove the first character (`\\n`) from the string.\n\n3. Split the string into a list of characters by splitting the string into a space.\n\n4. Return an empty list as a list.\n\nHere is"
+      },
+      "framework": "1.10.1"
+    }
+  },
+  "stage1": {
+    "audits": [
+      {
+        "source": "chat",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 3
+      },
+      {
+        "source": "dictionary",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 0
+      },
+      {
+        "source": "code",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 5
+      },
+      {
+        "source": "plan",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 19
+      },
+      {
+        "source": "it-security",
+        "n_sample": 400,
+        "quality": "audit skipped: ImportError",
+        "pii_hits_sample80": 48
+      }
+    ]
+  },
+  "tokens_packed": {
+    "chat": 238189568,
+    "dictionary": 9932800,
+    "code": 59805696,
+    "plan": 44685312,
+    "it-security": 29924864
+  },
+  "dict_holdout_n": 0,
+  "total_seconds": 36869.7
+}

@@ -246,6 +246,28 @@ class AEGISMoE:
             return out[len(pl):].strip()
         return out
 
+    # -------------------------------------------------------------- v9 bridge
+    def _v9_chat(self, prompt: str, max_new_tokens: int,
+                 temperature: float) -> str | None:
+        """Accepted v9 chat expert, kernel-exact protocol (BPE 32k, temp 0.75).
+        Returns None when the bridge is unavailable OR the draft fails the
+        runtime fluency / router gates — the MoE then keeps its verifier
+        winner. Never raises: a broken bridge must not brick the brain."""
+        try:
+            from v9_bridge import available, chat_gate, fluent, generate
+            if not available():
+                return None
+            draft = generate(prompt, max_new_tokens=max(60, max_new_tokens))
+            gated = chat_gate(draft)
+            if gated is None or not fluent(gated):
+                self._log("v9_bridge", "draft rejected by chat/fluency gate — "
+                          "falling back to verifier winner")
+                return None
+            return gated.strip()
+        except Exception as e:
+            self._log("v9_bridge", f"error: {str(e)[:80]} — bridge skipped")
+            return None
+
     # -------------------------------------------------------------- routing
     def route(self, query: str) -> dict:
         r = self.router.route(query)
@@ -336,6 +358,23 @@ class AEGISMoE:
         self._log("verifier", f"scores={ {k: (round(v,3) if v != float('inf') else 'inf') for k, v in ranked} }, "
                               f"winner={winner}")
         answer = candidates.get(winner, core_out)
+        # ------------------------------------------------------------- v9
+        # V9 CHAT-FIRST POLICY: the accepted v9 chat expert (Kaggle round:
+        # ppl 7.26, all gates pass, trained on 238M chat + 9.9M dictionary
+        # tokens with its own 32k BPE tokenizer) outranks the v3-era brain on
+        # conversational traffic. The verifier above cannot compare it fairly
+        # (different tokenizer => incomparable NLL scales), so when the ROUTER
+        # says chat, the v9 draft wins by default — but ONLY after passing
+        # the runtime fluency + router gates; a failing draft falls back to
+        # the verifier winner ("no mercy" gates, no silent downgrades).
+        if top_dom == "chat" or r["probs"].get("chat", 0.0) >= 0.30:
+            v9_answer = self._v9_chat(prompt, max_new_tokens, temp)
+            if v9_answer is not None:
+                answer = v9_answer
+                winner = "v9_chat"
+                candidates["v9_chat"] = v9_answer
+                self._log("v9_bridge", "chat-first policy engaged — "
+                          "params 23.2M ppl 7.26 (gates PASS)")
         # domain-format bleed guard: only tool-use answers may contain
         # tool-call markup; every other winner gets sanitized
         wdom = NAME_TO_DOMAIN.get(winner)
@@ -344,8 +383,16 @@ class AEGISMoE:
         # PROVE stage (ConsciousLoop): math queries get their reasoning
         # executed in the sandbox; the connection engine first tries
         # "this is similar to this — can it work? let me prove".
-        if self._looks_like_math(prompt):
-            answer = self._prove_stage(prompt, answer, winner)
+        if (self._looks_like_math(prompt)
+                or self._ARITH_RE.search(prompt.strip().rstrip("?.! "))):
+            direct = self._direct_math(prompt)
+            if direct is not None:
+                # plain arithmetic never goes through a language draft:
+                # the sandbox computes it and the answer IS the proof.
+                answer, winner = direct
+                candidates["sandbox-math"] = answer
+            else:
+                answer = self._prove_stage(prompt, answer, winner)
         return {
             "query": query,
             "answer": answer,
@@ -361,6 +408,59 @@ class AEGISMoE:
         p = prompt.strip().lower()
         return (p.startswith("q:") or "answer: <number>" in p
                 or "how many" in p[:120] or "how much" in p[:120])
+
+    _ARITH_RE = re.compile(
+        r"(-?\d+(?:\.\d+)?)\s*"
+        r"(\+|-|x|\*|/|plus|minus|times|multiplied\s+by|divided\s+by|over)\s*"
+        r"(-?\d+(?:\.\d+)?)\s*(?:=|\?)?\s*$", re.I)
+    _OP_SYM = {"plus": "+", "minus": "-", "times": "*", "x": "*",
+               "multiplied by": "*", "divided by": "/", "over": "/"}
+
+    def try_sandbox_math(self, prompt: str) -> str | None:
+        """Public gate: plain-arithmetic questions NEVER depend on the router
+        or on any language draft. The sandbox computes; the answer IS the
+        proof. Returns the verified answer string, or None when the prompt is
+        not simple arithmetic (word problems keep the PROVE/connection path)."""
+        try:
+            from calc_prove import _fmt, safe_eval
+        except Exception:
+            return None
+        p = prompt.strip().rstrip("?").strip()
+        m = self._ARITH_RE.search(p)
+        if not m:
+            return None
+        # reject when the text around the match is long prose (word problems
+        # belong to the PROVE/connection path, not the direct evaluator)
+        if len(p[:m.start()].strip()) > 40:
+            return None
+        a, op, b = m.group(1), m.group(2).strip().lower(), m.group(3)
+        sym = self._OP_SYM.get(op, op if op in "+-*/" else None)
+        if sym is None:
+            return None
+        expr = f"{a} {sym} {b}" if sym != "/" else f"({a}) / ({b})"
+        try:
+            val = safe_eval(expr)
+        except Exception:
+            return None
+        if val is None:
+            return None
+        self.prove_last = {"connection": None, "proof": {
+            "n_steps": 1, "correct": 1, "fixed": 0, "propagated": 0,
+            "details": [{"expr": expr, "computed": val, "status": "proven"}],
+            "source": "direct-arithmetic"}}
+        self._log("sandbox-math", f"{expr} = {_fmt(val)} — computed in "
+                  "sandbox, zero model draft")
+        return (f"{a.strip()} {sym} {b.strip()} = {_fmt(val)} "
+                f"(computed in my sandbox — verified, not guessed)")
+
+    def _direct_math(self, prompt: str) -> tuple | None:
+        """generate()-internal wrapper: (answer, winner) for the arithmetic
+        fast path, or None to keep the normal draft/verify pipeline."""
+        ans = self.try_sandbox_math(prompt)
+        if ans is None:
+            return None
+        return (ans, "sandbox-math")
+
 
     def _math_engine(self):
         if self._math_analogy is None:

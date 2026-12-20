@@ -47,7 +47,7 @@ from selfprompt import (ConnectionEngine, IDENTITY, InsightLedger,
                         SelfPromptEngine, ensure_identity_corpus,
                         identity_answer, is_identity_question)
 
-VERSION = "2.7.0"
+VERSION = "2.8.0"
 V2_ARTIFACTS = os.path.join(AEGIS_DIR, "artifacts", "v2")
 LIBRARY_PATH = os.path.join(V2_ARTIFACTS, "snippet_library.json")
 
@@ -188,6 +188,18 @@ class AEGIS2:
         defs_ans = self._definition_check(question)
         if defs_ans:
             return defs_ans
+        # arithmetic never depends on the router: plain "17 plus 25"-style
+        # questions are computed in the sandbox, verbatim, before any
+        # routing/generation can touch them (v2.8.0)
+        math_ans = self.moe.try_sandbox_math(question)
+        if math_ans:
+            self.thoughts.think(
+                "Is this arithmetic I can just compute?",
+                "yes — plain arithmetic detected; sandbox evaluated it, "
+                "no language draft involved",
+                "deterministic answer, zero guess risk")
+            return self._finish(math_ans, question, winner="sandbox-math",
+                                confidence=1.0)
         r = self.moe.route(question)
         dom = r["top_domain"]
         self._log("router", question[:120], f"domain={dom} ({r['top_confidence']})")

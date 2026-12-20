@@ -1,0 +1,65 @@
+{
+  "block": 512,
+  "pools": {
+    "chat": {
+      "train_blocks": 465214,
+      "tokens": 238189568
+    },
+    "dictionary": {
+      "train_blocks": 19400,
+      "tokens": 9932800
+    },
+    "code": {
+      "train_blocks": 116808,
+      "tokens": 59805696
+    },
+    "plan": {
+      "train_blocks": 87276,
+      "tokens": 44685312
+    },
+    "it-security": {
+      "train_blocks": 58447,
+      "tokens": 29924864
+    }
+  },
+  "audits": [
+    {
+      "source": "chat",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 3
+    },
+    {
+      "source": "dictionary",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 0
+    },
+    {
+      "source": "code",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 5
+    },
+    {
+      "source": "plan",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 19
+    },
+    {
+      "source": "it-security",
+      "n_sample": 400,
+      "quality": "audit skipped: ImportError",
+      "pii_hits_sample80": 48
+    }
+  ],
+  "targets": {
+    "chat": 240000000,
+    "dictionary": 10000000,
+    "code": 60000000,
+    "plan": 45000000,
+    "it-security": 30000000
+  },
+  "dict_holdout_n": 0
+}

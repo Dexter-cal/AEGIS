@@ -1,0 +1,70 @@
+{
+  "model": "expert_code",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 15582,
+    "final_loss": 2.222546285390854,
+    "seconds": 4500.1,
+    "clip_events": 291
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 9.530825098641632,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 8.36,
+        "coherent": false
+      },
+      {
+        "inc": 1,
+        "ppl": 9.53,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 9.531,
+  "variant": "pretrain+auto",
+  "gates": {
+    "ppl": {
+      "target": 90.0,
+      "actual": 9.53,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Task: write a python function that reverses a string\nSolutio": {
+          "words": 30,
+          "distinct": 22,
+          "alpha_ratio": 0.96,
+          "repeat": 0.3,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "code_gate": {
+      "target": ">=0.4",
+      "actual": 0.0,
+      "pass": false,
+      "detail": {
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "Task: write a python function that reverses a string\nSolutio": "\n1. Apply a method\n2. Remove the first character (`\\n`) from the string.\n\n3. Split the string into a list of characters by splitting the string into a space.\n\n4. Return an empty list as a list.\n\nHere is"
+  },
+  "framework": "1.10.1"
+}

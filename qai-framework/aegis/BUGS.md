@@ -143,3 +143,35 @@ round-trip + the REAL v8 run-2 core (23,221,248 params, saved on Kaggle T4)
 loading on CPU. PASS.
 
 **Discovered:** 2026-12-19, wiring the accepted v8 core for the fluency A/B probe.
+
+## BUG-018 — `qai.data.quality_report` is not importable (module-level function never existed)
+
+**Where:** `qai/data/__init__.py` module surface; callers:
+`train_v8_kernel.py:audit_with_qai()` and every training kernel since v8.
+
+**Symptom:** `from qai.data import quality_report` raised ImportError.
+Every per-source data audit in the v8 and v9 kernels degraded to
+`"quality": "audit skipped: ImportError"` (see v9 `pack_manifest.json`
+audits) — 382.5M tokens trained with ZERO quality audits while the
+manifest stayed green because PII scans (a separate, existing function)
+still ran.
+
+**Root cause:** docs + kernels use a module-level function API; only the
+`DataDataset.quality_report()` METHOD ever existed.
+
+**Fix applied:** module-level `quality_report(data)` exported from
+`qai.data`, accepting a DataDataset (delegates), a list of text documents
+(text-aware completeness/uniqueness + n_docs/avg_doc_chars), a DataFrame
+or ndarray (same cell math as the method). Unsupported input raises
+TypeError instead of guessing.
+
+**Regression tests:** `tests/test_bug018_quality_report.py` — kernel-exact
+import, text math (empty/dup docs), Dataset delegation, ndarray, explicit
+TypeError. PASS.
+
+**Discovered:** 2026-12-20, auditing the v9 pack manifest
+(`"audit skipped: ImportError"` on all 5 streams).
+
+**Lesson:** an audit helper that fails import produces a green manifest
+with no audit inside — kernels must treat `audit skipped` as a HARD
+failure, not a note.

@@ -1,0 +1,67 @@
+{
+  "model": "expert_plan",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 15574,
+    "final_loss": 2.2491815340518952,
+    "seconds": 4500.1,
+    "clip_events": 310
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 5.405986012688812,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 4.88,
+        "coherent": false
+      },
+      {
+        "inc": 1,
+        "ppl": 5.41,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 4.102,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 90.0,
+      "actual": 4.1,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Q: Natalia sold clips to 48 of her friends in April, then so": {
+          "words": 18,
+          "distinct": 9,
+          "alpha_ratio": 0.84,
+          "repeat": 0.4,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "gsm8k_holdout16": {
+      "target": ">0",
+      "actual": -1.0,
+      "pass": false
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "Q: Natalia sold clips to 48 of her friends in April, then so": " owe N glue\nB: owe N lays\nC:iiasing 10% of Nitates\nD:iiasing 15% of N focal\na:iiasing 18% of N2014\nb:iiasing 5% of N bent\nc:iiasing 2% of Nnone\n"
+  },
+  "framework": "1.10.1"
+}

@@ -1,0 +1,88 @@
+{
+  "model": "core",
+  "params": 70182400,
+  "config": {
+    "d_model": 640,
+    "n_layers": 10,
+    "n_heads": 10,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 21338,
+    "final_loss": 1.826774240732193,
+    "seconds": 13680.4,
+    "clip_events": 350
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 5.388958044840984,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 5.79,
+        "coherent": false
+      },
+      {
+        "inc": 1,
+        "ppl": 5.39,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 5.218,
+  "variant": "soup",
+  "gates": {
+    "ppl": {
+      "target": 80.0,
+      "actual": 5.22,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "user: hi, can you help me plan my week?\naegis:": {
+          "words": 40,
+          "distinct": 33,
+          "alpha_ratio": 1.0,
+          "repeat": 0.15,
+          "coherent": true
+        },
+        "Q: what is sql injection and how do I prevent it?\nA:": {
+          "words": 40,
+          "distinct": 31,
+          "alpha_ratio": 1.0,
+          "repeat": 0.29,
+          "coherent": true
+        },
+        "What does gravity mean? gravity means": {
+          "words": 35,
+          "distinct": 21,
+          "alpha_ratio": 1.0,
+          "repeat": 0.33,
+          "coherent": true
+        }
+      },
+      "pass": true
+    },
+    "gsm8k_holdout16": {
+      "target": ">0 informational for core",
+      "actual": -1.0,
+      "pass": false
+    },
+    "dict_recall": {
+      "skipped": true,
+      "reason": "no holdout",
+      "pass": true
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "user: hi, can you help me plan my week?\naegis:": " Absolutely, I'd be happy to help you plan your week. The weather in California is mild and pleasant, but you can expect to see some of the most popular attractions along the way.\n\nLet's start with the weather. The follo",
+    "Q: what is sql injection and how do I prevent it?\nA:": "\naegis: sql injection is a type of error that can occur when two or more objects or data members are not properly declared within the same class. It can occur when the same object already exists and is not properly decla",
+    "What does gravity mean? gravity means": " The physical or mechanical nature of a system or system, such as its vs. its potential or its limitations, as well as its potential for energy transfer or reputational expansion in a system or system.. Synonyms: energy,"
+  },
+  "framework": "1.10.1"
+}

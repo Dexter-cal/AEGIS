@@ -1,0 +1,57 @@
+{
+  "model": "expert_it-security",
+  "params": 23221248,
+  "config": {
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "block": 512,
+    "batch": 24,
+    "vocab": 32768,
+    "tokenizer": "bpe_fast 32k"
+  },
+  "phase_a": {
+    "steps": 15595,
+    "final_loss": 2.1199424028396607,
+    "seconds": 4500.3,
+    "clip_events": 313
+  },
+  "auto_train": {
+    "met": true,
+    "ppl": 1.1382760301935515,
+    "history": [
+      {
+        "inc": 0,
+        "ppl": 1.14,
+        "coherent": true
+      }
+    ]
+  },
+  "heldout_ppl_final": 1.106,
+  "variant": "sft",
+  "gates": {
+    "ppl": {
+      "target": 110.0,
+      "actual": 1.11,
+      "pass": true
+    },
+    "coherence": {
+      "target": "all probes coherent",
+      "actual": {
+        "Q: how does a firewall filter traffic?\nA:": {
+          "words": 6,
+          "distinct": 2,
+          "alpha_ratio": 0.67,
+          "repeat": 0.59,
+          "coherent": false
+        }
+      },
+      "pass": false
+    }
+  },
+  "accepted": false,
+  "generations": {
+    "Q: how does a firewall filter traffic?\nA:": "\na) C: D: C: C: C: C: C: C: D: HOF5: HOF5: HOF5: HOF5: HMDFK-C3F3A5: HOF5A5/"
+  },
+  "framework": "1.10.1"
+}

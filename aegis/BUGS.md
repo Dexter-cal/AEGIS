@@ -282,3 +282,38 @@ unconditionally. POSIX forbids signal handlers in non-main threads.
 **Lesson:** deadline enforcement is a thread-dependent capability; any
 helper that arms signals must degrade, not crash, when the capability is
 missing.
+
+## BUG-018 (framework, CRITICAL for data quality, FIXED 2026-12-20) — `qai.data.quality_report` doesn't exist as importable function
+
+**Where:** `qai/data/__init__.py` (module surface), used by
+`aegis/train_v8_kernel.py:audit_with_qai()` and every kernel since.
+
+**Symptom:** `from qai.data import quality_report` raised ImportError.
+Every per-source data audit in the v8 and v9 kernels degraded to
+`"quality": "audit skipped: ImportError"` (see v9 `pack_manifest.json`
+audits array) — **382.5M tokens were packed and trained on with ZERO
+quality audits**, while the manifest looked healthy because PII scans
+(a different function that DOES exist) still ran.
+
+**Why it matters:** the whole point of QAI's data-tool layer is "clean
+and test data before training". A documented data tool that cannot be
+imported turns the audit stage into a silent no-op — training data
+quality regressions become invisible.
+
+**Root cause:** the docs (and the kernels) use a module-level function
+API; the framework only ever had a `DataDataset.quality_report()` METHOD.
+
+**Fix applied:**
+1. Module-level `quality_report(data)` exported from `qai.data`,
+   accepting exactly what the trainers pass: a DataDataset (delegates),
+   a list of text documents (text-aware completeness/uniqueness +
+   n_docs/avg_doc_chars), a DataFrame or ndarray (same cell math as the
+   method). Unsupported input raises TypeError instead of silently
+   returning something.
+2. Regression test `tests/test_bug016_quality_report.py`: kernel-exact
+   import, text scoring (empty-doc/dup-doc math), Dataset delegation,
+   ndarray, and explicit TypeError on garbage.
+
+**Lesson:** an audit helper that fails import is worse than no audit
+helper — it produces a green manifest with no audit inside. Kernels
+should treat `audit skipped` as a HARD failure, not a note.
