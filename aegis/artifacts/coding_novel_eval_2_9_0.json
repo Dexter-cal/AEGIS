@@ -1,0 +1,188 @@
+{
+ "ts": "2026-12-20 10:01:23",
+ "version": "2.9.0",
+ "coding": [
+  {
+   "task": "zigzag_sum",
+   "tests": [
+    "zigzag_sum([1, 2, 3]) == 2",
+    "zigzag_sum([5, 5, 5, 5]) == 0",
+    "zigzag_sum([7]) == 7"
+   ],
+   "single_shot": {
+    "passed": false,
+    "winner": "expert_code",
+    "answer_head": "write a python function `( nums) ` that takes a list of numbers and adds and them: nums[ 0] - nums[ 1] + nums[ 2] - nums[ 3]... append( nums) return p"
+   },
+   "persistent": {
+    "passed": false,
+    "attempts": 6,
+    "budget": 6,
+    "history": [
+     {
+      "n": 1,
+      "strategy": "expert_cold",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 2,
+      "strategy": "expert_warm",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 3,
+      "strategy": "core_cold",
+      "passed": false,
+      "detail": "SyntaxError: unmatched ')' (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `( "
+     },
+     {
+      "n": 4,
+      "strategy": "core_warm",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 5,
+      "strategy": "guided",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 6,
+      "strategy": "guided_warm",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     }
+    ],
+    "answer_head": "write a python function `( nums) ` that takes a list of numbers and adds and them: nums[ 0] - nums[ 1] + nums[ 2] - nums[ 3]... # previous attempts fa"
+   },
+   "seconds": 6.7
+  },
+  {
+   "task": "monogram",
+   "tests": [
+    "monogram('ada mae lovelace') == 'A.M.L.'",
+    "monogram('grace hopper') == 'G.H.'"
+   ],
+   "single_shot": {
+    "passed": false,
+    "winner": "expert_code",
+    "answer_head": "write a python function `( name) ` that takes a full name string and returns the joined by dots with a trailing dot, uppercase:' ada' - >' a. m. l.', "
+   },
+   "persistent": {
+    "passed": false,
+    "attempts": 6,
+    "budget": 6,
+    "history": [
+     {
+      "n": 1,
+      "strategy": "expert_cold",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 2,
+      "strategy": "expert_warm",
+      "passed": false,
+      "detail": "SyntaxError: unmatched '}' (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `( "
+     },
+     {
+      "n": 3,
+      "strategy": "core_cold",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 4,
+      "strategy": "core_warm",
+      "passed": false,
+      "detail": "SyntaxError: unmatched ']' (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `( "
+     },
+     {
+      "n": 5,
+      "strategy": "guided",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 6,
+      "strategy": "guided_warm",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     }
+    ],
+    "answer_head": "write a python function `( name) ` that takes a full name string and returns the joined by dots with a trailing dot, uppercase:' ada' - >' a. m. l.' #"
+   },
+   "seconds": 6.5
+  },
+  {
+   "task": "parse_pairs",
+   "tests": [
+    "parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}",
+    "parse_pairs('x=hi') == {'x': 'hi'}"
+   ],
+   "single_shot": {
+    "passed": false,
+    "winner": "expert_code",
+    "answer_head": "write a python function `( s) ` that a - separated string of key = value pairs into a dict of strings:' a = 1; b = 2' - >{' a':' 1',' b':' 2'};} pytho"
+   },
+   "persistent": {
+    "passed": false,
+    "attempts": 6,
+    "budget": 6,
+    "history": [
+     {
+      "n": 1,
+      "strategy": "expert_cold",
+      "passed": false,
+      "detail": "SyntaxError: unmatched '}' (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `( "
+     },
+     {
+      "n": 2,
+      "strategy": "expert_warm",
+      "passed": false,
+      "detail": "SyntaxError: unmatched ')' (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `( "
+     },
+     {
+      "n": 3,
+      "strategy": "core_cold",
+      "passed": false,
+      "detail": "SyntaxError: unterminated string literal (detected at line 1) (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", lin"
+     },
+     {
+      "n": 4,
+      "strategy": "core_warm",
+      "passed": false,
+      "detail": "SyntaxError: unmatched '}' (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `( "
+     },
+     {
+      "n": 5,
+      "strategy": "guided",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     },
+     {
+      "n": 6,
+      "strategy": "guided_warm",
+      "passed": false,
+      "detail": "SyntaxError: invalid syntax (<sandbox>, line 1)\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"<sandbox>\", line 1\n    write a python function `("
+     }
+    ],
+    "answer_head": "write a python function `( s) ` that a - separated string of key = value pairs into a dict of strings:' a = 1; b = 2' - >{' a':' 1',' b':' 2'} # previ"
+   },
+   "seconds": 6.7
+  }
+ ],
+ "novel_probes": [
+  {
+   "q": "A wugkit is a device that counts wugs. If I have three wugkits and each holds four wugs, how many wugs do I have?",
+   "a": "She also has three hats with four stripes each, six hats with no stripes, and another two hats with 5 stripes each. Reasoning step by step: Four hats, each with three stripes, is 4*3=12 stripes. Three hats with four stripes each is 3*4=12 stripes.\n\nFirst, hold up 2 fingers on one hand.\n\nHow many total marshmallows did all three kids hold in their mouths?\n\nSources:\n  - [math-aligned] hf:gsm8k (matc"
+  },
+  {
+   "q": "Explain what blorptication means in one sentence.",
+   "a": "explain what means in one sentence. the it was the at the and"
+  }
+ ]
+}

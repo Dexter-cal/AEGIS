@@ -1,0 +1,181 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 389.31,
+ "ppl_control": 1823.51,
+ "gate": {
+  "ppl_ratio": 0.213,
+  "ppl_pass": true,
+  "win_rate": 0.571,
+  "win_pass": true,
+  "hit_rate": 0.286,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass | attempt 2 (longer) failed: failed: hit_pass"
+ },
+ "topic": "electronic ink (electrophoretic displays)",
+ "slug": "electronic-ink-electrophoretic-displays",
+ "ts": "2026-12-20 09:54:26",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://www.eink.com/tech/index.html",
+    "http": 200,
+    "bytes": 201505,
+    "chars": 35150
+   },
+   {
+    "url": "https://blog.eink.com/epaper-module-components",
+    "http": 200,
+    "bytes": 67091,
+    "chars": 5923
+   },
+   {
+    "url": "https://blog.eink.com/the-display-you-see-everywhere",
+    "http": 200,
+    "bytes": 70194,
+    "chars": 8662
+   },
+   {
+    "url": "https://blog.eink.com/epaper-in-the-workplace",
+    "http": 200,
+    "bytes": 67248,
+    "chars": 6808
+   },
+   {
+    "url": "https://www.eink.com/about",
+    "http": 200,
+    "bytes": 57932,
+    "chars": 4496
+   }
+  ]
+ },
+ "extract": {
+  "kept": 310,
+  "dropped_duplicate": 11,
+  "dropped_short": 111
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 310,
+  "avg_doc_chars": 164.0
+ },
+ "audit_ok": true,
+ "split": {
+  "train_sents": 248,
+  "heldout_sents": 62,
+  "quiz_items": 14
+ },
+ "persistence": "PASSED after 3/3 attempts in 126.3s",
+ "attempts_used": 3,
+ "elapsed_s": 129.2,
+ "merged": true,
+ "mcq_exam": [
+  {
+   "ok": true,
+   "question": "in 2009, prime view acquired",
+   "ranked": [
+    {
+     "option": "e ink corporation",
+     "nll": 5.974,
+     "control_nll": 7.455,
+     "delta": -1.481
+    },
+    {
+     "option": "the display market",
+     "nll": 7.541,
+     "control_nll": 7.347,
+     "delta": 0.194
+    },
+    {
+     "option": "its asian suppliers",
+     "nll": 8.683,
+     "control_nll": 7.395,
+     "delta": 1.288
+    }
+   ],
+   "excluded_oov": [],
+   "best": "e ink corporation",
+   "fact_side": "train-side (learned)"
+  },
+  {
+   "ok": true,
+   "question": "flexible backplanes started with e ink",
+   "ranked": [
+    {
+     "option": "spectra",
+     "nll": 4.938,
+     "control_nll": 6.98,
+     "delta": -2.042
+    },
+    {
+     "option": "mobius",
+     "nll": 6.537,
+     "control_nll": 7.574,
+     "delta": -1.037
+    },
+    {
+     "option": "kaleido",
+     "nll": 7.148,
+     "control_nll": 7.513,
+     "delta": -0.365
+    },
+    {
+     "option": "carta",
+     "nll": 7.446,
+     "control_nll": 7.639,
+     "delta": -0.193
+    }
+   ],
+   "excluded_oov": [],
+   "best": "spectra",
+   "fact_side": "train-side (learned)"
+  },
+  {
+   "ok": true,
+   "question": "the first display company to set the aggressive goal of reaching",
+   "ranked": [
+    {
+     "option": "re100",
+     "nll": 4.317,
+     "control_nll": 7.466,
+     "delta": -3.149
+    },
+    {
+     "option": "the dow jones",
+     "nll": 6.34,
+     "control_nll": 7.433,
+     "delta": -1.093
+    },
+    {
+     "option": "digital signage",
+     "nll": 6.935,
+     "control_nll": 7.435,
+     "delta": -0.5
+    },
+    {
+     "option": "new products",
+     "nll": 7.365,
+     "control_nll": 7.553,
+     "delta": -0.188
+    }
+   ],
+   "excluded_oov": [],
+   "best": "re100",
+   "fact_side": "train-side (learned)"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "ts": "2026-12-20 10:21:37",
+ "goals": [
+  {
+   "goal": "learn the fundamentals of biology",
+   "why": "a whole synapse domain has no dedicated brain \u2014 every bridge from 'biology' is currently unconsultable",
+   "expected_value": 0.8,
+   "suggested_sources": [
+    "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/",
+    "https://alison.com/course/fundamentals-of-biology-revised",
+    "https://learn.mit.edu/search?resource=5759&amp;resource_title=fundamentals-of-biology",
+    "https://bio.libretexts.org/Courses/Lumen_Learning/Fundamentals_of_Biology_I_(Lumen)"
+   ],
+   "sources_found_live": true
+  },
+  {
+   "goal": "learn the fundamentals of chemistry",
+   "why": "a whole synapse domain has no dedicated brain \u2014 every bridge from 'chemistry' is currently unconsultable",
+   "expected_value": 0.8,
+   "suggested_sources": [
+    "https://chem.libretexts.org/Courses/BridgeValley_Community_and_Technical_College/Fundamentals_of_Chemistry",
+    "https://chem.libretexts.org/Courses/Palomar_College/PC:_CHEM100_-_Fundamentals_of_Chemistry",
+    "https://www.thoughtco.com/teach-yourself-chemistry-604139",
+    "https://www.khanacademy.org/science/chemistry"
+   ],
+   "sources_found_live": true
+  },
+  {
+   "goal": "learn the fundamentals of economics",
+   "why": "a whole synapse domain has no dedicated brain \u2014 every bridge from 'economics' is currently unconsultable",
+   "expected_value": 0.8,
+   "suggested_sources": [
+    "https://www.futurelearn.com/courses/fundamentals-of-economics",
+    "https://www.coursera.org/learn/basics-economics",
+    "https://www.coursera.org/learn/principles-of-economics-intro",
+    "https://www.vedantu.com/commerce/fundamentals-of-economics"
+   ],
+   "sources_found_live": true
+  },
+  {
+   "goal": "learn the fundamentals of physics",
+   "why": "a whole synapse domain has no dedicated brain \u2014 every bridge from 'physics' is currently unconsultable",
+   "expected_value": 0.8,
+   "suggested_sources": []
+  },
+  {
+   "goal": "learn the fundamentals of software",
+   "why": "a whole synapse domain has no dedicated brain \u2014 every bridge from 'software' is currently unconsultable",
+   "expected_value": 0.8,
+   "suggested_sources": []
+  },
+  {
+   "goal": "deepen the weakest knowledge lane: 'identity' (3 chunks)",
+   "why": "thinnest evidence base in the verified index \u2014 retrieval confidence suffers",
+   "expected_value": 0.6,
+   "suggested_sources": []
+  }
+ ]
+}

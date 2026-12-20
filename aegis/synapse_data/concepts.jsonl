@@ -1,0 +1,155 @@
+{"domain": "chemistry", "concept": "catalyst", "def": "a catalyst speeds up a chemical reaction by lowering the activation energy without being consumed itself"}
+{"domain": "chemistry", "concept": "inhibitor", "def": "an inhibitor slows or prevents a reaction by blocking an active site or raising the barrier"}
+{"domain": "chemistry", "concept": "chemical equilibrium", "def": "equilibrium is the balance point where forward and reverse reaction rates are equal and concentrations stop changing"}
+{"domain": "chemistry", "concept": "Le Chatelier principle", "def": "when a system at equilibrium is disturbed, the reaction shifts to restore the balance and oppose the change"}
+{"domain": "chemistry", "concept": "activation energy", "def": "activation energy is the barrier that reactants must climb before a reaction can proceed"}
+{"domain": "chemistry", "concept": "buffer solution", "def": "a buffer resists pH change by absorbing added acid or base and keeping the balance stable"}
+{"domain": "chemistry", "concept": "concentration gradient", "def": "a concentration gradient is a difference in concentration across space that drives diffusion from high to low"}
+{"domain": "chemistry", "concept": "diffusion", "def": "diffusion is the transport of particles down their gradient until evenly spread"}
+{"domain": "chemistry", "concept": "exothermic reaction", "def": "an exothermic reaction releases stored chemical energy as heat to the surroundings"}
+{"domain": "chemistry", "concept": "entropy", "def": "entropy measures disorder and tends to increase as energy spreads out irreversibly"}
+{"domain": "chemistry", "concept": "covalent bond", "def": "a covalent bond stores energy by sharing electron pairs between atoms"}
+{"domain": "chemistry", "concept": "ionic bond", "def": "an ionic bond is an attraction between oppositely charged ions after electron transfer"}
+{"domain": "chemistry", "concept": "hydrogen bond", "def": "a weak attraction between a hydrogen and a nearby electronegative atom that stabilizes structure"}
+{"domain": "chemistry", "concept": "polymer", "def": "a polymer is a long chain built by linking many repeating monomer units together"}
+{"domain": "chemistry", "concept": "monomer", "def": "a monomer is a small repeating unit that serves as the building block of polymers"}
+{"domain": "chemistry", "concept": "oxidation", "def": "oxidation is the loss of electrons in a transfer reaction"}
+{"domain": "chemistry", "concept": "reduction", "def": "reduction is the gain of electrons in a transfer reaction"}
+{"domain": "chemistry", "concept": "solvent", "def": "a solvent dissolves solute particles by surrounding and separating them"}
+{"domain": "chemistry", "concept": "solubility", "def": "solubility is how much solute can dissolve before saturation stops further dissolving"}
+{"domain": "chemistry", "concept": "pH", "def": "pH measures acidity as the concentration of hydrogen ions on a logarithmic scale"}
+{"domain": "chemistry", "concept": "reaction rate", "def": "reaction rate is how fast concentration changes per unit time, controlled by temperature and catalysts"}
+{"domain": "chemistry", "concept": "crystal lattice", "def": "a crystal lattice is an ordered repeating network of bonded particles that stores structural energy"}
+{"domain": "chemistry", "concept": "coordination complex", "def": "a coordination complex is a central metal bonded to surrounding ligand molecules that donate electron pairs"}
+{"domain": "chemistry", "concept": "ligand", "def": "a ligand is a molecule that binds a central metal atom like a key fitting a site"}
+{"domain": "chemistry", "concept": "isotope", "def": "isotopes are atoms of the same element with different neutron counts, useful as tracers"}
+{"domain": "chemistry", "concept": "valence electrons", "def": "valence electrons are the outer shell electrons that determine bonding behavior"}
+{"domain": "chemistry", "concept": "endothermic reaction", "def": "an endothermic reaction absorbs energy from surroundings, requiring continuous input to proceed"}
+{"domain": "chemistry", "concept": "precipitate", "def": "a precipitate forms when dissolved ions combine into an insoluble solid that leaves the solution"}
+{"domain": "chemistry", "concept": "mole", "def": "a mole is a fixed counting unit of particles that links mass to number of atoms"}
+{"domain": "chemistry", "concept": "autocatalysis", "def": "autocatalysis is a feedback process where the product of a reaction catalyzes its own production, accelerating growth"}
+{"domain": "biology", "concept": "enzyme", "def": "an enzyme is a biological catalyst that speeds up a reaction by lowering activation energy without being consumed"}
+{"domain": "biology", "concept": "substrate", "def": "a substrate is the molecule an enzyme acts on, fitting its active site like a key in a lock"}
+{"domain": "biology", "concept": "homeostasis", "def": "homeostasis is the active balance the body maintains around a set point, correcting deviations via feedback"}
+{"domain": "biology", "concept": "negative feedback loop", "def": "a negative feedback loop restores balance: the output of a process reduces its own further activation"}
+{"domain": "biology", "concept": "hormone", "def": "a hormone is a chemical signal released by a gland and carried in blood to target cells far away"}
+{"domain": "biology", "concept": "receptor", "def": "a receptor is a protein that binds a specific signaling molecule like a lock to its key and triggers a response"}
+{"domain": "biology", "concept": "signal transduction", "def": "signal transduction is the relay chain that converts an external signal into a cellular response"}
+{"domain": "biology", "concept": "cell membrane", "def": "the cell membrane is a selective barrier that controls what enters and leaves the cell"}
+{"domain": "biology", "concept": "diffusion", "def": "diffusion is passive transport of molecules down their concentration gradient without energy input"}
+{"domain": "biology", "concept": "osmosis", "def": "osmosis is water transport across a membrane down its gradient to balance concentration"}
+{"domain": "biology", "concept": "ATP", "def": "ATP is the cell's energy store that releases energy when its phosphate bond is broken"}
+{"domain": "biology", "concept": "metabolism", "def": "metabolism is the network of reactions that converts food into energy and building blocks"}
+{"domain": "biology", "concept": "catabolism", "def": "catabolism breaks large molecules apart, releasing stored energy"}
+{"domain": "biology", "concept": "anabolism", "def": "anabolism builds large molecules from small units, consuming energy in the process"}
+{"domain": "biology", "concept": "DNA", "def": "DNA stores hereditary information as a code and serves as the template for making proteins"}
+{"domain": "biology", "concept": "transcription", "def": "transcription copies a DNA template into messenger RNA"}
+{"domain": "biology", "concept": "translation", "def": "translation converts the mRNA code into a chain of amino acids"}
+{"domain": "biology", "concept": "antibody", "def": "an antibody is a defense protein that binds a specific foreign antigen like a key to mark it for destruction"}
+{"domain": "biology", "concept": "antigen", "def": "an antigen is a foreign marker recognized by the immune system's defense machinery"}
+{"domain": "biology", "concept": "neuron", "def": "a neuron is a cell that transmits electrical signals along its length and passes them onward at synapses"}
+{"domain": "biology", "concept": "synapse", "def": "a synapse is the junction where one neuron passes a chemical signal to the next cell"}
+{"domain": "biology", "concept": "action potential", "def": "an action potential is a traveling voltage spike driven by ion gradients across the membrane"}
+{"domain": "biology", "concept": "sodium-potassium pump", "def": "the pump spends energy to transport ions against their gradient, maintaining the balance cells need"}
+{"domain": "biology", "concept": "ecosystem", "def": "an ecosystem is a network of organisms exchanging energy and nutrients in interdependent loops"}
+{"domain": "biology", "concept": "natural selection", "def": "natural selection keeps variants that fit the environment better, gradually shifting the population"}
+{"domain": "biology", "concept": "mutation", "def": "a mutation is a random change in the genetic code that can alter a trait"}
+{"domain": "biology", "concept": "photosynthesis", "def": "photosynthesis captures light energy and stores it as chemical energy in sugar"}
+{"domain": "biology", "concept": "mitochondrion", "def": "the mitochondrion is the organelle that converts stored food energy into ATP energy currency"}
+{"domain": "biology", "concept": "blood glucose regulation", "def": "insulin and glucagon form opposing feedback signals that restore blood sugar balance after a change"}
+{"domain": "biology", "concept": "fever", "def": "fever raises body temperature as a defense response that slows pathogens and speeds immune reactions"}
+{"domain": "biology", "concept": "enzyme inhibitor", "def": "an inhibitor drug blocks an enzyme's active site to slow a harmful reaction, like a false key jamming the lock"}
+{"domain": "physics", "concept": "force", "def": "a force is a push or pull that changes an object's motion"}
+{"domain": "physics", "concept": "friction", "def": "friction resists relative motion between surfaces, converting kinetic energy to heat"}
+{"domain": "physics", "concept": "inertia", "def": "inertia resists changes in motion: an object keeps its state unless a force acts"}
+{"domain": "physics", "concept": "momentum", "def": "momentum is mass in motion, conserved in a closed system during transfers between bodies"}
+{"domain": "physics", "concept": "kinetic energy", "def": "kinetic energy is the energy stored in motion of a moving body"}
+{"domain": "physics", "concept": "potential energy", "def": "potential energy is energy stored by an object's position in a field, ready to convert to motion"}
+{"domain": "physics", "concept": "energy conservation", "def": "energy is never created or destroyed, only transferred between stores and forms"}
+{"domain": "physics", "concept": "wave", "def": "a wave transports energy through a medium without transporting matter"}
+{"domain": "physics", "concept": "resonance", "def": "resonance is the growth of amplitude when driving frequency matches a system's natural frequency"}
+{"domain": "physics", "concept": "damping", "def": "damping removes energy from an oscillating system, slowing it toward rest"}
+{"domain": "physics", "concept": "feedback control", "def": "feedback control measures output and corrects the input to hold a system at a target, restoring balance"}
+{"domain": "physics", "concept": "static equilibrium", "def": "static equilibrium is the balance of all forces canceling so nothing accelerates"}
+{"domain": "physics", "concept": "capacitor", "def": "a capacitor stores charge and energy between two plates, releasing it quickly when needed"}
+{"domain": "physics", "concept": "battery", "def": "a battery stores chemical energy and converts it to electrical energy on demand"}
+{"domain": "physics", "concept": "electric current", "def": "current is the transport of charge through a conductor driven by voltage"}
+{"domain": "physics", "concept": "voltage", "def": "voltage is the potential difference that drives charge like a gradient drives flow"}
+{"domain": "physics", "concept": "resistance", "def": "resistance opposes current flow and converts electrical energy to heat"}
+{"domain": "physics", "concept": "insulator", "def": "an insulator is a barrier that blocks charge from passing through"}
+{"domain": "physics", "concept": "conductor", "def": "a conductor allows charge to move freely through it"}
+{"domain": "physics", "concept": "temperature gradient", "def": "a temperature gradient drives heat flow from hot to cold regions"}
+{"domain": "physics", "concept": "heat flow", "def": "heat flows spontaneously from higher temperature to lower until balance is reached"}
+{"domain": "physics", "concept": "entropy", "def": "entropy measures disorder and never decreases in a closed system, making heat flow irreversible"}
+{"domain": "physics", "concept": "pressure", "def": "pressure is force spread over an area, pushing equally in all directions in a fluid"}
+{"domain": "physics", "concept": "buoyancy", "def": "buoyancy is the upward force a fluid exerts opposing gravity on a submerged object"}
+{"domain": "physics", "concept": "magnetic field", "def": "a magnetic field is an invisible influence region that pushes moving charges and aligns magnets"}
+{"domain": "physics", "concept": "interference", "def": "interference is when two waves combine, reinforcing or canceling each other's amplitude"}
+{"domain": "physics", "concept": "oscillator", "def": "an oscillator repeats the same cycle of motion, converting energy between two stores back and forth"}
+{"domain": "physics", "concept": "action-reaction pairs", "def": "every force comes with an equal and opposite reaction force on the other body"}
+{"domain": "physics", "concept": "critical mass", "def": "critical mass is the threshold amount of fissile material needed for a chain reaction to sustain and grow itself"}
+{"domain": "physics", "concept": "tension", "def": "tension is the pulling force transmitted through a stretched rope or cable"}
+{"domain": "physics", "concept": "thermodynamic equilibrium", "def": "thermodynamic equilibrium is the final balance where no net energy flows between parts anymore"}
+{"domain": "economics", "concept": "supply", "def": "supply is the amount producers offer at each price, rising when price makes production worth it"}
+{"domain": "economics", "concept": "demand", "def": "demand is how much buyers want at each price, falling as price rises"}
+{"domain": "economics", "concept": "market equilibrium", "def": "market equilibrium is the price balance where supply equals demand and neither side pushes to change"}
+{"domain": "economics", "concept": "price signal", "def": "prices are signals that carry information through the market network, telling producers what to make"}
+{"domain": "economics", "concept": "incentive", "def": "an incentive is anything that motivates behavior, speeding responses to rewards"}
+{"domain": "economics", "concept": "scarcity", "def": "scarcity forces choice because resources are limited against unlimited wants"}
+{"domain": "economics", "concept": "opportunity cost", "def": "opportunity cost is the value of the best alternative given up when choosing"}
+{"domain": "economics", "concept": "tariff", "def": "a tariff is a tax barrier on imports that slows trade flow across the border"}
+{"domain": "economics", "concept": "subsidy", "def": "a subsidy speeds an activity by lowering its cost, like a catalyst for production"}
+{"domain": "economics", "concept": "regulation", "def": "regulation is a rule barrier that blocks or slows certain market activities"}
+{"domain": "economics", "concept": "inflation", "def": "inflation is a sustained rise in the general price level that erodes stored money value"}
+{"domain": "economics", "concept": "interest rate", "def": "the interest rate is the price of borrowed money, steering how much is spent versus saved"}
+{"domain": "economics", "concept": "capital", "def": "capital is stored wealth in tools and machines used to produce further value"}
+{"domain": "economics", "concept": "investment", "def": "investment converts stored money into productive assets, expecting future returns"}
+{"domain": "economics", "concept": "liquidity", "def": "liquidity is how easily an asset converts to cash without losing stored value"}
+{"domain": "economics", "concept": "diversification", "def": "diversification spreads risk across many assets so one failure cannot destroy the whole store"}
+{"domain": "economics", "concept": "boom-bust cycle", "def": "a boom-bust cycle is a feedback loop where optimism fuels more optimism until the reversal"}
+{"domain": "economics", "concept": "externality", "def": "an externality is a cost or benefit of a transaction that hits bystanders who never chose it"}
+{"domain": "economics", "concept": "information asymmetry", "def": "information asymmetry is when one side of a deal knows more, distorting the signals between them"}
+{"domain": "economics", "concept": "contract", "def": "a contract is a binding agreement that stores mutual promises and defenses against betrayal"}
+{"domain": "economics", "concept": "default", "def": "default is failing to repay borrowed money, breaking the promise store"}
+{"domain": "economics", "concept": "central bank", "def": "the central bank steers the economy by setting interest rates and regulating money flow"}
+{"domain": "economics", "concept": "money", "def": "money is a medium of exchange and a store of value that makes trade transportable"}
+{"domain": "economics", "concept": "competition", "def": "competition drives rivals to improve and lowers prices through opposing efforts"}
+{"domain": "economics", "concept": "monopoly", "def": "a monopoly controls a market when barriers block all competitors from entering"}
+{"domain": "economics", "concept": "elasticity", "def": "elasticity measures how strongly demand responds to a change in price"}
+{"domain": "economics", "concept": "multiplier effect", "def": "the multiplier effect is a chain where one person's spending becomes another's income, amplifying the original change"}
+{"domain": "economics", "concept": "recession", "def": "a recession is a sustained fall in output and spending, damped confidence spreading through the network"}
+{"domain": "economics", "concept": "insurance", "def": "insurance pools many small payments into a defense fund against rare large losses"}
+{"domain": "economics", "concept": "arbitrage", "def": "arbitrage exploits a price gradient between two markets, transporting goods until the gap closes"}
+{"domain": "software", "concept": "cache", "def": "a cache stores copies of expensive results close to where they are needed, speeding repeated access"}
+{"domain": "software", "concept": "buffer", "def": "a buffer is a holding store that absorbs bursts between a fast producer and slow consumer"}
+{"domain": "software", "concept": "queue", "def": "a queue holds incoming work in order, smoothing bursts until workers process it"}
+{"domain": "software", "concept": "mutex", "def": "a mutex is a lock barrier that blocks two threads from entering the same critical section"}
+{"domain": "software", "concept": "semaphore", "def": "a semaphore limits how many threads may pass a point at once, throttling flow"}
+{"domain": "software", "concept": "rate limiter", "def": "a rate limiter slows or blocks requests that exceed an allowed rate, protecting the service"}
+{"domain": "software", "concept": "load balancer", "def": "a load balancer distributes incoming work across servers to balance the flow"}
+{"domain": "software", "concept": "feedback control loop", "def": "a control loop measures output, compares to target and corrects input, restoring balance"}
+{"domain": "software", "concept": "retry with backoff", "def": "retry with backoff repeats a failed operation with growing delays until it succeeds or the budget is spent"}
+{"domain": "software", "concept": "timeout", "def": "a timeout stops waiting after a deadline so one slow call cannot stall the whole system"}
+{"domain": "software", "concept": "garbage collector", "def": "a garbage collector reclaims memory no longer reachable, keeping the store clean"}
+{"domain": "software", "concept": "memory", "def": "memory stores the data and code a running program works on"}
+{"domain": "software", "concept": "register", "def": "a register is the fastest tiny store inside the CPU for values being used right now"}
+{"domain": "software", "concept": "pipeline", "def": "a pipeline passes work through stages, each transforming it before handing onward"}
+{"domain": "software", "concept": "protocol", "def": "a protocol is an agreed code both sides follow so messages are understood"}
+{"domain": "software", "concept": "handshake", "def": "a handshake is the exchange that establishes trust and parameters before real data flows"}
+{"domain": "software", "concept": "encryption", "def": "encryption scrambles data with a key so only key holders can restore it"}
+{"domain": "software", "concept": "authentication", "def": "authentication checks that a claimed identity really holds the right key, a defense against impostors"}
+{"domain": "software", "concept": "firewall", "def": "a firewall is a defense barrier filtering traffic, blocking hostile packets and letting safe ones pass"}
+{"domain": "software", "concept": "checksum", "def": "a checksum is a short fingerprint code that detects corrupted data"}
+{"domain": "software", "concept": "exception", "def": "an exception is a signal raised when something unexpected happens, relayed to a handler"}
+{"domain": "software", "concept": "deadlock", "def": "a deadlock is when two threads each hold a lock and wait on the other, freezing both"}
+{"domain": "software", "concept": "race condition", "def": "a race condition is when concurrent access corrupts a store because timing changed the outcome"}
+{"domain": "software", "concept": "idempotency", "def": "an idempotent operation gives the same result no matter how many times it repeats"}
+{"domain": "software", "concept": "scheduler", "def": "a scheduler decides which task runs when, balancing the CPU across competing work"}
+{"domain": "software", "concept": "dependency", "def": "a dependency is external code your code binds to, like a key fitting a library's interface"}
+{"domain": "software", "concept": "interface", "def": "an interface is the binding surface where two code parts meet and exchange calls"}
+{"domain": "software", "concept": "version control", "def": "version control stores every change history so work can be rolled back safely"}
+{"domain": "software", "concept": "rollback", "def": "a rollback restores the last good state after a bad deployment, undoing the change"}
+{"domain": "software", "concept": "circuit breaker", "def": "a circuit breaker blocks calls to a failing service so failures do not cascade through the network"}
+{"domain": "software", "concept": "watchdog timer", "def": "a watchdog restarts a hung system when its heartbeat signal stops arriving"}
+{"domain": "software", "concept": "gradient descent", "def": "gradient descent repeatedly steps downhill along the error gradient, steadily improving the model's balance"}
+{"domain": "software", "concept": "memoization", "def": "memoization stores computed answers keyed by input, speeding repeat calls"}
