@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AEGIS v9 — dictionary-fluency kernel (Tesla T4, one 12h session).
+AEGIS v10 — capacity + knowledge kernel (Tesla T4, one 12h session).
 
 Henry's asks folded in:
   1. TEACH IT THE DICTIONARY  -> new "dictionary" pool: WordNet 2021
@@ -31,10 +31,10 @@ Pipeline:
            report (ships partial even if cancelled later)
   Stage 3  5 experts d384/6L (chat first) with same gate machinery +
            definition-recall gate for dictionary-taught models
-  Stage 4  V9_ROUND_REPORT.json: accepted=True/False per model.
+  Stage 4  V10_ROUND_REPORT.json: accepted=True/False per model.
 
 Artifacts -> /kaggle/working: {name}.qmodel, {name}_report.json,
-core_tokenizer.json, V9_ROUND_REPORT.json, pack_manifest.json
+core_tokenizer.json, V10_ROUND_REPORT.json, pack_manifest.json
 """
 import ast
 import hashlib
@@ -128,15 +128,23 @@ os.makedirs(PACKS, exist_ok=True)
 
 # ------------------------------------------------------- stage 1: data --
 TARGETS = {
-    # v10 ROUND: retrain only the experts that FAILED the v9 gates.
-    # core + expert_chat are accepted since v9 — do not spend quota there.
+    # v10 ROUND: retrain the experts that FAILED the v9 gates — PLUS
+    # expert_chat, because the accepted v9 chat weights (23.2M, ppl 7.26)
+    # were lost in a 2026-12-20 sandbox recycle: gitignored qmodels never
+    # reached GitHub or /tmp backups, and the Kaggle output zip carries
+    # reports but not model files. Lesson recorded: accepted weights must
+    # be fetched into the project tree AND uploaded as a Kaggle dataset.
+    # Recipe below is the PROVEN v9 chat recipe (dialogue-first +
+    # dictionary; that exact mix passed every gate in v9).
+    "chat": 120_000_000,       # rebuild the accepted chat expert (was 240M in
+                               # v9; 120M fits the 12h budget, auto-train
+                               # stops at target — dialogue still FIRST)
     "code": 120_000_000,       # v9 code failed coherence ("no code structure")
                                # -> DOUBLE the code data: magicoder + python
                                #    instructions + mbpp/sql structure
     "tool-use": 25_000_000,    # NEW pool (v9 deadline killed it before epoch 1)
     "plan": 45_000_000,        # v9 plan failed coherence -> retrain
     "it-security": 30_000_000, # v9 memorized (ppl 1.11) -> retrain, more chat
-    "chat": 60_000_000,        # smaller general-language anchor for mixes
 }
 PACK_BUDGETS = {"chat": 12 * 60, "tool-use": 6 * 60, "code": 20 * 60,
                 "plan": 15 * 60, "it-security": 10 * 60}
@@ -935,8 +943,9 @@ GATES = {  # strict, per user: hit the number or don't ship
 }
 
 SPECS = {  # name -> (d_model, n_layers, n_heads, pretrain_mix, sft_domains)
-    # v10: only the failed experts. expert_code gets MORE capacity (the
-    # v7/v9 lesson: structure needs parameters, not just tokens).
+    # v10: the failed experts, PLUS the chat rebuild. expert_code gets MORE
+    # capacity (the v7/v9 lesson: structure needs parameters, not just tokens).
+    "expert_chat":        (384, 6, 6, {"chat": 0.62, "dictionary": 0.16, "plan": 0.12, "code": 0.05, "it-security": 0.05}, ["chat", "dictionary"]),
     "expert_code":        (512, 8, 8, {"code": 0.68, "chat": 0.22, "plan": 0.10}, ["code"]),
     "expert_plan":        (384, 6, 6, {"plan": 0.60, "chat": 0.20, "code": 0.10, "it-security": 0.10}, ["plan"]),
     "expert_tool-use":    (384, 6, 6, {"tool-use": 0.55, "chat": 0.25, "plan": 0.10, "code": 0.10}, ["tool-use"]),
@@ -1009,7 +1018,7 @@ def eval_and_save(model, name: str, d: int, L: int, H: int, r_pre: dict,
     summary["tokens_packed"] = {k: int(v.shape[0]) * BLOCK
                                 for k, v in TRAIN.items() if v is not None}
     summary["dict_holdout_n"] = len(DICT_HOLDOUT)
-    with open(os.path.join(OUT, "V9_ROUND_REPORT.json"), "w") as f:
+    with open(os.path.join(OUT, "V10_ROUND_REPORT.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(f"[{name}] ACCEPTED={hard} (incremental report written)", flush=True)
     return ppl_final, report
@@ -1089,8 +1098,10 @@ if "core" in SPECS:
     torch.cuda.empty_cache()
 
 # ---------------------------------------------------- stage 3: experts --
-EXPERT_ORDER = ["expert_code", "expert_plan", "expert_tool-use",
-                "expert_it-security"]
+# chat FIRST (v9 lesson: ship the conversational model before the
+# deadline can bite) — the v10 chat expert REPLACES the lost v9 weights.
+EXPERT_ORDER = ["expert_chat", "expert_code", "expert_tool-use",
+                "expert_plan", "expert_it-security"]
 for name in EXPERT_ORDER:
     if left_s() < 2400:
         print(f"[run] deadline reached before {name}; stopping", flush=True)
@@ -1165,9 +1176,9 @@ for name in EXPERT_ORDER:
 # ------------------------------------------------------- stage 4: report
 summary["total_seconds"] = round(time.time() - t_all, 1)
 summary["tokens_packed"] = {k: int(v.shape[0]) * BLOCK for k, v in TRAIN.items() if v is not None}
-with open(os.path.join(OUT, "V9_ROUND_REPORT.json"), "w") as f:
+with open(os.path.join(OUT, "V10_ROUND_REPORT.json"), "w") as f:
     json.dump(summary, f, indent=2)
-print("\n[V9 COMPLETE]", json.dumps(
+print("\n[V10 COMPLETE]", json.dumps(
     {k: {"ppl": v.get("heldout_ppl_final"), "accepted": v.get("accepted"),
          "variant": v.get("variant")} for k, v in summary["models"].items()}),
     flush=True)

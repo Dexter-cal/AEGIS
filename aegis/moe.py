@@ -278,8 +278,18 @@ class AEGISMoE:
     # ------------------------------------------------------------- bleed guard
     _TOOL_MARKER = re.compile(r"<\s*/?\s*tool_call\s*>", re.I)
     _JSON_FRAG = re.compile(r'\{[^{}]{0,120}"":[^{}]{0,160}\}')
+    # tool-schema JSON leak (2026-12-20): tool-use formatting bleeds as
+    # {"name": "get_random_joke", ...} WITHOUT the aegis: prefix — cut any
+    # JSON object carrying tool-schema keys for non-tool-use winners
+    _TOOL_JSON = re.compile(r'\{[^{}]{0,80}"(?:name|arguments|parameters)"\s*:', re.I)
     _ROLE_JSON = re.compile(r"\baegis:\s*(?=[{\"])")
     _NOISE_RUN = re.compile(r'[\s"]*[{}()\[\]:;,."]{2,}[\s"]*')
+    # fabricated-turn marker (2026-12-20 fix): MoE drafts trained on the
+    # "user: ...\naegis:" template sometimes CONTINUE the dialogue by
+    # inventing the next turn ("...the world? aegis: oh! aegis: i am").
+    # Same protocol as v9_bridge's fabricated-turn cut: any inline
+    # user:/aegis: marker ENDS the answer. Tool-use winners untouched.
+    _TURN_MARKER = re.compile(r"\b(?:user|aegis|system|human|assistant)\s*:", re.I)
 
     @classmethod
     def _sanitize_toolbleed(cls, text: str) -> str:
@@ -296,10 +306,16 @@ class AEGISMoE:
         if not text:
             return text
         out = cls._TOOL_MARKER.split(text)[0]
+        out = cls._TURN_MARKER.split(out)[0]     # fabricated-turn cut
+        out = cls._TOOL_JSON.split(out)[0]       # tool-schema JSON cut
         out = cls._ROLE_JSON.sub(" ", out)
         out = cls._JSON_FRAG.sub(" ", out)
         out = cls._NOISE_RUN.sub(" ", out)
         out = re.sub(r"\s{2,}", " ", out).strip(" \"',;:")
+        # trailing bare role word: a fabricated turn cut off mid-token
+        # ("tell me a joke! aegis")
+        out = re.sub(r"\s*\b(?:user|aegis|system|human|assistant)\s*$",
+                     "", out, flags=re.I).strip(" \"',;:")
         return out
 
     # ------------------------------------------------------------- generation
@@ -353,6 +369,17 @@ class AEGISMoE:
             w = weights.get(top_dom, 0.25)
             scores[name] = (0.6 * (min(nlls) if nlls else base) + 0.4 * base) \
                 if nlls else base
+            # verifier structural penalty (2026-12-20): NLL alone lets a
+            # 3-token degenerate echo ("the? aegis") win because short
+            # sequences accumulate less error. Drafts that fail the same
+            # fluency gates the runtime bridge applies get a fixed
+            # penalty so fluent candidates outrank them.
+            cw = re.findall(r"[A-Za-z']+", cont)
+            c_uniq = len(set(x.lower() for x in cw)) / max(len(cw), 1)
+            if len(cw) < 6 or c_uniq <= 0.5 \
+                    or self._TOOL_MARKER.search(cont) \
+                    or self._TURN_MARKER.search(cont):
+                scores[name] += 2.0
         ranked = sorted(scores.items(), key=lambda t: t[1])
         winner = ranked[0][0] if ranked else "core"
         self._log("verifier", f"scores={ {k: (round(v,3) if v != float('inf') else 'inf') for k, v in ranked} }, "
@@ -380,6 +407,18 @@ class AEGISMoE:
         wdom = NAME_TO_DOMAIN.get(winner)
         if wdom != "tool-use":
             answer = self._sanitize_toolbleed(answer)
+            # leading echo strip (2026-12-20): drafts repeat the question
+            # before answering ("what is a firewall? aegis: ..."); after the
+            # fabricated-turn cut the echo is all that remains. The answer
+            # must be new words, not the question played back.
+            qn = re.sub(r"[^a-z0-9 ]", "", prompt.lower()).strip()
+            an = re.sub(r"[^a-z0-9 ]", "", (answer or "").lower()).strip()
+            if qn and an.startswith(qn):
+                answer = answer[len(prompt):].strip(" ?.!\"'") \
+                    if len(answer) > len(prompt) else ""
+            if not answer:
+                answer = "I don't know what to say to that yet." \
+                    if wdom != "tool-use" else answer
         # PROVE stage (ConsciousLoop): math queries get their reasoning
         # executed in the sandbox; the connection engine first tries
         # "this is similar to this — can it work? let me prove".

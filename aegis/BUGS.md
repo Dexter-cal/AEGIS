@@ -317,3 +317,60 @@ API; the framework only ever had a `DataDataset.quality_report()` METHOD.
 **Lesson:** an audit helper that fails import is worse than no audit
 helper — it produces a green manifest with no audit inside. Kernels
 should treat `audit skipped` as a HARD failure, not a note.
+
+## BUG-019 (ops, CRITICAL for rounds, RULE CREATED 2026-12-20) — accepted
+weights lived only in the sandbox; the recycle erased them
+
+**Symptom:** after a sandbox recycle, `artifacts/v9/expert_chat.qmodel`
+(23.2M params, held-out ppl 7.26, all gates PASS — the single best model
+the project has produced) no longer existed anywhere. The MoE silently
+fell back to the v3.1-era experts: answers stayed structurally fluent but
+degraded to semantic salad on open conversation. Nobody noticed for hours
+because the fluency regex still passed.
+
+**Root cause:** three independent failures stacking:
+1. `artifacts/**/*.qmodel` is gitignored (right for repo size) — accepted
+   weights never reached GitHub.
+2. `/tmp` backups mirror the tree but the v9 fetch script copied only
+   reports + tokenizer, never the models.
+3. Kaggle `/kernels/output` carries the log + small artifacts only — the
+   model files were never recoverable from Kaggle after the fact (verified
+   2026-12-20: output zip contains reports/tokenizer/manifest, no qmodel).
+
+**Fix / rule:** accepted weights must be (a) fetched into
+`aegis/artifacts/<round>/` the same day the kernel completes, AND (b)
+uploaded as a private Kaggle dataset (`aegis-accepted-weights`) so any
+later round can re-mount them. Until (b) exists for v10, every kernel must
+list its accepted models in the round report with byte sizes so absence is
+detectable. Also: the MoE now logs a WARNING when a previously-accepted
+bridge model is missing instead of silently falling back.
+
+## BUG-020 (agent, FIXED 2026-12-20) — chat path discarded strong evidence
+
+**Symptom:** "what is a firewall?" retrieved 5 chunks (best BM25 match
+0.73, networking domain) and then threw them away because the router said
+"chat" — the generative path answered with word salad instead of the
+verified text it already had in hand.
+
+**Fix:** grounded-first in `agent_v2.ask()`: chat-routed questions with
+best >= 0.60 AND a topically-overlapping extractive answer AND a
+knowledge-shaped question form (what is / why / how does — with social
+patterns like "how are you" excluded first) are answered extractively from
+verified chunks with sources. The first version of this fix shipped
+topic-mismatched extracts for greetings (fluent structure, wrong topic —
+caught by the eval harness, not by the fluency regex); the topical +
+knowledge-shaped gates are the lesson.
+
+## BUG-021 (agent, FIXED 2026-12-20) — verifier + retry-loop holes
+
+Three holes found by the v2.9.0 eval harness:
+1. Verifier ranked a 3-token degenerate echo above the fluent expert
+   (short sequences accumulate less NLL). Fixed: structural penalty
+   (<6 words, repetition, role/tool markers) added to verifier scores.
+2. Retry loop's ROLE_MARKER only matched `^aegis:` at line start, so
+   mid-line fabricated turns passed validation; the guided strategy's
+   instruction wrapper could be echoed back verbatim. Fixed: mid-line
+   markers rejected; wrapper echoes rejected.
+3. Pseudo-code that never parses ("def( string # loop for i in range(")
+   shipped as an answer to a code question. Fixed: AST parse gate on
+   code-shaped answers (SyntaxError = failed draft).

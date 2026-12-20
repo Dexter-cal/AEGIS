@@ -226,6 +226,58 @@ class AEGIS2:
             f"topics: {[s['topic'] for s in sources[:3]]}")
 
         if dom == "chat":
+            # GROUNDED-FIRST (2026-12-20 fix): chat-routed questions with
+            # STRONG verified evidence (best BM25 match >= 0.60, non-empty
+            # extractive answer) are answered from the knowledge store —
+            # verbatim from real chunks, zero hallucination. "What is a
+            # firewall?" had 5 chunks / best 0.73 that were computed and
+            # then thrown away here; that is exactly the semantic-drift
+            # hole Henry keeps catching. TOPICAL GATE (v2.9.0 lesson): a
+            # high BM25 score alone is not enough — the first eval showed
+            # greetings retrieving Python snippets (fluent structure,
+            # wrong topic). The extractive answer must actually share a
+            # content word with the question, and it passes the same
+            # bleed sanitizer as model drafts.
+            qcw = {w.lower() for w in
+                   set(re.findall(r"[a-z]{3,}", question.lower()))
+                   - {"what", "why", "how", "does", "the", "and", "for",
+                      "are", "can", "you", "your", "was", "were", "his",
+                      "her", "that", "this", "with", "about", "tell",
+                      "give", "say", "who", "which", "when", "did"}}
+            body_clean = self.moe._sanitize_toolbleed(answer or "")
+            acw = {w.lower() for w in re.findall(r"[a-z]{3,}", body_clean.lower())[:60]}
+            overlap = qcw & acw
+            # KNOWLEDGE-SHAPED only (v2.9.0 eval lesson): greetings and
+            # small talk share words like "hello"/"today" with random
+            # chunks — one-word overlap is not topical relevance. Social
+            # probes are excluded FIRST (they can embed "how are" etc.),
+            # then the extractive path fires only when the question
+            # actually asks for knowledge.
+            social = bool(re.search(
+                r"\bhow are you\b|\bwhat's up\b|\bwhats up\b|\bhow's it\b"
+                r"|\bfavorite\b|\bjoke\b|\bthanks?\b|\bsorry\b|\bbye\b"
+                r"|\bhello\b|\bhi\b|\btell me more\b|\brough day\b"
+                r"|\bgood (morning|evening|night|day)\b|\btalk to you\b",
+                question.lower()))
+            knowledge_shaped = (not social) and bool(re.search(
+                r"\b(what|why|how)\s+(is|are|does|do|can|should)\b"
+                r"|\b(explain|define|describe|difference between|meaning of)\b",
+                question.lower()))
+            if (best >= 0.60 and body_clean and len(body_clean.split()) >= 8
+                    and overlap and knowledge_shaped):
+                self._log("grounded_first",
+                          f"best={best:.2f} overlap={sorted(overlap)[:4]}",
+                          "extractive answer replaces draft")
+                self.thoughts.think(
+                    "Draft or verified evidence?",
+                    f"evidence is strong (best {best:.2f}) and on-topic "
+                    f"({sorted(overlap)[:3]}) — answering extractively "
+                    "from verified chunks; no model guess",
+                    f"topics: {[s['topic'] for s in sources[:3]]}")
+                src = "\n".join(f"  - [{s['topic']}] {s['source']} (match {s['score']})"
+                                for s in sources[:3])
+                return self._finish(body_clean + "\n\nSources:\n" + src, question,
+                                    winner="knowledge+BM25", confidence=conf)
             # conversational: chat expert answers; NO knowledge claims
             gen = self.moe.generate(question, max_new_tokens=48)
             self._log("moe_generate", f"expert={gen['winner']}", "chat answer")

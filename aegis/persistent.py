@@ -41,7 +41,14 @@ import journal
 TOOL_MARKUP = re.compile(
     r"\{\\\"|```json|<tool|<\|notify_update|\"name\":\s*\"|"
     r"\b(?:SELECT|INSERT)\b.*\bFROM\b|</s>|\[INST\]", re.I)
-ROLE_MARKER = re.compile(r"\buser:\s|^aegis:\s", re.M)
+ROLE_MARKER = re.compile(r"\buser:\s|\baegis:\s|\bassistant:\s", re.I)
+# strategy-wrapper echo (2026-12-20 fix): the guided strategy wraps the
+# question in an instruction; weak drafts ECHO the wrapper instead of
+# answering ("answer this question clearly and in plain english. question:
+# what does mean? aegis: ..."). A draft that repeats the wrapper is a
+# failed draft, not an answer.
+WRAPPER_ECHO = re.compile(
+    r"answer this question|question:\s*$|in plain english", re.I)
 
 
 def structural_score(text: str) -> dict:
@@ -60,6 +67,25 @@ def acceptable(text: str, question: str | None = None) -> bool:
     s = structural_score(text)
     if s["words"] < 6 or s["unique_ratio"] <= 0.5 or s["tool_garbage"] \
             or s["role_leak"] or s["repetition"] < 0.55:
+        return False
+    # code questions get a SYNTAX gate (2026-12-20): a draft that looks
+    # like Python but doesn't parse is a failed draft, no matter how
+    # confident it sounds ("def( string # loop" shipped once as an answer)
+    if question and re.search(
+            r"\b(code|function|python|script|program|def )\b", question.lower()) \
+            and re.search(r"\bdef\b|\breturn\b|=\s*\w+\(", text or ""):
+        import ast as _ast
+        for block in re.split(r"\n\s*\n", text):
+            block = block.strip()
+            if not block or not re.search(r"\bdef\b|\breturn\b", block):
+                continue
+            try:
+                _ast.parse(block)
+            except SyntaxError:
+                return False
+    # wrapper echo: the draft repeats the retry-loop instruction instead
+    # of answering (guided-strategy failure mode)
+    if WRAPPER_ECHO.search(text or ""):
         return False
     # weak-draft tell: the answer just echoes the question back
     # (v2.7 regression pattern: echo + fluent word salad)

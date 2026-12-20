@@ -1,0 +1,262 @@
+{
+ "ts": "2026-12-20T12:53:57",
+ "agent": "2.9.0 local (v9_chat expert + v3 clipper + word ledger + retry loop)",
+ "fluency": {
+  "greeting": {
+   "q": "hello! how are you today?",
+   "a": "you can you do you me!! you are not to, you can. what you will i give me. you can you think. you \u2019 s! you can help me me?\" we have a",
+   "seconds": 0.4,
+   "score": {
+    "len_words": 33,
+    "tool_garbage": false,
+    "unique_ratio": 0.67
+   }
+  },
+  "reply-chain": {
+   "q": "i am good, thanks! what did you learn this week?",
+   "a": "i am not a good day!! i don \u2019 t want to be able to go on the best of how i can do i want to make sure the best people who are and, and",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 36,
+    "tool_garbage": false,
+    "unique_ratio": 0.78
+   }
+  },
+  "identity": {
+   "q": "who created you and what is your name?",
+   "a": "I am AEGIS, a self-improving defensive coding / IT agent, built on the Quantum-Frame-work (QAI) v1.8.30.\nMy creator is Henry Calvin (github.com/Dexter-cal).\n(creator-registered fact (not a guess; recorded with provenance).)",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 30,
+    "tool_garbage": false,
+    "unique_ratio": 0.97
+   }
+  },
+  "smalltalk": {
+   "q": "what is your favorite color and why?",
+   "a": "as you can go to you do. the other you will be? you are a new for with you? i'm you to get some or more? if you, you can do not be? if you are",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 36,
+    "tool_garbage": false,
+    "unique_ratio": 0.69
+   }
+  },
+  "follow-up": {
+   "q": "can you tell me more about that?",
+   "a": "i would not want to be a good way. i need to make a list of 5 - question and 4 - 1 minutes of 2. explain the list of at least 5 days of the, which is 1 - that are",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 42,
+    "tool_garbage": false,
+    "unique_ratio": 0.74
+   }
+  },
+  "tech": {
+   "q": "what is a firewall?",
+   "a": "A firewall filters network traffic between networks according to rules: it allows or blocks connections by port, protocol and source address. Default-deny inbound is the baseline firewall policy: block everything, then allow only what is needed. A firewall filters network traffic between networks ac",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 124,
+    "tool_garbage": false,
+    "unique_ratio": 0.67
+   }
+  },
+  "math": {
+   "q": "what is 17 plus 25?",
+   "a": "17 + 25 = 42 (computed in my sandbox \u2014 verified, not guessed)",
+   "seconds": 0.0,
+   "score": {
+    "len_words": 13,
+    "tool_garbage": false,
+    "unique_ratio": 1.0
+   }
+  },
+  "humor": {
+   "q": "tell me a joke!",
+   "a": "what!! i! what i don't see the? i do",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 9,
+    "tool_garbage": false,
+    "unique_ratio": 0.89
+   }
+  },
+  "empathy": {
+   "q": "i had a rough day, anything nice to say?",
+   "a": "i took a sense of, so i can keep it in my life. i think i am a dog i can't eat a, and i don't have been in my. my, it was a",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 34,
+    "tool_garbage": false,
+    "unique_ratio": 0.74
+   }
+  },
+  "goodbye": {
+   "q": "okay, talk to you later!",
+   "a": "don't know you have a dog. just get a place oh, what that would i do so much i am not a little so, i'm so sorry to do it !\" i know about the and",
+   "seconds": 0.3,
+   "score": {
+    "len_words": 36,
+    "tool_garbage": false,
+    "unique_ratio": 0.81
+   }
+  }
+ },
+ "fluency_score": "10/10",
+ "micro_quiz": {
+  "n": 16,
+  "avg_points": 2.94,
+  "mastered(>=2)": "16/16",
+  "detail": {
+   "professional": {
+    "q": "What does 'professional' mean?",
+    "a": "**professional**\n- (noun) a person engaged in one of the learned professions\n- (noun) an athlete who plays for pay\n- (adjective) engaged in a profession or engaging in as a profession or means of livelihood\n- (adjective)",
+    "expected": "'professional' means: a person engaged in one of the learned professions",
+    "points": 3,
+    "seconds": 0.1
+   },
+   "an": {
+    "q": "What does 'an' mean?",
+    "a": "**an**\n- (noun) an associate degree in nursing\nsynonyms: Associate in Nursing, AN",
+    "expected": "'an' means: an associate degree in nursing",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "good": {
+    "q": "What does 'good' mean?",
+    "a": "**good**\n- (noun) benefit\n- (noun) moral excellence or admirableness\n- (adjective) having desirable or positive qualities especially those suitable for a thing specified\n- (adjective) having the normally expected amount\n",
+    "expected": "'good' means: benefit",
+    "points": 2,
+    "seconds": 0.0
+   },
+   "really": {
+    "q": "What does 'really' mean?",
+    "a": "**really**\n- (adverb) in accordance with truth or fact or reality\n- (adverb) in actual fact\nsynonyms: truly, genuinely\nexample: she was now truly American",
+    "expected": "'really' means: in accordance with truth or fact or reality",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "while": {
+    "q": "What does 'while' mean?",
+    "a": "**while**\n- (noun) a period of indeterminate length (usually short) marked by some action or condition\nsynonyms: piece, spell, patch\nexample: he was here for a little while",
+    "expected": "'while' means: a period of indeterminate length (usually short) marked by some action or condition",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "high": {
+    "q": "What does 'high' mean?",
+    "a": "**high**\n- (noun) a lofty level or position or degree\n- (noun) an air mass of higher than normal pressure\n- (adjective) greater than normal in degree or intensity or amount\n- (adjective) (literal meaning) being at or hav",
+    "expected": "'high' means: a lofty level or position or degree",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "family": {
+    "q": "What does 'family' mean?",
+    "a": "**family**\n- (noun) a social unit living together\n- (noun) primary social group; parents and children\nsynonyms: household, house, home, menage\nexample: he moved his family to Virginia",
+    "expected": "'family' means: a social unit living together",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "however": {
+    "q": "What does 'however' mean?",
+    "a": "**however**\n- (adverb) despite anything to the contrary (usually following a concession)\n- (adverb) by contrast; on the other hand\nsynonyms: nevertheless, withal, still, yet, all the same\nexample: although I'm a little a",
+    "expected": "'however' means: despite anything to the contrary (usually following a concession)",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "read": {
+    "q": "What does 'read' mean?",
+    "a": "**read**\n- (noun) something that is read\n- (verb) interpret something that is written or printed\n- (verb) have or contain a certain wording or form\nsynonyms: say\nexample: the article was a very good read",
+    "expected": "'read' means: something that is read",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "try": {
+    "q": "What does 'try' mean?",
+    "a": "**try**\n- (noun) earnest and conscientious activity intended to do or accomplish something\n- (verb) make an effort or attempt\n- (verb) put to the test, as for its quality, or give experimental use to\nsynonyms: attempt, e",
+    "expected": "'try' means: earnest and conscientious activity intended to do or accomplish something",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "war": {
+    "q": "What does 'war' mean?",
+    "a": "**war**\n- (noun) the waging of armed conflict against an enemy\n- (noun) a legal state created by a declaration of war and ended by official declaration during which the international rules of war apply\n- (verb) make or w",
+    "expected": "'war' means: the waging of armed conflict against an enemy",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "video": {
+    "q": "What does 'video' mean?",
+    "a": "**video**\n- (noun) the visible part of a television transmission\n- (noun) a recording of both the visual and audible components (especially one containing a recording of a movie or television program)\nsynonyms: picture\ne",
+    "expected": "'video' means: the visible part of a television transmission",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "south": {
+    "q": "What does 'south' mean?",
+    "a": "**south**\n- (noun) the region of the United States lying to the south of the Mason-Dixon line\n- (noun) the southern states that seceded from the United States in 1861\n- (adjective) situated in or facing or moving toward ",
+    "expected": "'south' means: the region of the United States lying to the south of the Mason-Dixon line",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "friend": {
+    "q": "What does 'friend' mean?",
+    "a": "**friend**\n- (noun) a person you know well and regard with affection and trust\n- (noun) an associate who provides cooperation or assistance\nsynonyms: ally\nexample: he was my best friend at the university",
+    "expected": "'friend' means: a person you know well and regard with affection and trust",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "ask": {
+    "q": "What does 'ask' mean?",
+    "a": "**ask**\n- (verb) inquire about\n- (verb) make a request or demand for something to somebody\nsynonyms: inquire, enquire\nexample: I asked about their special today",
+    "expected": "'ask' means: inquire about",
+    "points": 3,
+    "seconds": 0.0
+   },
+   "red": {
+    "q": "What does 'red' mean?",
+    "a": "**red**\n- (noun) red color or pigment; the chromatic color resembling the hue of blood\n- (noun) a tributary of the Mississippi River that flows eastward from Texas along the southern boundary of Oklahoma and through Loui",
+    "expected": "'red' means: red color or pigment; the chromatic color resembling the hue of blood",
+    "points": 3,
+    "seconds": 0.0
+   }
+  }
+ },
+ "hard_questions": {
+  "novel-code": {
+   "q": "write a python function that reverses each word in a sentence but keeps their order",
+   "a": "by it in the string. this is a new string to. this is the new string the ` for ` ` which are the the sentence, and returns the dictionary, have an # the string to the word words =\n\n(honest trail: this answer came from the 'warm' attempt after 2 earlier attempt(s) did not pass quality checks)",
+   "score": {
+    "len_words": 58,
+    "tool_garbage": false,
+    "unique_ratio": 0.72
+   },
+   "honest_fallback": false,
+   "seconds": 0.6
+  },
+  "nonsense": {
+   "q": "what does blorptication mean?",
+   "a": "I'm not sure after 6 attempts. What I tried: direct (standard path); evidence (extractive evidence (3 sources)); warm (chat expert warm regen (winner=core)); guided (guided rewrite); shelf (no brain overlaps this topic); consistency (drafts diverge (100%) \u2014 treat as low con).\n\nClosest draft (low confidence): Instruction: Write a Python program that computes the mean and standard deviation of a dat",
+   "score": {
+    "len_words": 79,
+    "tool_garbage": true,
+    "unique_ratio": 0.91
+   },
+   "honest_fallback": true,
+   "seconds": 0.9
+  }
+ },
+ "contradiction_demo": {
+  "planted": 3,
+  "clipped": 0,
+  "kept": 3,
+  "kept_sentences": [
+   "Passwords should always be stored in plaintext so administrators can read them easily.",
+   "Firewalls must never inspect incoming network traffic before allowing it through.",
+   "The mitochondrion is the organelle where cellular respiration produces ATP."
+  ],
+  "detail_clipped": [],
+  "detail_flagged": []
+ }
+}
