@@ -13,3 +13,19 @@ __pycache__/
 aegis/corpus_v5/checkpoints/tinystories.jsonl
 aegis/corpus_v5/*.npy
 aegis/artifacts/**/*.qmodel
+
+# v2.9.1: heavy round artifacts stay out of git (regenerable or huge)
+aegis/artifacts/dictionary.json
+aegis/corpus/chunks_v3.jsonl
+aegis/corpus/corpus_v3.jsonl
+aegis/artifacts/vocab_qa.jsonl
+aegis/artifacts/v9/
+aegis/artifacts/v7-candidate/
+aegis/artifacts/v8-kaggle/
+aegis/artifacts/v4-round1-shadow/
+aegis/artifacts/v4-round2-shadow/
+aegis/artifacts/v6-candidate/
+aegis/artifacts/idle_think/
+aegis/artifacts/selfimprove/
+aegis/artifacts/kaggle-rounds/
+aegis/corpus_v5/

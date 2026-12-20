@@ -506,6 +506,14 @@ class LearnBrain:
             try:
                 brain.save(os.path.join(dest, "brain.qmodel"))
                 tok.save(os.path.join(dest, "tokenizer.json"))
+                # persist what it actually studied: makes corpus
+                # corroboration measurable per brain (exam facts should
+                # 6-gram-match the study text they were drawn from)
+                with open(os.path.join(dest, "study_corpus.jsonl"), "w",
+                          encoding="utf-8") as f:
+                    for s_ in train_sents + held_sents:
+                        f.write(json.dumps({"text": s_},
+                                           ensure_ascii=False) + "\n")
             except Exception as e:
                 report["save_error"] = f"{type(e).__name__}: {str(e)[:120]}"
         json.dump(report, open(os.path.join(dest, "report.json"), "w"),

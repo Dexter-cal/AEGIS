@@ -34,7 +34,13 @@ def test_clean_stream_untouched():
 
 def test_wrong_fact_is_clipped():
     store = knowledge_store()
-    # take a real store claim with polarity, flip its marker -> a lie
+    # take a real store claim with polarity, flip its marker -> a lie.
+    # IMPORTANT: only accept a flip that actually REVERSES the polarity —
+    # some markers are intensity words ("strongly" <-> "weakly") whose
+    # swap does not create an opposite claim, and set-iteration order
+    # made this test flaky. Also replace on word boundaries (substring
+    # replace can mutate a word mid-stem).
+    import re as _re
     from contradictions import polarity_of, POLARITY_PAIRS
     marker_map = {}
     for p, q in POLARITY_PAIRS:
@@ -42,14 +48,19 @@ def test_wrong_fact_is_clipped():
         marker_map[q] = p
     planted = None
     for c in store:
-        present = [m for m in set(marker_map)
-                   if len(m) >= 3 and m in c["text"].lower()]
-        if present:
-            m = present[0]
-            cand = c["text"].replace(m, marker_map[m], 1)
-            if cand != c["text"]:
+        for m in set(marker_map):
+            if len(m) < 3 or not _re.search(rf"\b{_re.escape(m)}\b",
+                                            c["text"], flags=_re.I):
+                continue
+            cand = _re.sub(rf"\b{_re.escape(m)}\b", marker_map[m],
+                           c["text"], count=1, flags=_re.I)
+            if cand != c["text"] and \
+                    polarity_of(cand) and \
+                    polarity_of(cand) != polarity_of(c["text"]):
                 planted = cand
                 break
+        if planted:
+            break
     assert planted, "could not build a planted contradiction"
     kept, rep = clip_learning_stream([planted], store, source="test")
     # the law: wrong facts never reach the weights (clipped) OR the

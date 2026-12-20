@@ -143,3 +143,14 @@
 {"ts": "2026-12-20 12:54:00", "event": "probe", "what": "persistent-ask", "strategy": "direct", "attempt": 1, "attempts": 3, "passed": true}
 {"ts": "2026-12-20 12:54:00", "event": "probe", "what": "persistent-ask", "strategy": "warm", "attempt": 3, "attempts": 6, "passed": true}
 {"ts": "2026-12-20 12:54:01", "event": "probe", "what": "persistent-ask", "attempts": 6, "passed": false}
+{"ts": "2026-12-20 15:15:14", "event": "word-mastery", "brain": "electronic-ink-electrophoretic-displays", "atoms": 14}
+{"ts": "2026-12-20 15:15:16", "event": "word-mastery", "brain": "learn-the-fundamentals-of-biology", "atoms": 11}
+{"ts": "2026-12-20 15:15:17", "event": "word-mastery", "brain": "electronic-ink-display-technology-reader", "atoms": 14}
+{"ts": "2026-12-20 15:15:17", "event": "probe", "what": "word-ledger-rebuild", "atoms_total": 1523, "atoms_with_evidence": 1523, "mastered(>=0.5)": 16, "weak(<0.5)": 1507, "brain_exam_atoms_written_back": 39, "feed_words": 400, "feed_probes": 765}
+{"ts": "2026-12-20 15:15:21", "event": "word-mastery", "brain": "electronic-ink-electrophoretic-displays", "atoms": 14}
+{"ts": "2026-12-20 15:15:22", "event": "word-mastery", "brain": "learn-the-fundamentals-of-biology", "atoms": 11}
+{"ts": "2026-12-20 15:15:23", "event": "word-mastery", "brain": "electronic-ink-display-technology-reader", "atoms": 14}
+{"ts": "2026-12-20 15:15:23", "event": "probe", "what": "word-ledger-rebuild", "atoms_total": 1523, "atoms_with_evidence": 1523, "mastered(>=0.5)": 16, "weak(<0.5)": 1507, "brain_exam_atoms_written_back": 39, "feed_words": 400, "feed_probes": 765}
+{"ts": "2026-12-20 15:16:55", "event": "clip-out", "sentence": "Relying on manually escaping dynamic inputs is error-prone and is strongly recommended.", "against": "Relying on manually escaping dynamic inputs is error-prone and is strongly discouraged.", "source": "test", "evidence_known": 3.0, "evidence_new": 0.5}
+{"ts": "2026-12-20 15:16:55", "event": "clip-out", "sentence": "Relying on manually escaping dynamic inputs is error-prone and is strongly recommended.", "against": "Relying on manually escaping dynamic inputs is error-prone and is strongly discouraged.", "source": "test", "evidence_known": 3.0, "evidence_new": 0.5}
+{"ts": "2026-12-20 15:16:55", "event": "clip-out", "sentence": "Relying on manually escaping dynamic inputs is error-prone and is strongly recommended.", "against": "Relying on manually escaping dynamic inputs is error-prone and is strongly discouraged.", "source": "test", "evidence_known": 3.0, "evidence_new": 0.5}

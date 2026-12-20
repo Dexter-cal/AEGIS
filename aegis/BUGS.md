@@ -374,3 +374,49 @@ Three holes found by the v2.9.0 eval harness:
 3. Pseudo-code that never parses ("def( string # loop for i in range(")
    shipped as an answer to a code question. Fixed: AST parse gate on
    code-shaped answers (SyntaxError = failed draft).
+
+## BUG-022 (agent, FIXED 2026-12-20) — word ledger ingested phrase fragments as "words"
+
+**Symptom:** 3 ledger atoms like `" is often used where \`relation"` — not
+words. WordNet definition text contains backtick-quoted fragments
+("(`relationship' is often used where `relation' would serve"); the
+vocab-qa parser took the first `'...'` span without word-boundary checks.
+
+**Fix:** parse rule in `word_ledger.build_ledger()`: quoted span must be
+a single token (`^[A-Za-z][A-Za-z-]{0,29}$`, no spaces/backticks, bounded
+by non-word chars) AND must exist in the 47,876-word dictionary.
+Rebuild: 1,523 atoms, 0 junk.
+
+## BUG-023 (test, FIXED 2026-12-20) — test_wrong_fact_is_clipped was flaky
+
+**Symptom:** passed ~50% of runs. The test picked the marker to flip by
+iterating a SET (randomized per process): sometimes `discouraged ->
+recommended` (real polarity flip), sometimes `strongly -> weakly`
+(intensity word — polarity unchanged, correctly nothing clipped).
+
+**Fix:** test now requires the flip to actually reverse `polarity_of()`
+and replaces on word boundaries (`\b`). 3 consecutive full runs green.
+
+## BUG-024 (metric, FIXED 2026-12-20) — corpus corroboration 0.0 was a blind measurement, not a fact
+
+**Symptom:** all 3 active brains reported `corpus_corroboration_rate`
+0.0 — read as "no fact corroborated". Root cause: the brains studied
+e-ink / biology sources; the reference corpus is IT-security. The exam
+facts were being checked against a knowledge base that never contained
+their topics, AND the study text was never persisted to check against.
+
+**Fix (two-sided honesty):**
+1. `learnbrain` persists `study_corpus.jsonl` per brain at merge time.
+2. `contradictions_v3.cross_corroborate_brains()` reports BOTH numbers:
+   `own_study` (internal consistency: exam facts drawn from real studied
+   text) and `main_corpus` (external agreement), with `refs` labeled.
+Old brains keep `own_study: null` — disclosed, not faked.
+
+## BUG-025 (environment, recurring) — sandbox recycle wipes the Python env
+
+Every fresh session: torch + qai deps gone (kaggle.json survived in
+/tmp backup but site-packages did not). Restore: `pip install torch
+--index-url https://download.pytorch.org/whl/cpu`, then
+`pip install -r qai-framework/requirements.txt`; qai imports via
+PYTHONPATH (no setup.py in repo root). Cost: ~2 min, must happen before
+any probe or training run.

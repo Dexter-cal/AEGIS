@@ -42,6 +42,7 @@ from qai.memory import TFIDFEmbedder
 
 DATA_PATH = os.path.join(AEGIS_DIR, "synapse_data", "concepts.jsonl")
 BRIDGE_LOG = os.path.join(AEGIS_DIR, "artifacts", "synapse_bridges.jsonl")
+SIM_ONLY_MIN = 0.35        # weak-bridge floor (no shared role, similarity only)
 
 # --------------------------------------------------------------------------
 # the role lexicon: an abstract role fires only if its pattern is IN the
@@ -135,9 +136,15 @@ class Synapse:
         self._bridges = None
 
     # ------------------------------------------------------------ bridges
-    def find_bridges(self, top_k: int = 40) -> list:
+    def find_bridges(self, top_k: int = 40,
+                     allow_sim_only: bool = False) -> list:
         """Every concept pair from different domains that shares a role,
-        with the role evidence and the definition-similarity score."""
+        with the role evidence and the definition-similarity score.
+
+        allow_sim_only adds WEAK bridges: pairs with no shared role but
+        definition similarity >= SIM_ONLY_MIN. They are labeled
+        "sim-only" and ranked below every role-proven bridge — visible,
+        but never dressed up as proven."""
         if self._bridges is not None:
             return self._bridges[:top_k]
         cos = self._cosine_matrix()
@@ -147,18 +154,29 @@ class Synapse:
             if a["domain"] == b["domain"]:
                 continue
             shared = a["roles"] & b["roles"]
-            if not shared:
-                continue
-            out.append({
-                "role": sorted(shared)[0],
-                "roles": sorted(shared),
-                "a": {"domain": a["domain"], "concept": a["concept"],
-                      "evidence": a["def"]},
-                "b": {"domain": b["domain"], "concept": b["concept"],
-                      "evidence": b["def"]},
-                "sim": round(float(cos[i][j]), 3),
-            })
-        out.sort(key=lambda x: (-len(x["roles"]), -x["sim"],
+            if shared:
+                out.append({
+                    "role": sorted(shared)[0],
+                    "roles": sorted(shared),
+                    "a": {"domain": a["domain"], "concept": a["concept"],
+                          "evidence": a["def"]},
+                    "b": {"domain": b["domain"], "concept": b["concept"],
+                          "evidence": b["def"]},
+                    "sim": round(float(cos[i][j]), 3),
+                })
+            elif allow_sim_only and float(cos[i][j]) >= SIM_ONLY_MIN:
+                out.append({
+                    "role": "sim-only",
+                    "roles": [],
+                    "weak": True,
+                    "a": {"domain": a["domain"], "concept": a["concept"],
+                          "evidence": a["def"]},
+                    "b": {"domain": b["domain"], "concept": b["concept"],
+                          "evidence": b["def"]},
+                    "sim": round(float(cos[i][j]), 3),
+                })
+        out.sort(key=lambda x: (x.get("weak", False),
+                                -len(x["roles"]), -x["sim"],
                                 x["role"], x["a"]["concept"]))
         self._bridges = out
         return out[:top_k]
@@ -195,6 +213,8 @@ class Synapse:
             hyps.append({
                 "type": "cross_domain_hypothesis",
                 "role": role,
+                "weak": bool(br.get("weak")),
+                "domains": [a["domain"], b["domain"]],
                 "bridge": f"{a['concept']} ({a['domain']}) <-> "
                           f"{b['concept']} ({b['domain']})",
                 "scenario": scenario,
@@ -203,10 +223,84 @@ class Synapse:
                             f"equivalent of {a['concept']}?",
                 "evidence": [a["evidence"], b["evidence"]],
                 "similarity": br["sim"],
-                "status": "analogy hypothesis — untested",
+                "status": ("weak analogy hypothesis — untested "
+                           "(similarity only, no shared role)")
+                          if br.get("weak")
+                          else "analogy hypothesis — untested",
                 "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
             })
         return hyps
+
+    # ------------------------------------------------- hypothesis testing
+    def test_hypothesis(self, hyp: dict, epochs: int = 60) -> dict:
+        """Pre/post learning test for one bridge hypothesis.
+
+        The claim under test: the shared abstract role is a REAL shared
+        structure. Falsifiable prediction: a tiny model that STUDIED the
+        role's neighborhood (other role-firing concepts from both
+        domains, bridge pair excluded from study) should find the
+        bridge's own two evidence sentences more predictable than an
+        untrained control does. That is genuine transfer of structure,
+        not memorization — the tested sentences were never trained on.
+
+        Honest outcomes only:
+          transfer confirmed  -> post NLL < pre NLL by >= 10%
+          no transfer         -> gain < 10%; the hypothesis STAYS unproven
+        """
+        import numpy as np
+        from learnbrain import _train_brain, _untrained_control
+        from improver import perplexity
+        from qai.tokenizers import WordTokenizer
+        role = hyp.get("role")
+        a_dom, b_dom = hyp.get("domains") or (None, None)
+        if not a_dom or not b_dom:
+            return {"ok": False, "why": "hypothesis has no domain pair"}
+        probe_sents = list(hyp["evidence"])
+        if role and role != "sim-only":
+            study = [c["def"] for c in self.concepts
+                     if c["domain"] in (a_dom, b_dom)
+                     and c["def"] not in probe_sents
+                     and role in c["roles"]]
+        else:
+            study = [c["def"] for c in self.concepts
+                     if c["domain"] in (a_dom, b_dom)
+                     and c["def"] not in probe_sents]
+        if len(study) < 4:
+            return {"ok": False, "why": f"only {len(study)} study sentences "
+                    "in the role neighborhood — not testable, status stays "
+                    "untested"}
+        study = study[:40]
+        n_hold = max(2, int(len(study) * 0.2))
+        rng = np.random.RandomState(7)
+        hold = [study[i] for i in rng.permutation(len(study))[:n_hold]]
+        train = [s for s in study if s not in hold]
+        tok = WordTokenizer(lowercase=True, min_freq=1, max_vocab=4000)
+        tok.fit(train + probe_sents)
+        hp = dict(d_model=128, n_layers=2, epochs=epochs)
+        brain = _train_brain(train, hp, tok)
+        control = _untrained_control(hp, tok, train)
+        pre = perplexity(control, tok, probe_sents)
+        post = perplexity(brain, tok, probe_sents)
+        gain = round((pre - post) / max(pre, 1e-9), 3)
+        confirmed = bool(post < pre and gain >= 0.10)
+        result = {
+            "pre_nll": round(pre, 2), "post_nll": round(post, 2),
+            "gain": gain, "transfer_confirmed": confirmed,
+            "study_sents": len(train), "held_out_probe": True,
+        }
+        hyp["tested"] = result
+        hyp["status"] = (
+            f"tested: {'transfer confirmed' if confirmed else 'no transfer'} "
+            f"(pre {result['pre_nll']} -> post {result['post_nll']}, "
+            f"gain {gain:.0%}); probe sentences never trained on"
+        ) + (" — weak sim-only bridge" if hyp.get("weak") else "")
+        with open(BRIDGE_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"type": "hypothesis_test", "bridge":
+                                hyp["bridge"], "role": role, **result,
+                                "ts": time.strftime(
+                                    "%Y-%m-%d %H:%M:%S")},
+                               ensure_ascii=False) + "\n")
+        return {"ok": True, **result, "status": hyp["status"]}
 
     def imagine(self, n: int = 5, domains: list | None = None,
                 seed: int | None = None, log: bool = True) -> list:

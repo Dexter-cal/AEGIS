@@ -304,11 +304,18 @@ def clip_learning_stream(sents: list, store: list | None = None,
 # cross-corroboration: brains vs the whole knowledge base
 # --------------------------------------------------------------------------
 def cross_corroborate_brains() -> list:
-    """For each active brain's exam facts, check 6-gram agreement with the
-    clean corpus. Honest metric: corpus_corroboration_rate per brain."""
+    """For each active brain's exam facts, check 6-gram agreement with TWO
+    references, reported separately:
+      - study_corpus.jsonl in the brain dir (what it actually read):
+        measures INTERNAL consistency — did exam facts come from real
+        studied text, or are they synthetic noise?
+      - chunks_v2_clean.jsonl (the agent's wider knowledge base):
+        measures EXTERNAL agreement — facts the wider base corroborates.
+    Honest: a brain whose study corpus was never persisted checks only
+    against the main corpus and says so."""
     import numpy as np
-    blob = open(os.path.join(CORPUS_DIR, "chunks_v2_clean.jsonl"),
-                encoding="utf-8").read().lower()
+    main_blob = open(os.path.join(CORPUS_DIR, "chunks_v2_clean.jsonl"),
+                     encoding="utf-8").read().lower()
     reg_path = os.path.join(AEGIS_DIR, "brains", "registry.json")
     reg = json.load(open(reg_path))
     out = []
@@ -322,22 +329,38 @@ def cross_corroborate_brains() -> list:
         rows = rep.get("quiz") or []
         if not rows:
             continue
-        n_ok = 0
-        for row in rows:
-            words = re.findall(r"[a-z0-9]+", row.get("sentence", "")
-                               .lower()) or \
-                re.findall(r"[a-z0-9]+", row.get("prefix", "").lower())
+        study_path = os.path.join(r["dir"], "study_corpus.jsonl")
+        study_blob = ""
+        refs = ["main-corpus"]
+        if os.path.exists(study_path):
+            study_blob = open(study_path, encoding="utf-8").read().lower()
+            refs.insert(0, "own-study")
+
+        def _ok(blob: str, row: dict) -> bool:
+            words = re.findall(r"[a-z0-9]+", row.get("sentence", "").lower()) \
+                or re.findall(r"[a-z0-9]+", row.get("prefix", "").lower())
             grams = [" ".join(words[i:i + 6])
                      for i in range(max(len(words) - 6, 0))][:40]
-            if any(g in blob for g in grams if len(g) > 20):
-                n_ok += 1
-        rate = round(n_ok / len(rows), 2)
-        r["corpus_corroboration_rate"] = rate
-        r["corpus_corroboration_ts"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            return any(g in blob for g in grams if len(g) > 20)
+
+        n_study = n_main = 0
+        for row in rows:
+            if study_blob and _ok(study_blob, row):
+                n_study += 1
+            if _ok(main_blob, row):
+                n_main += 1
+        rate_study = round(n_study / len(rows), 2) if study_blob else None
+        rate_main = round(n_main / len(rows), 2)
+        r["corpus_corroboration_rate"] = rate_study if rate_study is not None \
+            else rate_main          # back-compat: best available number
+        r["corroboration"] = {"refs": refs,
+                              "own_study": rate_study,
+                              "main_corpus": rate_main,
+                              "ts": time.strftime("%Y-%m-%d %H:%M:%S")}
         out.append({"slug": slug, "quiz_items": len(rows),
-                    "corroborated": n_ok, "rate": rate})
+                    "own_study": rate_study, "main_corpus": rate_main})
         journal.log_event("probe", what="corpus-corroboration", brain=slug,
-                          rate=rate)
+                          own_study=rate_study, main_corpus=rate_main)
     json.dump(reg, open(reg_path, "w"), indent=1)
     return out
 
