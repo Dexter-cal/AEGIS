@@ -88,13 +88,35 @@ import qai
 from qai.tokenizers.bpe_fast import BPETokenizerFast
 print(f"[qai] framework {qai.__version__}", flush=True)
 
+# tokenizer resolution chain (v10 lesson: the aegis-v5-pretrain dataset
+# no longer resolves — never hard-depend on one mount path):
+#   1. the v5-pretrain dataset mount (if it exists again)
+#   2. ANY tokenizer.json anywhere under /kaggle/input (kernel outputs,
+#      dataset mounts, wildcard names like core_tokenizer.json handled
+#      by the third fallback)
+#   3. the tokenizer shipped in the cloned AEGIS repo (v9 round artifact)
 DATA = "/kaggle/input/datasets/henrycalvin/aegis-v5-pretrain"
-if not os.path.exists(os.path.join(DATA, "tokenizer.json")):
-    for _root, _dirs, _files in os.walk("/kaggle/input"):
-        if "tokenizer.json" in _files:
-            DATA = _root
-            break
 TOK_PATH = os.path.join(DATA, "tokenizer.json")
+if not os.path.exists(TOK_PATH):
+    found = None
+    for _root, _dirs, _files in os.walk("/kaggle/input"):
+        for _f in _files:
+            if _f == "tokenizer.json" or _f.endswith("tokenizer.json"):
+                found = os.path.join(_root, _f)
+                break
+        if found:
+            break
+    if found:
+        TOK_PATH = found
+    else:
+        _repo_tok = "/kaggle/working/AEGIS/artifacts/v9/core_tokenizer.json"
+        if os.path.exists(_repo_tok):
+            TOK_PATH = _repo_tok
+        else:
+            raise RuntimeError("no tokenizer.json found in /kaggle/input "
+                               "or in the cloned AEGIS repo — aborting "
+                               "(refusing to train with a mismatched "
+                               "tokenizer)")
 print(f"[tokenizer] loading {TOK_PATH}", flush=True)
 tok = BPETokenizerFast.load(TOK_PATH)
 HF_TOK = tok._tok
