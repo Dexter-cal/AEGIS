@@ -973,6 +973,11 @@ from . import benchmarks
 # Test-time scaling (chain-of-thought, self-consistency, tree-of-thoughts, verification)
 from .test_time_scaling import ChainOfThought, SelfConsistency, TreeOfThoughts, VerificationGuided, BestOfNWithVerifier, ReasoningChain
 
+# Cognitive persistence (try again without fatigue: attempt budget, strategy rotation, failure memory)
+from .iterative import (
+    AttemptBudget, StrategyTape, TryLoop, TryResult, BudgetExhausted,
+)
+
 # CUDA kernels + hardware detection (auto-select device, FlashAttention, PagedAttention)
 from .cuda_kernels import (
     DeviceInfo, HardwareDetector, CudaKernelManager,

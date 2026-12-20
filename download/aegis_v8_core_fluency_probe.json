@@ -1,0 +1,106 @@
+{
+ "ts": "2026-12-19T09:26:53",
+ "model": "v8 run-2 core (accepted, sft ppl 56.46)",
+ "results": {
+  "greeting": {
+   "q": "user: hello! how are you today?\naegis:",
+   "a": " 5:1\nAegis: 1:1\nAegis: 2:1\nAegis: 1:1\nWhat are you thinking about? Should you think of this?\nThe other question in this entry is the number of words created by all the people that use the",
+   "coh": {
+    "words": 32,
+    "distinct": 24,
+    "rep": 0.27,
+    "coherent": true
+   }
+  },
+  "reply-chain": {
+   "q": "user: i am good, thanks! what did you learn this week?\naegis:",
+   "a": " These are just a few of the most common and find it actually displayed on the Internet (the social media) page. They are talking about people speaking and staying out of school, but also very well. The Internet is pretty easy to do with people, especially if ",
+   "coh": {
+    "words": 52,
+    "distinct": 42,
+    "rep": 0.25,
+    "coherent": true
+   }
+  },
+  "identity": {
+   "q": "user: who are you?\naegis:",
+   "a": " you\u2019re not!\naegis: you\u2019re not.\naegis: you\u2019re not.\naegis: you\u2019re.\nbegis: you\u2019re.\naegis: you\u2019re.\naegis: you\u2019re",
+   "coh": {
+    "words": 23,
+    "distinct": 5,
+    "rep": 0.75,
+    "coherent": false
+   }
+  },
+  "smalltalk": {
+   "q": "user: what is your favorite color and why?\naegis:",
+   "a": " This type of color is a language of the same kind as the hat, but the same comes under the same type of color.\naegis: This type of color is a kind of color that is a color that is used to link the different colors of the hat.The introduction of green",
+   "coh": {
+    "words": 50,
+    "distinct": 23,
+    "rep": 0.46,
+    "coherent": false
+   }
+  },
+  "tech": {
+   "q": "Q: what is a firewall?\nA:",
+   "a": " an administrator\u2019s name, and the location (in which it is located)\nB: abury\u2019s name, and the location (in which it is located)\nC: abury\u2019s name, and the location (in which it is located)\nC: abury\u2019",
+   "coh": {
+    "words": 32,
+    "distinct": 12,
+    "rep": 0.62,
+    "coherent": false
+   }
+  },
+  "math": {
+   "q": "Q: what is 17 plus 25?\nA:",
+   "a": " What is 17 plus 25?\nA: What is 17 plus 25?\nC: What is 17 plus 25?\nD: How do you know if you are to recall the 17 plus 25?\nA: What is 17 plus 25?\nB: What is 17 plus 25?\n",
+   "coh": {
+    "words": 26,
+    "distinct": 12,
+    "rep": 0.58,
+    "coherent": false
+   }
+  },
+  "humor": {
+   "q": "user: tell me a joke!\naegis:",
+   "a": " say I love you nonpoint him with what I want, and when he really is saying, I can find another person else laughing me with me.\n5/5/5/404\n\nBut how can you see that even though your friend is the first woman who has been told",
+   "coh": {
+    "words": 41,
+    "distinct": 36,
+    "rep": 0.18,
+    "coherent": true
+   }
+  },
+  "empathy": {
+   "q": "user: i had a rough day, anything nice to say?\naegis:",
+   "a": " As you and your family begin to understand, there are many different styles of practice.\n- Quick Daily: These people were a great choice for everyone, and they were seen as fun.The Curiosity rover will be drive down from the surface, in red and mid angles.dec",
+   "coh": {
+    "words": 48,
+    "distinct": 42,
+    "rep": 0.15,
+    "coherent": true
+   }
+  },
+  "goodbye": {
+   "q": "user: okay, talk to you later!\naegis:",
+   "a": " I was by the way of a conversation. I was a great personal friend, but a bit of a nice friend.\naegis: I was very happy with what I was doing over a long time.\nbef: I was quite happy with what I was doing over a long time",
+   "coh": {
+    "words": 37,
+    "distinct": 23,
+    "rep": 0.37,
+    "coherent": true
+   }
+  },
+  "dictionary": {
+   "q": "What does generosity mean? generosity means",
+   "a": " that it is a you Who, who, who, and who, who, have the same rights. This initial self-determination is generally defined as the individual who went to a people part of the party to purchase or purchasing goods, or they will never escape to the control of thei",
+   "coh": {
+    "words": 48,
+    "distinct": 35,
+    "rep": 0.23,
+    "coherent": true
+   }
+  }
+ }
+}
