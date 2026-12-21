@@ -1,0 +1,151 @@
+{"text": "If more than a few SSL certificates are used for the server OCSP responses are stored in the SSL stapling cache."}
+{"text": "The path on the SSLStaplingCache directive (e.g., logs/ ) should match the one on the SSLSessionCache directive."}
+{"text": "Limit Up to 1,152 consecutive authorization failures per identifier can be incurred by one account."}
+{"text": "Because the client can obtain the certificate revocation status from the server, without requiring an extra connection from the client to the Certificate Authority, OCSP Stapling is the preferred way for the revocation status to be obtained."}
+{"text": "Once exceeded, the account is prevented from requesting new certificates for that identifier."}
+{"text": "There are two ways to do this, using either mod_auth_basic or SSLRequire ."}
+{"text": "We believe these rate limits are high enough to work for most people by default."}
+{"text": "You can confirm that a server certificate points to an OCSP responder using the openssl command-line program, as follows: $ openssl x509 -in ./www.example.com.crt -text | grep 'OCSP.*http' OCSP - URI:http://ocsp.example.com If the OCSP URI is provided and the web server can communicate to it directl"}
+{"text": "The ability to request new certificates for the same exact set of identifiers refills at a rate of 1 certificate every 34 hours."}
+{"text": "How can I create an SSL server which accepts all types of ciphers in general, but requires a strong cipher for access to a particular URL?"}
+{"text": "Refer to the documentation for the SSLStaplingFakeTryLater , SSLStaplingResponderTimeout , and SSLStaplingReturnResponderErrors directives."}
+{"text": "How can I force clients to authenticate using certificates for a particular URL, but still allow arbitrary clients to access the rest of the server?"}
+{"text": "You should be able to successfully make the same request after the provided date and time."}
+{"text": "Let's Encrypt is a free, automated, and open Certificate Authority brought to you by the nonprofit Internet Security Research Group (ISRG) ."}
+{"text": "This particular SSLStaplingCache directive requires mod_socache_shmcb (from the shmcb prefix on the directive's argument)."}
+{"text": "Most certificates contain the address of an OCSP responder maintained by the issuing Certificate Authority, and mod_ssl can communicate with that responder to obtain a signed response that can be sent to clients communicating with the server."}
+{"text": "Workaround If you&rsquo;ve hit this limit, you can change the set of identifiers by adding blog.example.com to request additional certificates."}
+{"text": "The ability to incur authorization failures refills at a rate of 1 per identifier every day and resets to zero if an authorization for that identifier is successfully validated."}
+{"text": "Revoking certificates does not reset rate limits, because the resources used to issue those certificates have already been consumed."}
+{"text": "Before a certificate can be issued, all authorizations in the order must be successfully validated."}
+{"text": "Rate Limits - Let&#39;s Encrypt Languages English Català Čeština Dansk Deutsch Greek Español Suomi Français עברית Magyar Bahasa Indonesia Italiano 日本語 한국어 Polish Português do Brasil Русский සිංහල Srpski Svenska தமிழ் Thai Türkçe Українська Tiếng Việt 简体中文 繁體中文 Skip navigation links Documentation Get"}
+{"text": "For example, if you requested a certificate for the identifiers [192.168.1.1, www.example.com, example.com] , you could request four more certificates for [192.168.1.1, www.example.com, example.com] before hitting the New Certificates per Exact Set of Identifiers rate limit."}
+{"text": "When testing or troubleshooting your applications, we recommend configuring your client to use our staging environment , which has significantly higher limits."}
+{"text": "Authorization Failures per Identifier per Account An authorization is generated for each identifier (DNS name or IP address) included in an order."}
+{"text": "SSL/TLS Strong Encryption: How-To - Apache HTTP Server Version 2.4 Modules | Directives | FAQ | Glossary | Sitemap | Report a bug Apache HTTP Server Version 2.4 Apache &gt; HTTP Server &gt; Documentation &gt; Version 2.4 &gt; SSL/TLS SSL/TLS Strong Encryption: How-To Available Languages: en | fr Thi"}
+{"text": "SSLVerifyClient optional SSLVerifyDepth 1 SSLOptions +FakeBasicAuth +StrictRequire SSLRequire %{SSL_CIPHER_USEKEYSIZE} &gt;= 128 # Force clients from the Internet to use HTTPS RewriteEngine on RewriteCond \"%{REMOTE_ADDR}\" \"!^192\\.168\\.1\\.[0-9]+$\" RewriteCond \"%{HTTPS}\" \"!=on\" RewriteRule \".\" \"-\" [F]"}
+{"text": "If you&rsquo;re working on integrating Let&rsquo;s Encrypt as a provider or with a large website please review our Integration Guide ."}
+{"text": "Note that firewall rules that control outbound connections from the web server may need to be adjusted."}
+{"text": "See the individual directive documentation for SSLStaplingReturnResponderErrors , SSLStaplingResponderTimeout , SSLStaplingStandardCacheTimeout , and SSLStaplingErrorCacheTimeout for details."}
+{"text": "How can I require HTTPS with strong ciphers, and either basic authentication or client certificates, for access to part of the Intranet website, for clients coming from the Internet?"}
+{"text": "If you&rsquo;re actively developing or testing a Let&rsquo;s Encrypt client, please utilize our staging environment instead of the production API."}
+{"text": "ARI Renewals Renewals coordinated by ARI offer the unique benefit of being exempt from all rate limits."}
+{"text": "In new.blog.example.co.uk , the registered domain is example.co.uk ."}
+{"text": "With more than a few certificates, the stapling cache size (32768 bytes in the example above) may need to be increased."}
+{"text": "Error message AH01929 will be logged in case of an error storing a response."}
+{"text": "While the responses are typically a few hundred to a few thousand bytes in size, mod_ssl supports OCSP responses up to around 10K bytes in size."}
+{"text": "You can get a list of certificates issued for your registered domain by searching crt.sh or Censys , which use the public Certificate Transparency logs."}
+{"text": "# This reduces load on OCSP responders and avoids transient # errors caused by frequent queries: SSLStaplingStandardCacheTimeout 172800 # Retry failed OCSP queries after 60 seconds instead of the # default 600s: SSLStaplingErrorCacheTimeout 60 These settings address common issues where default OCSP "}
+{"text": "Requesting an Override If you are a large hosting provider or organization working on a Let&rsquo;s Encrypt integration, we have a rate limiting form that can be used to request higher rate limits."}
+{"text": "Validation failures when using the HTTP-01 and TLS-ALPN-01 methods usually stem from network or firewall configurations that prevent Let&rsquo;s Encrypt validation servers from reaching your server."}
+{"text": "# require a client certificate which has to be directly # signed by our CA certificate in ca.crt SSLVerifyClient require SSLVerifyDepth 1 SSLCACertificateFile \"conf/ssl.crt/ca.crt\" How can I force clients to authenticate using certificates for a particular URL, but still allow arbitrary clients to a"}
+{"text": "Be aware that these new orders would not be considered renewals."}
+{"text": "Each of these new orders would be considered renewals and would be exempt from the New Orders per Account and New Certificates per Registered Domain rate limits."}
+{"text": "If you&rsquo;ve hit a rate limit, we don&rsquo;t have a way to temporarily reset it."}
+{"text": "If mod_ssl logs error AH02217 AH02217: ssl_stapling_init_cert: Can't retrieve issuer certificate!"}
+{"text": "We use the Public Suffix List to identify registered domains."}
+{"text": "Limit Up to 5 certificates can be issued per exact same set of identifiers every 7 days."}
+{"text": "Remember that you can configure the LogLevel per module to suite your needs."}
+{"text": "A single certificate can include up to 100 identifiers (DNS names or IP addresses) depending on the certificate profile selected."}
+{"text": "If you&rsquo;re requesting a certificate for an IP address, we also try to treat the most common allocation (what you&rsquo;d get from your ISP or hosting provider) as the &ldquo;registered domain.&rdquo; For IPv4 addresses, we treat the exact address as the registered domain."}
+{"text": "In this case, you should establish a password database containing all clients allowed, as follows: SSLVerifyClient none SSLCACertificateFile \"conf/ssl.crt/ca.crt\" SSLCACertificatePath \"conf/ssl.crt\" &lt;Directory \"/usr/local/apache2/htdocs/secure/area\"&gt; SSLVerifyClient require SSLVerifyDepth 5 SS"}
+{"text": "How can I create an SSL server which accepts strong encryption only?"}
+{"text": "For IPv6 addresses, we treat the containing /64 range as the registered domain."}
+{"text": "Non-ARI Renewals If your client or hosting provider has yet to add support for ARI, your order can still be considered a renewal of an earlier certificate if it contains the exact same set of identifiers, ignoring capitalization and the order of identifiers."}
+{"text": "The key to doing this is checking that part of the client certificate matches what you expect."}
+{"text": "If it was not configured as part of enabling SSL, the AH02217 error will be issued when stapling is enabled, and an OCSP response will not be provided for clients using the certificate."}
+{"text": "The ability to create new accounts refills at a rate of 1 account every 18 minutes."}
+{"text": "Account Registration Limits The following limits apply when subscribers request a new account using the new-account API endpoint."}
+{"text": "In order to support OCSP Stapling when a particular server certificate is used, the certificate chain for that certificate must be configured."}
+{"text": "Once exceeded, this limit is enforced by preventing any new orders for the same identifier, by the same account until the limit resets."}
+{"text": "Obviously, a server-wide SSLCipherSuite which restricts ciphers to the strong variants, isn't the answer here."}
+{"text": "How can I allow only clients who have certificates to access a particular URL, but allow all clients to access the rest of the server?"}
+{"text": "How Our Rate Limits Work Limits are calculated, per request, using a token bucket algorithm."}
+{"text": "Overrides To exceed this limit, you must request an override for the specific registered domain or an account."}
+{"text": "Consecutive Authorization Failures per Identifier per Account Similar to Authorization Failures per Identifier per Account but only applies to consecutive failures."}
+{"text": "Certificate Issuance Limits The following limits apply when subscribers request a new certificate using the new-order API endpoint."}
+{"text": "Clients that support ARI periodically check with Let&rsquo;s Encrypt servers to determine if your existing certificate should be renewed."}
+{"text": "When the optimal renewal window is reached the client requests a new order explicitly indicating the certificate it replaces."}
+{"text": "The ability to create new orders refills at a rate of 1 order every 36 seconds."}
+{"text": "However, mod_ssl can be reconfigured within Location blocks, to give a per-directory solution, and can automatically force a renegotiation of the SSL parameters to meet the new configuration."}
+{"text": "Because the response obtained by the server can be reused for all clients using the same certificate during the time that the response is valid, the overhead for the server is minimal."}
+{"text": "Typically, this validation method requires you to create a CNAME record in your main DNS zone, enabling your client to set the necessary DNS records during the validation process."}
+{"text": "Each time the subscriber attempts to request a certificate they will receive an error containing a link to our Self-Service Portal where they can unpause issuance for the paused identifier and up to 49,999 additional paused identifiers associated with their account."}
+{"text": "LoadModule ssl_module modules/mod_ssl.so Listen 443 &lt;VirtualHost *:443&gt; ServerName www.example.com SSLEngine on SSLCertificateFile \"/path/to/www.example.com.cert\" SSLCertificateKeyFile \"/path/to/www.example.com.key\" &lt;/VirtualHost&gt; Cipher Suites and Enforcing Strong Security &para; How ca"}
+{"text": "This module is usually enabled already for SSLSessionCache or on behalf of some module other than mod_ssl ."}
+{"text": "The following settings are recommended for production use: # Do not pass OCSP responder errors to clients: SSLStaplingReturnResponderErrors off # Reduce the OCSP responder timeout from the default 10s: SSLStaplingResponderTimeout 4 # Cache valid OCSP responses for 48 hours (default: 1 hour)."}
+{"text": "You can either make requests in bursts—up to the full limit—or space out your requests to avoid the risk of being limited."}
+{"text": "These are enforced by our load balancers and are designed to protect the ACME API from being overwhelmed by clients that make too many requests at once."}
+{"text": "The following enables only the strongest ciphers: SSLCipherSuite HIGH:!aNULL:!MD5 While with the following configuration you specify a preference for specific speed-optimized ciphers (which will be selected by mod_ssl, provided that they are supported by the client): SSLCipherSuite RC4-SHA:AES128-SH"}
+{"text": "Limit Up to 5 authorization failures per identifier can be incurred by one account every hour."}
+{"text": "The ability to issue new certificates for the same registered domain refills at a rate of 1 certificate every 202 minutes."}
+{"text": "Basic Configuration Example Cipher Suites and Enforcing Strong Security OCSP Stapling Client Authentication and Access Control Logging Basic Configuration Example &para; Your SSL configuration will need to contain, at minimum, the following directives."}
+{"text": "Available Languages: en | fr Copyright 2026 The Apache Software Foundation."}
+{"text": "httpd.passwd /C=DE/L=Munich/O=Snake Oil, Ltd./OU=Staff/CN=Foo:xxj31ZMTZzkVA /C=US/L=S.F./O=Snake Oil, Ltd./OU=CA/CN=Bar:xxj31ZMTZzkVA /C=US/L=L.A./O=Snake Oil, Ltd./OU=Dev/CN=Quux:xxj31ZMTZzkVA When your clients are all part of a common hierarchy, which is encoded into the DN, you can match them mor"}
+{"text": "We have intentionally set this limit relatively low to prevent buggy systems or software under development from rapidly consuming the capacity of other rate limits."}
+{"text": "Usually this means checking all or part of the Distinguished Name (DN), to see if it contains some known string."}
+{"text": "Common Causes Before you begin troubleshooting, we recommend you set your client to use our staging environment ."}
+{"text": "All you need to do is to create client certificates signed by your own CA certificate ( ca.crt ) and then verify the clients against this certificate."}
+{"text": "This environment has significantly higher limits, which can help you identify and resolve issues without consuming your production limits."}
+{"text": "On the other hand, on a very busy server, level info may already be too much."}
+{"text": "It takes a few weeks to process requests, so this form is not suitable if you just need to reset a rate limit faster than it resets on its own."}
+{"text": "New Registrations per IP Address Up to 10 accounts can be created from a single IP address every 3 hours."}
+{"text": "# Additionally allow client certs as alternative to basic auth."}
+{"text": "New Certificates per Registered Domain A registered domain is, generally speaking, the part of the domain you purchased from your domain name registrar."}
+{"text": "Client Authentication and Access Control &para; How can I force clients to authenticate using certificates?"}
+{"text": "SSLCACertificateFile \"conf/ssl.crt/company-ca.crt\" &lt;Directory \"/usr/local/apache2/htdocs\"&gt; # Outside the subarea only Intranet access is granted Require ip 192.168.1.0/24 &lt;/Directory&gt; &lt;Directory \"/usr/local/apache2/htdocs/subarea\"&gt; # Inside the subarea any Intranet access is allowe"}
+{"text": "Overrides To exceed this limit, you must request an override for a specific account."}
+{"text": "To force clients to authenticate using certificates for a particular URL, you can use the per-directory reconfiguration features of mod_ssl : SSLVerifyClient none SSLCACertificateFile \"conf/ssl.crt/ca.crt\" &lt;Location \"/secure/area\"&gt; SSLVerifyClient require SSLVerifyDepth 1 &lt;/Location&gt; How"}
+{"text": "Limit Up to 300 new orders can be created by a single account every 3 hours."}
+{"text": "The following sections highlight the most common situations which require further modification to the configuration."}
+{"text": "This configuration should remain outside of your HTTPS virtual host, so that it applies to both HTTPS and HTTP."}
+{"text": "If your request exceeds the capacity of more than one of our limits, we will always return the error message for the limit that resets furthest in the future."}
+{"text": "Failures per Day Time to Pause 1 ∞ (never paused) 2 1,152 days (3.16 years) 5 288 days (9.46 months) 10 128 days (4.21 months) 15 82 days (2.70 months) 20 61 days (1.99 months) 30 40 days 40 30 days 120 10 days Common Causes Before you begin troubleshooting, we recommend you set your client to use o"}
+{"text": "Tuning OCSP Stapling for production The default OCSP stapling settings are conservative and may result in excessive queries to OCSP responders, timeouts, or error responses being cached for too long."}
+{"text": "However, unlike ARI renewals, these orders would still be subject to Authorization Failures per Identifier per Account and New Certificates per Exact Set of Identifiers ."}
+{"text": "You are strongly encouraged to read the rest of the SSL documentation, and arrive at a deeper understanding of the material, before progressing to the advanced techniques."}
+{"text": "The mod_auth_basic method is generally required when the certificates are completely arbitrary, or when their DNs have no common fields (usually the organization, etc.)."}
+{"text": "Overall Requests Limit In addition to our account registration and certificate issuance limits, there are per-endpoint overall request limits that apply per-IP address."}
+{"text": "If you request a certificate for only 1 identifier, such as example.co.uk , then the exact set of identifiers would be [example.co.uk] ."}
+{"text": "This is a global limit, and all new order requests, regardless of which account submits them, count towards this limit."}
+{"text": "The ability to incur authorization failures refills at a rate of 1 per identifier every 12 minutes."}
+{"text": "For performance reasons, it&rsquo;s better to use fewer identifiers per certificate whenever you can."}
+{"text": "Don&rsquo;t worry, your capacity for that limit will gradually refill over time, allowing you to make more requests without any additional action on your part."}
+{"text": "Validation failures when using the DNS-01 method often result from missed steps or typos during the initial setup process."}
+{"text": "Legal Address 548 Market St, PMB 77519 San Francisco , CA 94104-5401 USA Send all mail or inquiries to: PO Box 18666 Minneapolis , MN 55418-0666 USA Subscribe for email updates about Let&#39;s Encrypt and other ISRG projects &copy; 2026 Internet Security Research Group GitHub LinkedIn Terms Privacy "}
+{"text": "OCSP response: ====================================== OCSP Response Data: OCSP Response Status: successful (0x0) Response Type: Basic OCSP Response ..."}
+{"text": "This approach provides flexibility in how you use your allotted requests."}
+{"text": "Common Causes Reinstalling your client multiple times to troubleshoot an unknown error, or deleting your ACME client&rsquo;s configuration data each time you deploy your application, are common ways to hit this limit."}
+{"text": "Once general SSL support has been configured properly, enabling OCSP Stapling generally requires only very minor modifications to the httpd configuration &mdash; the addition of these two directives: SSLUseStapling On SSLStaplingCache \"shmcb:logs/ssl_stapling(32768)\" These directives are placed at g"}
+{"text": "For instance, in www.example.com , the registered domain is example.com ."}
+{"text": "New Certificates per Exact Set of Identifiers If you request a certificate for 192.168.1.1 , example.com and login.example.com , the &ldquo;exact set of identifiers&rdquo; is [192.168.1.1, example.com, login.example.com] ."}
+{"text": "For more information please see Retrying After Hitting Rate Limits ."}
+{"text": "If you enabled an SSL session cache using a mechanism other than mod_socache_shmcb , use that alternative mechanism for SSLStaplingCache as well."}
+{"text": "The ability to create new accounts refills at a rate of 1 account every 22 seconds."}
+{"text": "New Registrations per IPv6 Range Up to 500 accounts can be created from a single /48 IPv6 subnet every 3 hours."}
+{"text": "For example: too many new registrations (10) from this IP address in the last 3h0m0s, retry after 1970-01-01 00:18:15 UTC."}
+{"text": "If the OCSP responder is slow or unreliable Several directives are available to handle timeouts and errors."}
+{"text": "We recommend that large integrators prefer a design which uses one account for many customers ."}
+{"text": "Modules | Directives | FAQ | Glossary | Sitemap | Report a bug"}
+{"text": "I still want to allow plain HTTP access for clients on the Intranet."}
+{"text": "New Orders per Account Each time you request a certificate from Let&rsquo;s Encrypt, a new order is created."}
+{"text": "When you know all of your users (eg, as is often the case on a corporate Intranet), you can require plain certificate authentication."}
+{"text": "Other benefits of eliminating the communication between clients and the Certificate Authority are that the client browsing history is not exposed to the Certificate Authority and obtaining status is more reliable by not depending on potentially heavily loaded Certificate Authority servers."}
+{"text": "Refer to the SSLCertificateChainFile and SSLCertificateFile for instructions for configuring the certificate chain."}
+{"text": "This can be done as follows: # be liberal in general SSLCipherSuite ALL:!aNULL:RC4+RSA:+HIGH:+MEDIUM:+LOW:+EXP:+eNULL &lt;Location \"/strong/area\"&gt; # but https://hostname/strong/area/ and below # requires strong ciphers SSLCipherSuite HIGH:!aNULL:!MD5 &lt;/Location&gt; OCSP Stapling &para; The Onl"}
+{"text": "For example: SSLSessionCache \"dbm:logs/ssl_scache\" SSLStaplingCache \"dbm:logs/ssl_stapling\" You can use the openssl command-line program to verify that an OCSP response is sent by your server: $ openssl s_client -connect www.example.com:443 -status -servername www.example.com ..."}
+{"text": "If the new order includes at least one identifier matching the certificate it intends to replace and the certificate has not been previously replaced using ARI, the order will not be subject to any rate limits."}
+{"text": "A failed authorization means that, although the requests for validation were sent successfully, all of Let&rsquo;s Encrypt&rsquo;s attempts to validate control of the identifier have failed."}
+{"text": "Retry-After Header We include a Retry-After header in all rate limit error responses, indicating the duration your client should wait before retrying."}
+{"text": "These examples presume that clients on the Intranet have IPs in the range 192.168.1.0/24, and that the part of the Intranet website you want to allow internet access to is /usr/local/apache2/htdocs/subarea ."}
+{"text": "Limit Exemptions for Renewals Let&rsquo;s Encrypt recognizes a new certificate order as a &ldquo;renewal&rdquo; in two ways: the preferred method is through ACME Renewal Info (ARI), which is exempt from all rate limits, and the other relies on older renewal detection logic that considers orders with"}
+{"text": "If no OCSP URI is provided, contact your Certificate Authority to determine if one is available; if so, configure it with SSLStaplingForceURL in the virtual host that uses the certificate."}
+{"text": "Exceeding these limits is more common, especially for large hosting providers or organizations issuing certificates for many hostnames."}
+{"text": "If the certificate does not point to an OCSP responder, or if a different address must be used Refer to the SSLStaplingForceURL directive."}
+{"text": "Endpoint Requests per IP (per second) Burst Capacity /acme/new-nonce 20 10 /acme/new-account 5 15 /acme/new-order 300 200 /acme/revoke-cert 10 100 /acme/renewal-info 1000 100 /acme/* 250 125 /directory 40 40 Subscribers who exceed these limits will receive a 503 Service Unavailable HTTP response cod"}
+{"text": "This limit is designed to prevent clients from getting stuck forever in a loop of failed validations."}
+{"text": "Retrying After Hitting Rate Limits All of our rate limit error messages follow the same format."}
+{"text": "Therefore, they would be subject to the New Orders per Account and New Certificates per Registered Domain rate limits."}
+{"text": "We&rsquo;ve also designed them so that renewing a certificate almost never hits a rate limit, and so that large organizations can gradually increase the number of certificates they can issue without requiring intervention from Let&rsquo;s Encrypt."}
+{"text": "Limit Up to 50 certificates can be issued per registered domain (or IPv4 address, or IPv6 /64 range) every 7 days."}
+{"text": "If multiple SSL-enabled virtual hosts are configured and OCSP Stapling should be disabled for some Add SSLUseStapling Off to the virtual hosts for which OCSP Stapling should be disabled."}

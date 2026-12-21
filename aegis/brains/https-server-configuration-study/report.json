@@ -1,0 +1,237 @@
+{
+ "strategy": "baseline",
+ "hp": {
+  "d_model": 128,
+  "n_layers": 2,
+  "epochs": 30
+ },
+ "ppl_brain": 185.65,
+ "ppl_control": 761.37,
+ "quiz": [
+  {
+   "prefix": "Another way is to use a",
+   "target": "certificate",
+   "trained_nll": 5.73,
+   "control_nll": 6.768,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "If this is not desired,",
+   "target": "connections",
+   "trained_nll": 6.322,
+   "control_nll": 6.642,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "} server { listen 192.168.1.2:443 ssl; server_name www.example.org; ssl_certific",
+   "target": "example",
+   "trained_nll": 3.704,
+   "control_nll": 6.345,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "It can be increased by using the ssl_session_timeout",
+   "target": "directive",
+   "trained_nll": 5.934,
+   "control_nll": 6.575,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "When using preload , the max-age directive must be at least 31536000 (1 year), a",
+   "target": "includesubdomains",
+   "trained_nll": 5.323,
+   "control_nll": 6.402,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "/www.example.com.key\") failed (SSL: error:05800074:x509 certificate routines::ke",
+   "target": "because",
+   "trained_nll": 6.92,
+   "control_nll": 6.669,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The shared SSL session cache has been",
+   "target": "supported",
+   "trained_nll": 6.659,
+   "control_nll": 6.757,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "One way is to use a certificate with",
+   "target": "several",
+   "trained_nll": 5.676,
+   "control_nll": 6.628,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "SNI is currently supported by most modern",
+   "target": "browsers",
+   "trained_nll": 7.399,
+   "control_nll": 6.685,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "/OU=Go Daddy Class 2",
+   "target": "certification",
+   "trained_nll": 6.39,
+   "control_nll": 6.536,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Name-based HTTPS servers A common issue arises when",
+   "target": "configuring",
+   "trained_nll": 6.816,
+   "control_nll": 6.522,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "A single HTTP/HTTPS server It is possible to configure a single server that hand",
+   "target": "requests",
+   "trained_nll": 6.455,
+   "control_nll": 6.741,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "on blog.sidstamm.com (2010) HTTP Strict Transport Security (force HTTPS) on hack",
+   "target": "transport",
+   "trained_nll": 5.179,
+   "control_nll": 6.642,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "If example.com used includeSubDomains , then login.example.com remains covered i",
+   "target": "policies",
+   "trained_nll": 7.169,
+   "control_nll": 6.527,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.244,
+  "ppl_pass": true,
+  "win_rate": 0.5,
+  "win_pass": true,
+  "hit_rate": 0.214,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": ""
+ },
+ "topic": "HTTPS server configuration study",
+ "slug": "https-server-configuration-study",
+ "ts": "2026-12-21 22:19:40",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://nginx.org/en/docs/http/configuring_https_servers.html",
+    "http": 200,
+    "bytes": 19334,
+    "chars": 12912
+   },
+   {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+    "http": 200,
+    "bytes": 228574,
+    "chars": 19151
+   }
+  ]
+ },
+ "extract": {
+  "kept": 136,
+  "dropped_duplicate": 0,
+  "dropped_short": 31
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 136,
+  "avg_doc_chars": 150.4
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 136,
+  "kept": 136,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 109,
+  "heldout_sents": 27,
+  "quiz_items": 14
+ },
+ "sources_used": 2,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 128,
+  "n_layers": 2
+ },
+ "persistence": "PASSED after 1/3 attempts in 11.0s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": true,
+   "detail": "all gates passed",
+   "score": 1.0,
+   "seconds": 11.01
+  }
+ ],
+ "attempts_used": 1,
+ "elapsed_s": 13.6,
+ "merged": true
+}

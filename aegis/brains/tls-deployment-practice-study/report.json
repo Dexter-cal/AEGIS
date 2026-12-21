@@ -1,0 +1,245 @@
+{
+ "strategy": "longer",
+ "hp": {
+  "d_model": 128,
+  "n_layers": 2,
+  "epochs": 60
+ },
+ "ppl_brain": 272.04,
+ "ppl_control": 903.79,
+ "quiz": [
+  {
+   "prefix": "For more information",
+   "target": "please",
+   "trained_nll": 7.561,
+   "control_nll": 6.68,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "If you enabled an SSL session cache using a mechanism other than mod_socache_shm",
+   "target": "sslstaplingcache",
+   "trained_nll": 7.018,
+   "control_nll": 6.863,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The ability to create new",
+   "target": "accounts",
+   "trained_nll": 5.89,
+   "control_nll": 6.762,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "New Registrations per IPv6 Range Up to 500 accounts can be",
+   "target": "created",
+   "trained_nll": 4.979,
+   "control_nll": 7.024,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "If the OCSP responder is slow or unreliable Several",
+   "target": "directives",
+   "trained_nll": 6.213,
+   "control_nll": 6.544,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "I still want to allow plain HTTP access for clients on the",
+   "target": "intranet",
+   "trained_nll": 6.089,
+   "control_nll": 6.842,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "New Orders per Account Each time you request a",
+   "target": "certificate",
+   "trained_nll": 4.124,
+   "control_nll": 6.898,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "When you know all of your users (eg, as is often the case on a corporate Intrane",
+   "target": "authentication",
+   "trained_nll": 7.532,
+   "control_nll": 6.539,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Other benefits of eliminating the communication between clients and the Certific",
+   "target": "authority",
+   "trained_nll": 6.684,
+   "control_nll": 6.705,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "This can be done as follows: # be liberal in general SSLCipherSuite ALL:!aNULL:R",
+   "target": "sslciphersuite",
+   "trained_nll": 7.452,
+   "control_nll": 6.704,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "For example:",
+   "target": "sslsessioncache",
+   "trained_nll": 7.162,
+   "control_nll": 6.431,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "If the new order includes at least one",
+   "target": "identifier",
+   "trained_nll": 4.995,
+   "control_nll": 6.831,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Retry-After Header We include a Retry-After header in all rate limit error",
+   "target": "responses",
+   "trained_nll": 5.361,
+   "control_nll": 6.739,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "These examples presume that clients on the Intranet have IPs in the range 192.16",
+   "target": "internet",
+   "trained_nll": 6.801,
+   "control_nll": 6.813,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.301,
+  "ppl_pass": true,
+  "win_rate": 0.5,
+  "win_pass": true,
+  "hit_rate": 0.214,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass"
+ },
+ "topic": "TLS deployment practice study",
+ "slug": "tls-deployment-practice-study",
+ "ts": "2026-12-21 22:16:51",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html",
+    "http": 200,
+    "bytes": 24325,
+    "chars": 14422
+   },
+   {
+    "url": "https://letsencrypt.org/docs/rate-limits/",
+    "http": 200,
+    "bytes": 44072,
+    "chars": 14147
+   }
+  ]
+ },
+ "extract": {
+  "kept": 151,
+  "dropped_duplicate": 5,
+  "dropped_short": 14
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 151,
+  "avg_doc_chars": 157.0
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 151,
+  "kept": 151,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 121,
+  "heldout_sents": 30,
+  "quiz_items": 14
+ },
+ "sources_used": 2,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 128,
+  "n_layers": 2
+ },
+ "persistence": "PASSED after 2/3 attempts in 31.5s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 12.183
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": true,
+   "detail": "all gates passed",
+   "score": 2.0,
+   "seconds": 19.29
+  }
+ ],
+ "attempts_used": 2,
+ "elapsed_s": 34.2,
+ "merged": true
+}
