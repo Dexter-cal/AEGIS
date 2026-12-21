@@ -474,3 +474,16 @@ the wrong thing; that needs the micro-quiz + dict-recall lanes (v2.9.1).
 **Regression test:** `test_bug029_coherence.py` — the round-3 it-security
 salad now FAILS against its own probe prompt; a real firewall answer
 PASSES; greeting probes without a knowledge shape are exempt (overlap -1).
+
+## BUG-030: learnbrain.py clip stage referenced `report` before it existed
+**Symptom:** every local `LearnBrain.learn()` call died with
+`UnboundLocalError: cannot access local variable 'report'` inside the
+stage-3.5 contradiction-clip block (and again inside its own except
+handler). Net effect: the learning-time contradiction clipper NEVER ran
+in the live local pipeline — the law only ever fired inside the Kaggle
+kernels (which carry their own copy, the 274–340 clip_events/expert).
+**Fix:** `report` is created before the clip stage; the clip evidence is
+re-attached after the training-loop `report` reassignment, so
+`contradiction_clip` survives into the final report.
+**Status:** fixed 2026-12-22, first exercised by the TLS study round
+(`artifacts/learnbrain_tls_run.json`).

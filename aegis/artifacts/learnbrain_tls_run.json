@@ -1,0 +1,255 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 237.16,
+ "ppl_control": 1089.28,
+ "quiz": [
+  {
+   "prefix": "The factors used should be independent of each other and should not be able to b",
+   "target": "compromised",
+   "trained_nll": 7.632,
+   "control_nll": 6.948,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Rate-limit or cap push notifications to",
+   "target": "prevent",
+   "trained_nll": 7.279,
+   "control_nll": 7.296,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Mobile device",
+   "target": "applications",
+   "trained_nll": 6.31,
+   "control_nll": 7.181,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Weak fallback mechanisms or legacy",
+   "target": "authentication",
+   "trained_nll": 2.514,
+   "control_nll": 6.866,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Somewhere You Are &para; Location can inform access restrictions and",
+   "target": "risk-based",
+   "trained_nll": 4.459,
+   "control_nll": 6.826,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "MFA Fatigue (Push Notification Bombing) &para; Attackers repeatedly send MFA pus",
+   "target": "notification",
+   "trained_nll": 5.89,
+   "control_nll": 6.949,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Despite any technical security controls",
+   "target": "implemented",
+   "trained_nll": 6.154,
+   "control_nll": 6.963,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "However, a small number of applications use their own variants of this (such as ",
+   "target": "requires",
+   "trained_nll": 7.014,
+   "control_nll": 6.72,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "They are often used in",
+   "target": "physical",
+   "trained_nll": 7.393,
+   "control_nll": 7.074,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "These frameworks relay authentication traffic between the user and the legitimat",
+   "target": "credentials",
+   "trained_nll": 9.062,
+   "control_nll": 6.859,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "May be used without requiring any additional",
+   "target": "interaction",
+   "trained_nll": 5.098,
+   "control_nll": 6.755,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "These can be a good option for applications that don't have the resources to",
+   "target": "implement",
+   "trained_nll": 6.247,
+   "control_nll": 7.317,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Geofencing &para; Geofencing is a more precise version of geolocation, which all",
+   "target": "authenticate",
+   "trained_nll": 6.863,
+   "control_nll": 7.065,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Users may become locked out of their",
+   "target": "accounts",
+   "trained_nll": 5.675,
+   "control_nll": 7.092,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.218,
+  "ppl_pass": true,
+  "win_rate": 0.571,
+  "win_pass": true,
+  "hit_rate": 0.071,
+  "control_hit_rate": 0.0,
+  "hit_pass": false,
+  "pass": false,
+  "why": "failed: hit_pass",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass | attempt 2 (longer) failed: failed: win_pass, hit_pass"
+ },
+ "topic": "transport layer protection study round",
+ "slug": "transport-layer-protection-study-round",
+ "ts": "2026-12-21 22:12:13",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html",
+    "http": 200,
+    "bytes": 61848,
+    "chars": 3971
+   },
+   {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+    "http": 200,
+    "bytes": 152981,
+    "chars": 41742
+   }
+  ]
+ },
+ "extract": {
+  "kept": 241,
+  "dropped_duplicate": 3,
+  "dropped_short": 70
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 241,
+  "avg_doc_chars": 131.2
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 241,
+  "kept": 241,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 193,
+  "heldout_sents": 48,
+  "quiz_items": 14
+ },
+ "sources_used": 2,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 192,
+  "n_layers": 3
+ },
+ "persistence": "FAILED after 3/3 attempts in 83.2s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 13.003
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: win_pass, hit_pass",
+   "score": 2.0,
+   "seconds": 21.894
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 3.0,
+   "seconds": 48.322
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 86.3,
+ "merged": false,
+ "_model": "<qai.Model technique=transformer trained=True>",
+ "brain_dir": "/home/z/my-project/aegis/brains/_quarantine/transport-layer-protection-study-round-1797891133"
+}

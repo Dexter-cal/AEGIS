@@ -382,6 +382,12 @@ class LearnBrain:
         # that's a contradiction -> find out which is right -> if wrong,
         # clip it so the weights never learn the lie." Runs BEFORE the
         # split: both the training stream AND the held-out exam stay clean.
+        # BUG-030 (fixed 2026-12-22): this block referenced `report`
+        # before it existed — every learn() call died here, so the
+        # learning-time clipper NEVER ran in the live local pipeline
+        # (only the in-kernel copy ever fired). `report` is now created
+        # before the clip stage and every later stage appends to it.
+        report = {"stage_ts": time.strftime("%Y-%m-%d %H:%M:%S")}
         try:
             from contradictions_v3 import clip_learning_stream, knowledge_store
             sents, clip_report = clip_learning_stream(
@@ -473,6 +479,9 @@ class LearnBrain:
             "topic": topic, "slug": slug, "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
             "fetch": fetch_report, "extract": extract_report,
             "audit": audit, "audit_ok": bool(audit_ok),
+            # BUG-030: keep the contradiction-clip evidence (set in stage 3.5)
+            # alive across the report reassignment above
+            "contradiction_clip": clip_report,
             "split": {"train_sents": len(train_sents),
                       "heldout_sents": len(held_sents),
                       "quiz_items": len(quiz_items)},

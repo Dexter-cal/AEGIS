@@ -21,7 +21,19 @@
   "detached_ts": "2026-12-20 10:19:26",
   "shelf": "technology",
   "corpus_corroboration_rate": 0.0,
-  "corpus_corroboration_ts": "2026-12-20 11:51:39"
+  "corpus_corroboration_ts": "2026-12-20 11:51:39",
+  "corroboration": {
+   "refs": [
+    "main-corpus",
+    "cross-brain"
+   ],
+   "own_study": null,
+   "main_corpus": 0.0,
+   "cross_brain": 0.0,
+   "cross_brain_stance": 0.0,
+   "cross_refs": 1,
+   "ts": "2026-12-21 22:23:30"
+  }
  },
  "learn-the-fundamentals-of-biology": {
   "topic": "learn the fundamentals of biology",
@@ -47,7 +59,19 @@
   "cross_verified_rate": 0.0,
   "state": "active",
   "corpus_corroboration_rate": 0.0,
-  "corpus_corroboration_ts": "2026-12-20 11:51:39"
+  "corpus_corroboration_ts": "2026-12-20 11:51:39",
+  "corroboration": {
+   "refs": [
+    "main-corpus",
+    "cross-brain"
+   ],
+   "own_study": null,
+   "main_corpus": 0.0,
+   "cross_brain": 0.0,
+   "cross_brain_stance": 0.0,
+   "cross_refs": 1,
+   "ts": "2026-12-21 22:23:31"
+  }
  },
  "electronic-ink-display-technology-reader": {
   "topic": "electronic ink display technology reader",
@@ -70,6 +94,92 @@
   "cross_verified_rate": 0.0,
   "state": "active",
   "corpus_corroboration_rate": 0.0,
-  "corpus_corroboration_ts": "2026-12-20 11:51:39"
+  "corpus_corroboration_ts": "2026-12-20 11:51:39",
+  "corroboration": {
+   "refs": [
+    "main-corpus",
+    "cross-brain"
+   ],
+   "own_study": null,
+   "main_corpus": 0.0,
+   "cross_brain": 0.0,
+   "cross_brain_stance": 0.0,
+   "cross_refs": 1,
+   "ts": "2026-12-21 22:23:31"
+  }
+ },
+ "tls-deployment-practice-study": {
+  "topic": "TLS deployment practice study",
+  "dir": "/home/z/my-project/aegis/brains/tls-deployment-practice-study",
+  "strategy": "longer",
+  "ppl_brain": 272.04,
+  "ppl_control": 903.79,
+  "win_rate": 0.5,
+  "hit_rate": 0.214,
+  "attempts_used": 2,
+  "ts": "2026-12-21 22:16:51",
+  "sources": [
+   "https://httpd.apache.org/docs/2.4/ssl/ssl_howto.html",
+   "https://letsencrypt.org/docs/rate-limits/"
+  ],
+  "shelf": "general",
+  "arch": {
+   "d_model": 128,
+   "n_layers": 2
+  },
+  "cross_verified_rate": 0.0,
+  "clipped_out": 0,
+  "state": "active",
+  "corpus_corroboration_rate": 0.79,
+  "corroboration": {
+   "refs": [
+    "own-study",
+    "main-corpus",
+    "cross-brain"
+   ],
+   "own_study": 0.79,
+   "main_corpus": 0.0,
+   "cross_brain": 0.0,
+   "cross_brain_stance": 0.0,
+   "cross_refs": 1,
+   "ts": "2026-12-21 22:23:31"
+  }
+ },
+ "https-server-configuration-study": {
+  "topic": "HTTPS server configuration study",
+  "dir": "/home/z/my-project/aegis/brains/https-server-configuration-study",
+  "strategy": "baseline",
+  "ppl_brain": 185.65,
+  "ppl_control": 761.37,
+  "win_rate": 0.5,
+  "hit_rate": 0.214,
+  "attempts_used": 1,
+  "ts": "2026-12-21 22:19:40",
+  "sources": [
+   "https://nginx.org/en/docs/http/configuring_https_servers.html",
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+  ],
+  "shelf": "general",
+  "arch": {
+   "d_model": 128,
+   "n_layers": 2
+  },
+  "cross_verified_rate": 0.0,
+  "clipped_out": 0,
+  "state": "active",
+  "corpus_corroboration_rate": 0.5,
+  "corroboration": {
+   "refs": [
+    "own-study",
+    "main-corpus",
+    "cross-brain"
+   ],
+   "own_study": 0.5,
+   "main_corpus": 0.0,
+   "cross_brain": 0.0,
+   "cross_brain_stance": 0.0,
+   "cross_refs": 1,
+   "ts": "2026-12-21 22:23:31"
+  }
  }
 }

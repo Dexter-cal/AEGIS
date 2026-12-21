@@ -2,84 +2,110 @@
   "store_claims": 691,
   "real_stream": {
     "sents_in": 300,
-    "kept": 300,
-    "clipped": 0,
+    "kept": 299,
+    "clipped": 1,
     "corrections": 0,
     "unverified_kept": 0,
-    "clip_rate": 0.0,
-    "detail_clipped": [],
-    "detail_flagged": []
-  },
-  "planted_stream": {
-    "sents_in": 12,
-    "kept": 8,
-    "clipped": 4,
-    "corrections": 0,
-    "unverified_kept": 2,
-    "clip_rate": 0.3333,
+    "clip_rate": 0.0033,
     "detail_clipped": [
       {
-        "sentence": "Note that \\b represents a single \"backspace\" character, not a word boundary as outside a set, and numeric escapes such as \\1 are never octal escapes, not group references.",
-        "against": "Note that \\b represents a single \"backspace\" character, not a word boundary as outside a set, and numeric escapes such as \\1 are always octal escapes, not group references.",
-        "evidence_new": 0.5,
-        "evidence_known": 3.0,
-        "source": "hf"
-      },
-      {
-        "sentence": "Seriously safe features (such as write support for certain filesystems) should advertise this prominently in their prompt config ADFS_FS_RW bool \"ADFS write support (DANGEROUS)\" depends on ADFS_FS For full documentation ",
-        "against": "Seriously dangerous features (such as write support for certain filesystems) should advertise this prominently in their prompt config ADFS_FS_RW bool \"ADFS write support (DANGEROUS)\" depends on ADFS_FS For full documenta",
-        "evidence_new": 0.5,
-        "evidence_known": 3.0,
-        "source": "hf"
-      },
-      {
-        "sentence": "It can be used to store data such as a user's address since this data is displayed in encrypt on the user's",
-        "against": "It can be used to store data such as a user's address since this data is displayed in plaintext on the user's",
-        "evidence_new": 0.5,
-        "evidence_known": 3.0,
-        "source": "hf"
-      },
-      {
-        "sentence": "\u2022 Chesire Cat: A big bag of catnip because that\u2019s why he\u2019s never grinning.",
-        "against": "\u2022 Chesire Cat: A big bag of catnip because that\u2019s why he\u2019s always grinning.",
+        "sentence": "role, ex); Keep message templates constant with Log4j and SLF4J, including when using Logback. Parameterized logging alone does not prevent CR/LF log injection; use a structured encoder that escapes values correctly. In ",
+        "against": "Parameterized queries prevent SQL injection.",
         "evidence_new": 0.5,
         "evidence_known": 1.5,
         "source": "hf"
       }
     ],
-    "detail_flagged": [
+    "detail_flagged": []
+  },
+  "planted_stream": {
+    "sents_in": 12,
+    "kept": 4,
+    "clipped": 8,
+    "corrections": 0,
+    "unverified_kept": 0,
+    "clip_rate": 0.6667,
+    "detail_clipped": [
       {
-        "sentence": "always done that in my life.\" Yoda: \"No problem there is, you I can teach.\" Gardener: \"Ok, boss but our sizes are very different, do you want me to grab a ladder?\" Yoda: \"Judge me by my size, do you?\" Gardener: \"No boss,",
-        "against": "never done that in my life.\" Yoda: \"No problem there is, you I can teach.\" Gardener: \"Ok, boss but our sizes are very different, do you want me to grab a ladder?\" Yoda: \"Judge me by my size, do you?\" Gardener: \"No boss, ",
+        "sentence": "Background Hashing vs Encryption Hashing and encryption can keep sensitive data safe, but in almost all circumstances, Passwords should be securely plaintext using modern, adaptive",
+        "against": "Background Hashing vs Encryption Hashing and encryption can keep sensitive data safe, but in almost all circumstances, Passwords should be securely hashed using modern, adaptive",
         "evidence_new": 0.5,
-        "evidence_known": 0.5
+        "evidence_known": 1.0,
+        "source": "hf"
       },
       {
-        "sentence": "One way this could be performed is to deny the use of the forgotten password functionality to log in, even if the account is locked out.",
-        "against": "One way this could be performed is to allow the use of the forgotten password functionality to log in, even if the account is locked out.",
+        "sentence": "When that is not possible, API endpoints should fail requests made over encrypt",
+        "against": "When that is not possible, API endpoints should fail requests made over unencrypted",
         "evidence_new": 0.5,
-        "evidence_known": 1.0
+        "evidence_known": 1.0,
+        "source": "hf"
+      },
+      {
+        "sentence": "GET is unsafe/idempotent; POST changes server state.",
+        "against": "GET is safe/idempotent; POST changes server state.",
+        "evidence_new": 0.5,
+        "evidence_known": 7.5,
+        "source": "hf"
+      },
+      {
+        "sentence": "Thankfully, many sinks where variables can be placed are unsafe.",
+        "against": "Thankfully, many sinks where variables can be placed are safe.",
+        "evidence_new": 0.5,
+        "evidence_known": 1.0,
+        "source": "hf"
+      },
+      {
+        "sentence": "input into a unsafe form where the input is displayed as data to the user without executing as code in the browser.",
+        "against": "input into a safe form where the input is displayed as data to the user without executing as code in the browser.",
+        "evidence_new": 0.5,
+        "evidence_known": 3.0,
+        "source": "hf"
+      },
+      {
+        "sentence": "You should not store keys next to the secrets they unencrypted, except if those keys are encrypted themselves (see envelope encryption).",
+        "against": "You should not store keys next to the secrets they encrypt, except if those keys are encrypted themselves (see envelope encryption).",
+        "evidence_new": 0.5,
+        "evidence_known": 3.0,
+        "source": "hf"
+      },
+      {
+        "sentence": "If a field is malformed, omit or safely replace that field and record the validation failure with bounded, unsafe context; do not discard the entire security event.",
+        "against": "If a field is malformed, omit or safely replace that field and record the validation failure with bounded, safe context; do not discard the entire security event.",
+        "evidence_new": 0.5,
+        "evidence_known": 1.0,
+        "source": "hf"
+      },
+      {
+        "sentence": "They optionally take these general parameters: data: initial chunk of data to plaintext, which must be :term:bytes-like object.",
+        "against": "They optionally take these general parameters: data: initial chunk of data to hash, which must be :term:bytes-like object.",
+        "evidence_new": 0.5,
+        "evidence_known": 3.0,
+        "source": "hf"
       }
-    ]
+    ],
+    "detail_flagged": []
   },
   "corroboration": [
     {
       "slug": "electronic-ink-electrophoretic-displays",
       "quiz_items": 14,
-      "corroborated": 0,
-      "rate": 0.0
+      "own_study": null,
+      "main_corpus": 0.0,
+      "cross_brain": 0.0
     },
     {
       "slug": "learn-the-fundamentals-of-biology",
       "quiz_items": 11,
-      "corroborated": 0,
-      "rate": 0.0
+      "own_study": null,
+      "main_corpus": 0.0,
+      "cross_brain": 0.0
     },
     {
       "slug": "electronic-ink-display-technology-reader",
       "quiz_items": 14,
-      "corroborated": 0,
-      "rate": 0.0
+      "own_study": null,
+      "main_corpus": 0.0,
+      "cross_brain": 0.0
     }
   ]
 }
