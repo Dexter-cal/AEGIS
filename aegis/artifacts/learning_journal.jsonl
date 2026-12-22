@@ -292,3 +292,15 @@
 {"ts": "2026-12-22 04:31:08", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
 {"ts": "2026-12-22 04:31:44", "event": "clip-out", "stage": "learnbrain", "topic": "SQL injection prevention study", "clipped": 0, "corrections": 0, "unverified": 0}
 {"ts": "2026-12-22 04:36:05", "event": "probe", "what": "persistent-ask", "strategy": "direct", "attempt": 1, "attempts": 2, "passed": true}
+{"ts": "2026-12-22 04:40:40", "event": "clip-out", "sentence": "everything just \"works\" when you do it this way, but it is very safe.", "against": "everything just \"works\" when you do it this way, but it is very dangerous.", "source": "test", "evidence_known": 1.0, "evidence_new": 0.5}
+{"ts": "2026-12-22 04:40:49", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:41:19", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:41:37", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:41:54", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:43:03", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:43:18", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:44:48", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:45:09", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:47:32", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:47:47", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:48:02", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}

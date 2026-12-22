@@ -1,0 +1,176 @@
+{
+ "strategy": "longer",
+ "hp": {
+  "d_model": 128,
+  "n_layers": 2,
+  "epochs": 60
+ },
+ "ppl_brain": 260.26,
+ "ppl_control": 348.48,
+ "quiz": [
+  {
+   "prefix": "Each panel reports its output to the farm",
+   "target": "controller",
+   "trained_nll": 6.006,
+   "control_nll": 5.988,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "A microinverter on each",
+   "target": "panel",
+   "trained_nll": 5.697,
+   "control_nll": 5.699,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Every Helio farm keeps two spare",
+   "target": "tracker",
+   "trained_nll": 5.438,
+   "control_nll": 5.872,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "An inverter converts the",
+   "target": "direct",
+   "trained_nll": 5.803,
+   "control_nll": 5.64,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The tracker motor, the",
+   "target": "battery",
+   "trained_nll": 4.509,
+   "control_nll": 5.888,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Calibration sweeps the",
+   "target": "frame",
+   "trained_nll": 5.865,
+   "control_nll": 6.096,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The farm controller tilts every panel in unison",
+   "target": "during",
+   "trained_nll": 6.326,
+   "control_nll": 6.078,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The glass carries an anti reflective",
+   "target": "coating",
+   "trained_nll": 5.019,
+   "control_nll": 5.952,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.747,
+  "ppl_pass": true,
+  "win_rate": 0.375,
+  "win_pass": false,
+  "hit_rate": 0.25,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": false,
+  "why": "failed: win_pass",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass"
+ },
+ "topic": "the helio solar tracker panel system",
+ "slug": "the-helio-solar-tracker-panel-system",
+ "ts": "2026-12-22 04:42:00",
+ "fetch": {
+  "transport": "pre_fetched",
+  "pages": [
+   {
+    "url": "test://helio/manual",
+    "chars": 5332
+   }
+  ]
+ },
+ "extract": {
+  "kept": 74,
+  "dropped_duplicate": 0,
+  "dropped_short": 8
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 74,
+  "avg_doc_chars": 63.7
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 74,
+  "kept": 74,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 60,
+  "heldout_sents": 14,
+  "quiz_items": 8
+ },
+ "sources_used": 1,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 128,
+  "n_layers": 2
+ },
+ "persistence": "FAILED after 2/2 attempts in 5.8s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 3.524
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: win_pass",
+   "score": 2.0,
+   "seconds": 2.291
+  }
+ ],
+ "attempts_used": 2,
+ "elapsed_s": 6.2,
+ "merged": false
+}

@@ -525,3 +525,32 @@ no-transfer, 23 not testable. Also hardened `synapse_batch_test.py` to
 flush statuses after every completed hypothesis so a timeout can no
 longer lose a partially-tested batch.
 **Status:** fixed 2026-12-22.
+
+## BUG-033: QAI transformer technique never seeds train()/init — learn-brain gates flipped run-to-run
+**Symptom:** the SAME `LearnBrain.learn()` call on the same synthetic
+topic passed all gates (12/12 tests) in one process and failed 7 tests
+in the next, with no code change. The flip sat exactly at the marginal
+gate boundary (win_rate 3/8 = 0.375 vs the 0.40 threshold; ppl ratio
+near its line).
+**Root cause (framework):** `qai.Trainer` seeds (`torch.manual_seed`,
+`trainer.py`), but the transformer technique's causal-LM path does NOT
+route through it — `Transformer.__init__` builds the network with an
+unseeded global RNG, and inside `techniques/transformer.py` the only
+`torch.manual_seed` call sits in **generate()** (sampling), never in
+`__init__`/`train()`. So every `qai.build(...).train(...)` round drew a
+fresh random init; learnbrain's own `RandomState(42)` only pinned the
+DATA split, not the weights. Marginal gates therefore measured init
+luck as much as learning.
+**Fix (AEGIS side, thin wrapper — framework stays untouched):**
+`learnbrain.seeded_build(hp, epochs)` pins CPU threads (bit-stable
+reductions) and calls `torch.manual_seed(LEARN_SEED)` +
+`np.random.seed(LEARN_SEED)` BEFORE every build. Brain and control
+share ONE seed deliberately: identical init + identical architecture =
+the gate now measures exactly what the topic DATA taught (paired
+experiment), not init luck. Proof: `test_learnbrain.py` 12/12 PASS
+three consecutive runs.
+**Framework debt (honest note):** the proper fix belongs in
+`Technique.train`/`Transformer.__init__` — accept a `seed` param and
+seed init + training. Deferred to a dedicated QAI round so this round
+cannot silently change every framework consumer's behavior.
+**Status:** fixed 2026-12-22 (AEGIS side), `test_learnbrain.py` stable.

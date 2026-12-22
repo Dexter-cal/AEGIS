@@ -55,6 +55,41 @@ import qai
 from qai.tokenizers import WordTokenizer
 from improver import perplexity             # framework-proven ppl scorer
 
+
+def pin_torch_threads() -> None:
+    """BUG-033 helper: pin CPU thread pools so torch reductions are
+    bit-stable. (The deeper half of BUG-033 is fixed at the call sites:
+    the QAI transformer technique seeds only in generate(), never in
+    train()/init, so every learn round used a different random init and
+    marginal gates flipped run-to-run. learnbrain now seeds explicitly
+    before every build — see _train_brain/_untrained_control.)"""
+    try:
+        torch.set_num_threads(1)
+        try:
+            torch.set_num_interop_threads(1)
+        except RuntimeError:
+            pass  # interop pool already initialized elsewhere — fine
+    except Exception:
+        pass  # never let thread pinning break a learning round
+
+
+LEARN_SEED = 42  # BUG-033: fixed init seed — same for brain AND control
+
+
+def seeded_build(hp: dict, epochs: int):
+    """qai.build with a pinned, deterministic weight init.
+
+    Brain and control deliberately share ONE seed: identical init +
+    identical architecture means the gate measures exactly what the
+    topic DATA taught, not init luck (paired-experiment design)."""
+    pin_torch_threads()
+    torch.manual_seed(LEARN_SEED)
+    np.random.seed(LEARN_SEED)
+    return qai.build(technique="transformer", task_type="causal_lm",
+                     d_model=hp["d_model"], n_heads=4,
+                     n_layers=hp["n_layers"], max_seq_len=128,
+                     epochs=epochs, lr=3e-4, dropout=0.1)
+
 BRAINS_DIR = os.path.join(AEGIS_DIR, "brains")
 REGISTRY = os.path.join(BRAINS_DIR, "registry.json")
 QUARANTINE = os.path.join(BRAINS_DIR, "_quarantine")
@@ -164,10 +199,7 @@ def _build_quiz(train_sents, held_sents, tok, max_items: int = 14) -> list:
 
 
 def _train_brain(docs: list, hp: dict, tok):
-    model = qai.build(technique="transformer", task_type="causal_lm",
-                      d_model=hp["d_model"], n_heads=4,
-                      n_layers=hp["n_layers"], max_seq_len=128,
-                      epochs=hp["epochs"], lr=3e-4, dropout=0.1)
+    model = seeded_build(hp, hp["epochs"])
     model.train(docs, tokenizer=tok, verbose=False)
     return model
 
@@ -178,10 +210,7 @@ def _untrained_control(hp: dict, tok, train_sents=None, quiz_targets=None):
     generic language warm-up, yet zero knowledge of the topic's facts.
     (qai.build leaves technique.net=None until .train() runs, and an
     all-random control would measure nothing but init noise.)"""
-    control = qai.build(technique="transformer", task_type="causal_lm",
-                        d_model=hp["d_model"], n_heads=4,
-                        n_layers=hp["n_layers"], max_seq_len=128,
-                        epochs=2, lr=3e-4, dropout=0.1)
+    control = seeded_build(hp, 2)
     banned = set(quiz_targets or [])
     filler = [s for s in _FILLER_SENTENCES
               if not any(w in s.lower() for w in banned)]

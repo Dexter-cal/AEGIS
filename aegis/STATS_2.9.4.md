@@ -44,6 +44,7 @@ transfers. Everything is measured, nothing is faked.
 | fresh micro-quiz round with write-back (30 verdicts) | `artifacts/microquiz_report.json` | 0.267; mastered 0.6 vs weak 0.1 |
 | fresh fluency probe (10/10) | `scripts/probe_fluency_v292.py` output | all 10 GOOD, uniq 0.53-1.0 |
 | stale cron jobs deleted: v9 push + v9 progress check (done, would re-fire 2027; also carried a plaintext token — removed), v8 monitor (stale re-wire risk) | cron registry | only the 2 clean v10 auto-push jobs (581328/581329) remain armed for 2026-12-26 |
+| **BUG-033 fixed** (reproducibility): QAI transformer technique seeds only `generate()`, never `train()`/init — every learn round drew a fresh random init and marginal gates (win 3/8 vs 0.40) flipped between identical runs. `learnbrain.seeded_build()` now pins threads + seeds before every build; brain and control share ONE init (paired experiment — gates measure the DATA, not init luck) | `learnbrain.py`, `BUGS.md` | `test_learnbrain.py` 12/12 PASS three consecutive runs; framework-side seed param honestly deferred (logged in BUGS.md) |
 
 ## Queued (unchanged, armed)
 
