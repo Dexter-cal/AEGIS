@@ -269,3 +269,26 @@
 {"ts": "2026-12-21 22:23:31", "event": "probe", "what": "corpus-corroboration", "brain": "learn-the-fundamentals-of-biology", "own_study": null, "main_corpus": 0.0, "cross_brain": 0.0, "cross_brain_stance": 0.0}
 {"ts": "2026-12-21 22:23:31", "event": "probe", "what": "corpus-corroboration", "brain": "tls-deployment-practice-study", "own_study": 0.79, "main_corpus": 0.0, "cross_brain": 0.0, "cross_brain_stance": 0.0}
 {"ts": "2026-12-21 22:25:52", "event": "probe", "what": "persistent-ask", "strategy": "direct", "attempt": 1, "attempts": 2, "passed": true}
+{"ts": "2026-12-21 22:40:25", "event": "clip-out", "sentence": "everything just \"works\" when you do it this way, but it is very safe.", "against": "everything just \"works\" when you do it this way, but it is very dangerous.", "source": "test", "evidence_known": 1.0, "evidence_new": 0.5}
+{"ts": "2026-12-22 04:27:53", "event": "word-mastery", "brain": "electronic-ink-electrophoretic-displays", "atoms": 14}
+{"ts": "2026-12-22 04:27:54", "event": "word-mastery", "brain": "learn-the-fundamentals-of-biology", "atoms": 11}
+{"ts": "2026-12-22 04:27:55", "event": "word-mastery", "brain": "electronic-ink-display-technology-reader", "atoms": 14}
+{"ts": "2026-12-22 04:27:58", "event": "word-mastery", "brain": "tls-deployment-practice-study", "atoms": 14}
+{"ts": "2026-12-22 04:28:01", "event": "word-mastery", "brain": "https-server-configuration-study", "atoms": 14}
+{"ts": "2026-12-22 04:28:01", "event": "probe", "what": "word-ledger-rebuild", "atoms_total": 1545, "atoms_with_evidence": 1545, "mastered(>=0.5)": 28, "weak(<0.5)": 1517, "brain_exam_atoms_written_back": 67, "feed_words": 400, "feed_probes": 749}
+{"ts": "2026-12-22 04:28:07", "event": "word-mastery", "brain": "electronic-ink-electrophoretic-displays", "atoms": 14}
+{"ts": "2026-12-22 04:28:09", "event": "word-mastery", "brain": "learn-the-fundamentals-of-biology", "atoms": 11}
+{"ts": "2026-12-22 04:28:10", "event": "word-mastery", "brain": "electronic-ink-display-technology-reader", "atoms": 14}
+{"ts": "2026-12-22 04:28:12", "event": "word-mastery", "brain": "tls-deployment-practice-study", "atoms": 14}
+{"ts": "2026-12-22 04:28:15", "event": "word-mastery", "brain": "https-server-configuration-study", "atoms": 14}
+{"ts": "2026-12-22 04:28:15", "event": "probe", "what": "word-ledger-rebuild", "atoms_total": 1545, "atoms_with_evidence": 1545, "mastered(>=0.5)": 28, "weak(<0.5)": 1517, "brain_exam_atoms_written_back": 67, "feed_words": 400, "feed_probes": 749}
+{"ts": "2026-12-22 04:29:42", "event": "word-mastery", "brain": "electronic-ink-electrophoretic-displays", "atoms": 14}
+{"ts": "2026-12-22 04:29:42", "event": "word-mastery", "brain": "learn-the-fundamentals-of-biology", "atoms": 11}
+{"ts": "2026-12-22 04:29:42", "event": "word-mastery", "brain": "electronic-ink-display-technology-reader", "atoms": 14}
+{"ts": "2026-12-22 04:29:42", "event": "word-mastery", "brain": "tls-deployment-practice-study", "atoms": 14}
+{"ts": "2026-12-22 04:29:42", "event": "word-mastery", "brain": "https-server-configuration-study", "atoms": 14}
+{"ts": "2026-12-22 04:29:42", "event": "probe", "what": "word-ledger-rebuild", "atoms_total": 1545, "atoms_with_evidence": 1545, "mastered(>=0.5)": 28, "weak(<0.5)": 1517, "due_for_reprobe": 1512, "brain_exam_atoms_written_back": 67, "feed_words": 400, "feed_probes": 749}
+{"ts": "2026-12-22 04:30:38", "event": "clip-out", "sentence": "everything just \"works\" when you do it this way, but it is very safe.", "against": "everything just \"works\" when you do it this way, but it is very dangerous.", "source": "test", "evidence_known": 1.0, "evidence_new": 0.5}
+{"ts": "2026-12-22 04:31:08", "event": "clip-out", "stage": "learnbrain", "topic": "the helio solar tracker panel system", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:31:44", "event": "clip-out", "stage": "learnbrain", "topic": "SQL injection prevention study", "clipped": 0, "corrections": 0, "unverified": 0}
+{"ts": "2026-12-22 04:36:05", "event": "probe", "what": "persistent-ask", "strategy": "direct", "attempt": 1, "attempts": 2, "passed": true}

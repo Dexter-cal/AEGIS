@@ -1,0 +1,247 @@
+{
+ "strategy": "longer",
+ "hp": {
+  "d_model": 128,
+  "n_layers": 2,
+  "epochs": 60
+ },
+ "ppl_brain": 320.45,
+ "ppl_control": 846.99,
+ "quiz": [
+  {
+   "prefix": "If you adopt a policy where you use stored procedures everywhere, and don't allo",
+   "target": "application",
+   "trained_nll": 6.839,
+   "control_nll": 6.341,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "execute (); As below, the recommended implementation uses",
+   "target": "parameterized",
+   "trained_nll": 6.21,
+   "control_nll": 6.936,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Preparing the outer call is not evidence that a",
+   "target": "procedure",
+   "trained_nll": 7.173,
+   "control_nll": 6.833,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "For example, attackers can: Target fields that are not quoted Find ways to bypas",
+   "target": "procedures",
+   "trained_nll": 2.814,
+   "control_nll": 7.048,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Rarely, if ever, grant create or delete access to",
+   "target": "database",
+   "trained_nll": 6.822,
+   "control_nll": 6.705,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Important Community Links Community Attacks (You are here)",
+   "target": "vulnerabilities",
+   "trained_nll": 6.375,
+   "control_nll": 6.567,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "However, the sign-up page certainly requires insert",
+   "target": "privilege",
+   "trained_nll": 7.089,
+   "control_nll": 6.743,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Use static SQL with parameters, or separately bind data values in internal dynam",
+   "target": "concatenating",
+   "trained_nll": 7.094,
+   "control_nll": 6.841,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Start from the ground up to determine what access rights your application",
+   "target": "accounts",
+   "trained_nll": 6.479,
+   "control_nll": 6.567,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Microsoft's secure dynamic SQL guidance calls for reviewing procedures that",
+   "target": "construct",
+   "trained_nll": 5.815,
+   "control_nll": 6.609,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "We understand that this is easy, and everything just \"",
+   "target": "works",
+   "trained_nll": 6.499,
+   "control_nll": 7.172,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "These controls apply regardless of whether data comes from an HTTP",
+   "target": "request",
+   "trained_nll": 5.768,
+   "control_nll": 6.578,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The flaw is easily detected, and easily exploited, and as such, any site or",
+   "target": "software",
+   "trained_nll": 6.985,
+   "control_nll": 6.813,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Examples Example 1 In SQL: select id, firstname, lastname from authors If one pr",
+   "target": "firstname",
+   "trained_nll": 5.699,
+   "control_nll": 6.786,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.378,
+  "ppl_pass": true,
+  "win_rate": 0.429,
+  "win_pass": true,
+  "hit_rate": 0.286,
+  "control_hit_rate": 0.0,
+  "hit_pass": true,
+  "pass": true,
+  "why": "all gates passed",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass"
+ },
+ "topic": "SQL injection prevention study",
+ "slug": "sql-injection-prevention-study",
+ "ts": "2026-12-22 04:32:08",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "http": 200,
+    "bytes": 94237,
+    "chars": 17249
+   },
+   {
+    "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+    "http": 200,
+    "bytes": 43086,
+    "chars": 11326
+   }
+  ]
+ },
+ "extract": {
+  "kept": 132,
+  "dropped_duplicate": 0,
+  "dropped_short": 21
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 132,
+  "avg_doc_chars": 164.5
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 132,
+  "kept": 132,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 106,
+  "heldout_sents": 26,
+  "quiz_items": 14
+ },
+ "sources_used": 2,
+ "cross_verified_facts": 0,
+ "cross_verified_rate": 0.0,
+ "hp_arch": {
+  "d_model": 128,
+  "n_layers": 2
+ },
+ "persistence": "PASSED after 2/3 attempts in 24.0s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 9.626
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": true,
+   "detail": "all gates passed",
+   "score": 2.0,
+   "seconds": 14.411
+  }
+ ],
+ "attempts_used": 2,
+ "elapsed_s": 26.3,
+ "merged": true,
+ "_model": "<qai.Model technique=transformer trained=True>",
+ "brain_dir": "/home/z/my-project/aegis/brains/sql-injection-prevention-study"
+}

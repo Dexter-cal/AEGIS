@@ -29,3 +29,9 @@ aegis/artifacts/idle_think/
 aegis/artifacts/selfimprove/
 aegis/artifacts/kaggle-rounds/
 aegis/corpus_v5/
+
+# 2.9.4: keep heavy regenerable data out of git
+aegis/corpus/chunks_v3_1.jsonl
+aegis/corpus/corpus_v3_1.jsonl
+aegis/corpus/*.jsonl
+aegis/artifacts/word_ledger.jsonl

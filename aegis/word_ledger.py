@@ -121,6 +121,33 @@ def build_ledger() -> dict:
                     round(min(n / 3, 1.0), 2)   # 3+ probes of a kind = full
                 r["attempts"] += n
             r["last_probed"] = "vocab-qa"
+
+    # BUG-031 fix: a rebuild used to CLOBBER the live-model evidence
+    # family (micro-quiz write-backs) because build_ledger only ever
+    # recomputed vocab-qa + brain-exam sources. Merge prior records
+    # back in: every non-recomputable evidence key survives a rebuild,
+    # and micro-quiz-only words keep their identity card at all.
+    if os.path.exists(LEDGER_PATH):
+        try:
+            for line in open(LEDGER_PATH, encoding="utf-8"):
+                old = json.loads(line)
+                w = old.get("word")
+                if not w:
+                    continue
+                old_ev = {k: v for k, v in (old.get("evidence") or {}).items()
+                          if not k.startswith("vocab-qa")}
+                if not old_ev:
+                    continue
+                if w in ledger:
+                    for k, v in old_ev.items():
+                        ledger[w]["evidence"].setdefault(k, v)
+                    ledger[w]["attempts"] += len(old_ev)
+                else:
+                    old["evidence"] = old_ev
+                    old.setdefault("morphology", morphology(w, dict_words))
+                    ledger[w] = old
+        except (json.JSONDecodeError, OSError):
+            journal.log_event("word-mastery", note="ledger merge failed")
     return ledger
 
 
@@ -179,15 +206,59 @@ def mastery_score(rec: dict) -> float:
     return round(sum(max(v) for v in fams.values()) / len(fams), 2)
 
 
+# spaced repetition: how many days after the last probe an atom is DUE
+# again, growing with mastery (Anki-style expanding intervals). Weak
+# atoms come back in 1 day, mid atoms in 3, mastered atoms in 7.
+REP_INTERVALS = [(0.5, 7), (0.25, 3), (0.0, 1)]
+
+
+def is_due(rec: dict) -> bool:
+    """True when the atom's newest evidence is older than its mastery
+    interval (or it was never probed). Unprobed atoms are ALWAYS due.
+    Dates are read from last_probed AND from evidence keys that embed
+    one (e.g. 'micro-quiz:2026-12-21')."""
+    ev = rec.get("evidence") or {}
+    if not ev:
+        return True
+    ms = rec.get("mastery") if "mastery" in rec else mastery_score(rec)
+    interval = 1
+    for threshold, days in REP_INTERVALS:
+        if ms >= threshold:
+            interval = days
+            break
+    candidates = [rec.get("last_probed")] + list(ev.keys())
+    newest = None
+    for cand in candidates:
+        if not cand:
+            continue
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", str(cand))
+        if not m:
+            continue
+        try:
+            then = time.mktime(time.strptime(m.group(1), "%Y-%m-%d"))
+        except ValueError:
+            continue
+        days = (time.time() - then) / 86400.0
+        if newest is None or days < newest:
+            newest = days
+    if newest is None:
+        # no parseable date: treat as due (honest — never claim fresh
+        # evidence when the timestamp is unusable)
+        return True
+    return newest >= interval
+
+
 def spaced_feed(ledger: dict, n: int = 400) -> list:
-    """The study queue: common words (high zipf) with the weakest or no
-    evidence first. This is what the next dictionary stream studies."""
+    """The study queue, now truly SPACED: due atoms (evidence older than
+    their mastery interval, or never probed) come first, then everything
+    else by weakness. This is what the next dictionary stream studies."""
     scored = []
     for w, r in ledger.items():
         z = r.get("zipf") or 0.0
-        scored.append((mastery_score(r), -z, r["attempts"], w))
+        scored.append((0 if is_due(r) else 1, mastery_score(r), -z,
+                       r["attempts"], w))
     scored.sort()
-    return [w for _, _, _, w in scored[:n]]
+    return [w for _, _, _, _, w in scored[:n]]
 
 
 def generate_feed_probes(words: list, dict_words: dict) -> list:
@@ -228,11 +299,13 @@ def main() -> dict:
     probed = [r for r in ledger.values() if r["evidence"]]
     mastered = [r for r in probed if r["mastery"] >= 0.5]
     failed = [r for r in probed if r["mastery"] < 0.5]
+    due = [r for r in ledger.values() if is_due(r)]
     summary = {
         "atoms_total": len(ledger),
         "atoms_with_evidence": len(probed),
         "mastered(>=0.5)": len(mastered),
         "weak(<0.5)": len(failed),
+        "due_for_reprobe": len(due),
         "brain_exam_atoms_written_back": n_exam,
         "feed_words": len(feed),
         "feed_probes": len(probes),

@@ -487,3 +487,41 @@ re-attached after the training-loop `report` reassignment, so
 `contradiction_clip` survives into the final report.
 **Status:** fixed 2026-12-22, first exercised by the TLS study round
 (`artifacts/learnbrain_tls_run.json`).
+
+## BUG-031: word_ledger rebuild clobbered live-model (micro-quiz) evidence
+**Symptom:** every `word_ledger.py` rebuild recomputed the ledger from
+only two sources (vocab-qa + brain exams) and OVERWROTE the file,
+silently destroying the third evidence family — the micro-quiz
+write-backs from `microquiz._write_back_evidence()`. The live model's
+verdicts ("does the model itself know this atom?") were erased on every
+rebuild, and micro-quiz-only atoms vanished entirely. Discovered while
+wiring the spaced-repetition upgrade: the 2026-12-21 quiz evidence had
+already been lost to an earlier rebuild and had to be replayed from
+`microquiz_report.json`.
+**Fix:** `build_ledger()` now MERGES the prior ledger back in — every
+non-recomputable evidence key survives a rebuild, and micro-quiz-only
+atoms keep their identity card. Also added true spaced repetition:
+`REP_INTERVALS` (mastery >= 0.5 -> re-probe after 7 days, >= 0.25 ->
+3 days, else 1 day), `is_due()` reading dates from last_probed AND from
+evidence keys that embed one (e.g. `micro-quiz:2026-12-21`), and
+`spaced_feed()` now puts DUE atoms first in the v11 study queue.
+**Regression test:** `test_word_ledger.py::test_bug031_rebuild_preserves_live_evidence`
++ `test_spaced_repetition_intervals` — 7/7 PASS.
+**Status:** fixed 2026-12-22.
+
+## BUG-032: synapse skip path never wrote back hypothesis status
+**Symptom:** `synapse.test_hypothesis()` returns `{"ok": False}` for
+hypotheses whose role neighborhood has < 4 study sentences, but neither
+the batch tester nor the engine updated the hypothesis record — 23
+"untestable" rows kept the status `analogy hypothesis — untested`
+forever, so every future batch re-sampled them, wasted time re-skipping
+them, and the ledger never showed a fully-resolved state.
+**Fix:** `scripts/synapse_mark_untestable.py` sweeps the bridges file
+once with the same <4-study-sentence gate and stamps honest statuses
+(`not testable: only N study sentences`). Combined with three batch
+runs (seeds 42/77/101), the ledger is now FULLY resolved: 70/70
+hypotheses — 14 CONFIRMED transfers (gains +18%..+45%), 33 honest
+no-transfer, 23 not testable. Also hardened `synapse_batch_test.py` to
+flush statuses after every completed hypothesis so a timeout can no
+longer lose a partially-tested batch.
+**Status:** fixed 2026-12-22.

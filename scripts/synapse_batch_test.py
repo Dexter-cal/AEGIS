@@ -46,6 +46,15 @@ for hyp in batch:
 
 eng = Synapse()
 confirmed = no_transfer = skipped = 0
+
+
+def _flush():
+    # incremental rewrite so a timeout mid-batch never loses statuses
+    with open(BRIDGES, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
 for i, hyp in enumerate(batch):
     res = eng.test_hypothesis(hyp, epochs=60)
     if not res.get("ok"):
@@ -59,6 +68,7 @@ for i, hyp in enumerate(batch):
     print(f"[{i+1}/{len(batch)}] {tag:9s} {hyp.get('bridge','?')[:60]} "
           f"pre {res['pre_nll']} -> post {res['post_nll']} "
           f"(gain {res['gain']:+.0%})")
+    _flush()
 
 # rewrite the file with updated statuses (rows mutated in place by
 # test_hypothesis are the SAME dicts from `batch`)

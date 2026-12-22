@@ -1,7 +1,7 @@
 {
- "batch": 8,
- "confirmed": 3,
- "no_transfer": 0,
- "skipped": 5,
- "seed": 23
+ "batch": 40,
+ "confirmed": 5,
+ "no_transfer": 12,
+ "skipped": 23,
+ "seed": 101
 }

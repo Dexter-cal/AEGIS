@@ -5,14 +5,26 @@
 {"type": "synonym", "word": "dynamic", "q": "Give a synonym for 'dynamic'.", "a": "A synonym for 'dynamic' is 'moral force'."}
 {"type": "definition", "word": "remarkable", "q": "What does 'remarkable' mean?", "a": "'remarkable' means: unusual or striking"}
 {"type": "synonym", "word": "remarkable", "q": "Give a synonym for 'remarkable'.", "a": "A synonym for 'remarkable' is 'singular'."}
+{"type": "definition", "word": "certification", "q": "What does 'certification' mean?", "a": "'certification' means: the act of certifying or bestowing a franchise on"}
+{"type": "synonym", "word": "certification", "q": "Give a synonym for 'certification'.", "a": "A synonym for 'certification' is 'enfranchisement'."}
 {"type": "definition", "word": "fundamentals", "q": "What does 'fundamentals' mean?", "a": "'fundamentals' means: principles from which other truths can be derived"}
 {"type": "synonym", "word": "fundamentals", "q": "Give a synonym for 'fundamentals'.", "a": "A synonym for 'fundamentals' is 'basics'."}
+{"type": "definition", "word": "authentication", "q": "What does 'authentication' mean?", "a": "'authentication' means: a mark on an article of trade to indicate its origin and authenticity"}
+{"type": "synonym", "word": "authentication", "q": "Give a synonym for 'authentication'.", "a": "A synonym for 'authentication' is 'hallmark'."}
+{"type": "definition", "word": "please", "q": "What does 'please' mean?", "a": "'please' means: give pleasure to or be pleasing to"}
+{"type": "synonym", "word": "please", "q": "Give a synonym for 'please'.", "a": "A synonym for 'please' is 'delight'."}
 {"type": "definition", "word": "international", "q": "What does 'international' mean?", "a": "'international' means: any of several international socialist organizations"}
 {"type": "synonym", "word": "international", "q": "Give a synonym for 'international'.", "a": "A synonym for 'international' is 'International'."}
 {"type": "definition", "word": "experience", "q": "What does 'experience' mean?", "a": "'experience' means: the accumulation of knowledge or skill that results from direct participation in events or activities"}
 {"type": "synonym", "word": "experience", "q": "Give a synonym for 'experience'.", "a": "A synonym for 'experience' is 'see'."}
 {"type": "definition", "word": "language", "q": "What does 'language' mean?", "a": "'language' means: a systematic means of communicating by the use of sounds or conventional symbols"}
 {"type": "synonym", "word": "language", "q": "Give a synonym for 'language'.", "a": "A synonym for 'language' is 'linguistic communication'."}
+{"type": "definition", "word": "internet", "q": "What does 'internet' mean?", "a": "'internet' means: a computer network consisting of a worldwide network of computer networks that use the TCP/IP network protocols to facilitate data transmission and exchange"}
+{"type": "synonym", "word": "internet", "q": "Give a synonym for 'internet'.", "a": "A synonym for 'internet' is 'net'."}
+{"type": "definition", "word": "authority", "q": "What does 'authority' mean?", "a": "'authority' means: the power or right to give orders or make decisions"}
+{"type": "synonym", "word": "authority", "q": "Give a synonym for 'authority'.", "a": "A synonym for 'authority' is 'authorization'."}
+{"type": "definition", "word": "supported", "q": "What does 'supported' mean?", "a": "'supported' means: give moral or psychological support, aid, or courage to"}
+{"type": "synonym", "word": "supported", "q": "Give a synonym for 'supported'.", "a": "A synonym for 'supported' is 'support'."}
 {"type": "definition", "word": "a", "q": "What does 'a' mean?", "a": "'a' means: a metric unit of length equal to one ten billionth of a meter (or 0.0001 micron); used to specify wavelengths of electromagnetic radiation"}
 {"type": "synonym", "word": "a", "q": "Give a synonym for 'a'.", "a": "A synonym for 'a' is 'angstrom'."}
 {"type": "definition", "word": "in", "q": "What does 'in' mean?", "a": "'in' means: a unit of length equal to one twelfth of a foot"}
@@ -224,8 +236,6 @@
 {"type": "synonym", "word": "keep", "q": "Give a synonym for 'keep'.", "a": "A synonym for 'keep' is 'support'."}
 {"type": "definition", "word": "might", "q": "What does 'might' mean?", "a": "'might' means: physical strength"}
 {"type": "synonym", "word": "might", "q": "Give a synonym for 'might'.", "a": "A synonym for 'might' is 'mightiness'."}
-{"type": "definition", "word": "please", "q": "What does 'please' mean?", "a": "'please' means: give pleasure to or be pleasing to"}
-{"type": "synonym", "word": "please", "q": "Give a synonym for 'please'.", "a": "A synonym for 'please' is 'delight'."}
 {"type": "definition", "word": "free", "q": "What does 'free' mean?", "a": "'free' means: people who are free"}
 {"type": "synonym", "word": "free", "q": "Give a synonym for 'free'.", "a": "A synonym for 'free' is 'free people'."}
 {"type": "definition", "word": "second", "q": "What does 'second' mean?", "a": "'second' means: 1/60 of a minute; the basic unit of time adopted under the Systeme International d'Unites"}
@@ -458,8 +468,6 @@
 {"type": "synonym", "word": "research", "q": "Give a synonym for 'research'.", "a": "A synonym for 'research' is 'inquiry'."}
 {"type": "definition", "word": "room", "q": "What does 'room' mean?", "a": "'room' means: an area within a building enclosed by walls and floor and ceiling"}
 {"type": "synonym", "word": "room", "q": "Give a synonym for 'room'.", "a": "A synonym for 'room' is 'way'."}
-{"type": "definition", "word": "several", "q": "What does 'several' mean?", "a": "'several' means: (used with count nouns) of an indefinite number more than 2 or 3 but not many"}
-{"type": "synonym", "word": "several", "q": "Give a synonym for 'several'.", "a": "A synonym for 'several' is 'respective'."}
 {"type": "definition", "word": "university", "q": "What does 'university' mean?", "a": "'university' means: the body of faculty and students at a university"}
 {"type": "definition", "word": "wrong", "q": "What does 'wrong' mean?", "a": "'wrong' means: that which is contrary to the principles of justice or law"}
 {"type": "synonym", "word": "wrong", "q": "Give a synonym for 'wrong'.", "a": "A synonym for 'wrong' is 'wrongfulness'."}
@@ -739,27 +747,3 @@
 {"type": "definition", "word": "personal", "q": "What does 'personal' mean?", "a": "'personal' means: a short newspaper article about a particular person or group"}
 {"type": "definition", "word": "security", "q": "What does 'security' mean?", "a": "'security' means: the state of being free from danger or injury"}
 {"type": "synonym", "word": "security", "q": "Give a synonym for 'security'.", "a": "A synonym for 'security' is 'protection'."}
-{"type": "definition", "word": "tv", "q": "What does 'tv' mean?", "a": "'tv' means: broadcasting visual images of stationary or moving objects; ;  - Ernie Kovacs"}
-{"type": "synonym", "word": "tv", "q": "Give a synonym for 'tv'.", "a": "A synonym for 'tv' is 'television'."}
-{"type": "definition", "word": "x", "q": "What does 'x' mean?", "a": "'x' means: the cardinal number that is the sum of nine and one; the base of the decimal system"}
-{"type": "synonym", "word": "x", "q": "Give a synonym for 'x'.", "a": "A synonym for 'x' is 'ten'."}
-{"type": "definition", "word": "april", "q": "What does 'april' mean?", "a": "'april' means: the month following March and preceding May"}
-{"type": "synonym", "word": "april", "q": "Give a synonym for 'april'.", "a": "A synonym for 'april' is 'April'."}
-{"type": "definition", "word": "center", "q": "What does 'center' mean?", "a": "'center' means: an area that is approximately central within some larger region"}
-{"type": "synonym", "word": "center", "q": "Give a synonym for 'center'.", "a": "A synonym for 'center' is 'centre'."}
-{"type": "definition", "word": "couple", "q": "What does 'couple' mean?", "a": "'couple' means: a pair who associate with one another"}
-{"type": "synonym", "word": "couple", "q": "Give a synonym for 'couple'.", "a": "A synonym for 'couple' is 'twosome'."}
-{"type": "definition", "word": "dead", "q": "What does 'dead' mean?", "a": "'dead' means: people who are no longer living"}
-{"type": "synonym", "word": "dead", "q": "Give a synonym for 'dead'.", "a": "A synonym for 'dead' is 'abruptly'."}
-{"type": "definition", "word": "happen", "q": "What does 'happen' mean?", "a": "'happen' means: come to pass"}
-{"type": "synonym", "word": "happen", "q": "Give a synonym for 'happen'.", "a": "A synonym for 'happen' is 'hap'."}
-{"type": "definition", "word": "hold", "q": "What does 'hold' mean?", "a": "'hold' means: the act of grasping"}
-{"type": "synonym", "word": "hold", "q": "Give a synonym for 'hold'.", "a": "A synonym for 'hold' is 'clasp'."}
-{"type": "definition", "word": "industry", "q": "What does 'industry' mean?", "a": "'industry' means: the people or companies engaged in a particular kind of commercial enterprise"}
-{"type": "synonym", "word": "industry", "q": "Give a synonym for 'industry'.", "a": "A synonym for 'industry' is 'manufacture'."}
-{"type": "definition", "word": "inside", "q": "What does 'inside' mean?", "a": "'inside' means: the region that is inside of something"}
-{"type": "synonym", "word": "inside", "q": "Give a synonym for 'inside'.", "a": "A synonym for 'inside' is 'interior'."}
-{"type": "definition", "word": "player", "q": "What does 'player' mean?", "a": "'player' means: a person who participates in or is skilled at some game"}
-{"type": "synonym", "word": "player", "q": "Give a synonym for 'player'.", "a": "A synonym for 'player' is 'participant'."}
-{"type": "definition", "word": "private", "q": "What does 'private' mean?", "a": "'private' means: an enlisted man of the lowest rank in the Army or Marines"}
-{"type": "synonym", "word": "private", "q": "Give a synonym for 'private'.", "a": "A synonym for 'private' is 'buck private'."}

@@ -1,0 +1,132 @@
+{"text": "Category:Injection Watch Star The OWASP &reg; Foundation works to improve the security of software through its community-led open source software projects, hundreds of chapters worldwide, tens of thousands of members, and by hosting local and global conferences."}
+{"text": "Authorization : If authorization information is held in a SQL database, it may be possible to change this information through the successful exploitation of a SQL Injection vulnerability."}
+{"text": "Integrity : Just as it may be possible to read sensitive information, it is also possible to make changes or even delete this information with a SQL Injection attack."}
+{"text": "SQL Injection Prevention - OWASP Cheat Sheet Series Skip to content OWASP Cheat Sheet Series SQL Injection Prevention Initializing search OWASP/CheatSheetSeries OWASP Cheat Sheet Series OWASP/CheatSheetSeries Introduction Index Alphabetical Index ASVS Index MASVS Index Proactive Controls Index Top 1"}
+{"text": "executeQuery ( query ); As explained below, the recommended safe implementation would use parameterized queries, using ?"}
+{"text": "GreenSQL Open Source SQL Injection Filter - An Open Source database firewall used to protect databases from SQL injection attacks."}
+{"text": "Queries against views still require parameterization to prevent SQL injection."}
+{"text": "createQuery ( \"from Inventory where productID=:productid\" ); safeHQLQuery ."}
+{"text": "Here are the instructions how to enable JavaScript in your web browser ."}
+{"text": "If an attacker enters the string \"name'); DELETE FROM items; SELECT \\* FROM items WHERE 'a'='a\" , the following three valid statements will be created: SELECT * FROM items WHERE owner = 'hacker' AND itemname = 'name'; DELETE FROM items; SELECT * FROM items WHERE 'a'='a'; One traditional approach to "}
+{"text": "While you are at it, you should minimize the privileges of the operating system account that the DBMS runs under."}
+{"text": "executeQuery (); An input such as tom' or '1'='1 is treated as the literal username to match, not as a condition added to the query."}
+{"text": "References &para; Oracle JDBC: Using Prepared Statements PostgreSQL: Executing Dynamic Commands PHP PDO: Parameter-Marker Limitations ©Copyright - Cheat Sheets Series Team - This work is licensed under Creative Commons Attribution-ShareAlike 4.0 International ."}
+{"text": "Verify your database's view privilege rules; for example, PostgreSQL normally checks underlying table access using the view owner's privileges ."}
+{"text": "SQL Injection in ORM Query Languages &para; Some ORM frameworks such as Hibernate use dedicated query languages, such as Hibernate Query Language (HQL), which may suffer from the same injection problems ( HQL Injection ): // UNSAFE: HQL injection!"}
+{"text": "Make sure that accounts that only need read access are only granted read access to the tables they need access to."}
+{"text": "For example, a product catalog can use a view that exposes product names and retail prices while omitting supplier costs."}
+{"text": "Related Security Activities How to Avoid SQL Injection Vulnerabilities See the OWASP SQL Injection Prevention Cheat Sheet ."}
+{"text": "Primary Defenses &para; The preferred patterns are: parameterized queries when including dynamic data in SQL requests; for structural parts that cannot be parameterized (table names, column names, sort direction), map user choices to a strict allow-list of fixed, application-owned values."}
+{"text": "However, there are many ways around the limitations and many interesting statements that can still be passed to stored procedures."}
+{"text": "Threat Modeling SQL injection attacks allow attackers to spoof identity, tamper with existing data, cause repudiation issues such as voiding transactions or changing balances, allow the complete disclosure of all data on the system, destroy the data or make it otherwise unavailable, or become admini"}
+{"text": "The \"customerName\" parameter is simply concatenated to build the query and an attacker can enter SQL code into that query and the application would take the attacker's code and execute it on the database."}
+{"text": "Concatenating untrusted values into the query before preparing it defeats this protection."}
+{"text": "Grant the application's database account only SELECT access to that view, without access to the underlying table or other objects that expose the omitted fields."}
+{"text": "setParameter ( \"productid\" , userSuppliedParameter ); SQL Injection inside stored Procedures and Functions &para; Binding procedure arguments protects the call, not dynamic SQL constructed inside the procedure."}
+{"text": "This flaw depends on the fact that SQL makes no real distinction between the control and data planes."}
+{"text": "USING for binding values and format('%I', ...) for quoting identifiers."}
+{"text": "Authentication : If poor SQL commands are used to check user names and passwords, it may be possible to connect to a system as another user with no previous knowledge of the password."}
+{"text": "The data is used to dynamically construct a SQL query The main consequences are: Confidentiality : Since SQL databases generally hold sensitive data, loss of confidentiality is a frequent problem with SQL Injection vulnerabilities."}
+{"text": "Change the DBMS's OS account to something more appropriate, with restricted privileges."}
+{"text": "A related class of vulnerability affects object-relational mapping (ORM) frameworks, such as JPA/Hibernate, which have their own query language (JPQL/HQL)."}
+{"text": "This limits the data exposed through a compromised application account."}
+{"text": "Although stored procedures prevent some types of SQL injection attacks, they fail to protect against many others."}
+{"text": "Manually escaping the values into the SQL string is error-prone and attempts to do something which is normally handled by the database driver through parameter bindings."}
+{"text": "Attackers can simply change the parameter values from one of the legal values they are presented with, to a value that is unauthorized for them, but the application itself might be authorized to access."}
+{"text": "Allow-List Input Validation &para; Parameter markers represent data values, not table names, column names, or SQL keywords such as ASC and DESC ; see the PDO parameter-marker limitations ."}
+{"text": "Parameter binding prevents this value from changing SQL syntax; it does not decide whether the caller may access the matching account."}
+{"text": "Use the OWASP Web Security Testing Guide's SQL injection tests for manual and automated testing, including blind and out-of-band techniques."}
+{"text": "See the Query Parameterization Cheat Sheet for additional examples of parameterized queries in several languages, including Java, .NET, Ruby, PHP, Cold Fusion, Perl, and Rust."}
+{"text": "Again, stored procedures can prevent some exploits, but they will not make your application secure against SQL injection attacks."}
+{"text": "For other injection types, see the Injection Prevention Cheat Sheet ."}
+{"text": "Least Privilege &para; To minimize the potential damage of a successful SQL injection attack, you should minimize the privileges assigned to every database account in your environment."}
+{"text": "Validation of a value does not make it safe to concatenate into SQL, and a validation approach that is safe for one SQL dialect may be unsafe for another."}
+{"text": "string userName = ctx.getAuthenticatedUserName(); string query = \"SELECT * FROM items WHERE owner = '\" + userName + \"' AND itemname = '\" + ItemName.Text + \"'\"; sda = new SqlDataAdapter(query, conn); DataTable dt = new DataTable(); sda.Fill(dt); ..."}
+{"text": "Notice the trailing pair of hyphens ( -- ), which specifies to most database servers that the remainder of the statement is to be treated as a comment and not executed."}
+{"text": "Examples of injections &para; Basic SQL injection &para; A simple SQL injection flaw in Java is shown below."}
+{"text": "as placeholders for the values: String query = \"SELECT account_balance FROM user_data WHERE user_name = ?\" ; PreparedStatement statement = connection ."}
+{"text": "For more information, please refer to our General Disclaimer ."}
+{"text": "Resolution: define the SQL structure separately from its data values, then bind those values through the database API: use parameterized queries for dynamic data values; use fixed application-owned choices for dynamic table names, column names, sort order ( ASC , DESC ), etc."}
+{"text": "SQL injection with Procedure Calls &para; SQL injections can happen as well in procedure calls: // UNSAFE CallableStatement statement = connection ."}
+{"text": "Manually escaping (STRONGLY DISCOURAGED) &para; Do not manually escape untrusted values to construct SQL queries."}
+{"text": "Continue binding all data values, even when they pass type, length, or format checks."}
+{"text": "Related Attacks SQL Injection Bypassing WAF Blind SQL Injection Code Injection Double Encoding ORM Injection References SQL Injection Knowledge Base - A reference guide for MySQL, MariaDB, MSSQL, Oracle and PostgreSQL SQL Injection attacks."}
+{"text": "Applications using these frameworks might be vulnerable to injections of these query languages: JPQL injections (JPA); HQL injections (Hibernate)."}
+{"text": "SQL injection attacks are a type of injection attack, in which SQL commands are injected into data-plane input in order to affect the execution of predefined SQL commands."}
+{"text": "In a database where comments are not allowed to be used in this way, the general attack could still be made effective using a trick similar to the one shown in Example 1."}
+{"text": "The query restricts the items displayed to those where owner matches the user name of the currently-authenticated user."}
+{"text": "Details Of Least Privilege When Developing &para; If an account only needs access to portions of a table, consider creating a view that limits access to that portion of the data and assigning the account access to the view instead of the underlying table."}
+{"text": "As such, minimizing the privileges granted to your application will reduce the likelihood of such unauthorized access attempts, even when an attacker is not trying to use SQL injection as part of their exploit."}
+{"text": "If an attacker with the user name hacker enters the string \"name'); DELETE FROM items; --\" for itemName , then the query becomes the following two queries: SELECT * FROM items WHERE owner = 'hacker' AND itemname = 'name'; DELETE FROM items; --' Many database servers, including Microsoft® SQL Server "}
+{"text": "DO NOT ASSIGN DBA OR ADMIN TYPE ACCESS TO YOUR APPLICATION ACCOUNTS."}
+{"text": "Risk Factors The platform affected can be: Language: SQL Platform: Any (requires interaction with a SQL database) SQL Injection has become a common issue with database-driven web sites."}
+{"text": "That way, the designer of the application can have good granularity in the access control, thus reducing the privileges as much as possible."}
+{"text": "Unless otherwise specified, all content on the site is Creative Commons Attribution-ShareAlike v4.0 and provided without warranty of service or accuracy."}
+{"text": "SQL Injection | OWASP Foundation For full functionality of this site it is necessary to enable JavaScript."}
+{"text": "An allow list can be a very effective means of enforcing strict input validation rules, but parameterized SQL statements require less maintenance and can offer more guarantees with respect to security."}
+{"text": "How to Test for SQL Injection Vulnerabilities See the OWASP Testing Guide for information on testing for SQL Injection vulnerabilities."}
+{"text": "Replace escaping-based query construction with parameter binding."}
+{"text": "Least Admin Privileges For Multiple DBs &para; The designers of web applications should avoid using the same owner/admin account in the web applications to connect to the database."}
+{"text": "How to Review Code for SQL Injection Vulnerabilities See the OWASP Code Review Guide article on how to Review Code for SQL Injection vulnerabilities."}
+{"text": "Minimizing Application and OS Privileges &para; SQL injection is not the only threat to your database data."}
+{"text": "The severity of SQL Injection attacks is limited by the attacker’s skill and imagination, and to a lesser extent, defense in depth countermeasures, such as low privilege connections to the database server and so on."}
+{"text": "In this case the comment character serves to remove the trailing single-quote left over from the modified query."}
+{"text": "Don't grant them any rights directly to the tables in the database."}
+{"text": "Check that untrusted values are bound rather than concatenated into SQL, and that dynamic identifiers and sort directions come from the query's fixed mapping."}
+{"text": "Parameterized Queries &para; Define the SQL structure separately from its data values and bind those values through the database API, as shown in the Basic SQL injection example."}
+{"text": "HackTricks: SQL Injection - SQL injection techniques and payloads from the HackTricks pentesting guide."}
+{"text": "Different DB users should be used for different web applications."}
+{"text": "As an example, a login page requires read access to the username and password fields of a table, but no write access of any form (no insert, update, or delete)."}
+{"text": "While this attack string results in an error in Oracle and other database servers that do not allow the batch-execution of statements separated by semicolons, in databases that do allow batch execution, this type of attack allows the attacker to execute arbitrary commands against the database."}
+{"text": "In this example, tableName can only hold one of two fixed values, so it can be appended to the query: String tableName ; switch ( PARAM ) { case \"room\" : tableName = \"roomTable\" ; break ; case \"floor\" : tableName = \"floorTable\" ; break ; default : throw new InputValidationException ( \"unexpected tab"}
+{"text": "Identifier quoting protects SQL syntax, but does not restrict which tables the application may select."}
+{"text": "If an attacker with the user name wiley enters the string \"name' OR 'a'='a\" for itemName , then the query becomes the following: SELECT * FROM items WHERE owner = 'wiley' AND itemname = 'name' OR 'a'='a'; The addition of the OR 'a'='a' condition causes the where clause to always evaluate to true, so"}
+{"text": "Another solution commonly proposed for dealing with SQL injection attacks is to use stored procedures."}
+{"text": "The malicious data can come from various sources such as: an HTTP request (for example, from a malicious user); an LDAP directory; an incoming email; a third party REST API service; the database itself."}
+{"text": "Most DBMSs run out of the box with a very powerful system account."}
+{"text": "execute (); While this prevents injection when calling the procedure, the procedure itself might still be vulnerable to SQL injection, as explained in SQL Injection inside stored Procedures and Functions ."}
+{"text": "Impact: A successful SQL injection attack can, depending on database features and privileges, read data from the database, modify database data (insert/update/delete), execute administration operations on the database (such as shutdown the DBMS), recover the content of a given file existing on the D"}
+{"text": "createQuery ( \"from Inventory where productID='\" + userSuppliedParameter + \"'\" ); Parameterized queries are the recommended solution here as well: // Here is a safe version of the same query using named parameters Query safeHQLQuery = session ."}
+{"text": "and lastname = ?\"; PreparedStatement pstmt = connection.prepareStatement( query ); pstmt.setString( 1, firstname ); pstmt.setString( 2, lastname ); try { ResultSet results = pstmt.execute( ); } Example 2 The following C# code dynamically constructs and executes a SQL query that searches for items ma"}
+{"text": "Essentially, the attack is accomplished by placing a meta character into data input to then place SQL commands in the control plane, which did not exist there before."}
+{"text": "As is almost always the case, deny listing is riddled with loopholes that make it ineffective at preventing SQL injection attacks."}
+{"text": "Due to the nature of programmatic interfaces available, J2EE and ASP.NET applications are less likely to have easily exploited SQL injections."}
+{"text": "For example, the following PL/SQL procedure is vulnerable to the same SQL injection attack shown in the first example."}
+{"text": "Testing and detection &para; Review query construction in application code and stored procedures."}
+{"text": "SQL Injection is very common with PHP and ASP applications due to the prevalence of older functional interfaces."}
+{"text": "Accept x Store Donate Join SQL Injection Contributor(s): kingthorin, zbraiterman Overview A SQL injection attack consists of insertion or “injection” of a SQL query via the input data from the client to the application."}
+{"text": "procedure get_item ( itm_cv IN OUT ItmCurTyp, usr in varchar2, itm in varchar2) is open itm_cv for ' SELECT * FROM items WHERE ' || 'owner = '''|| usr || ' AND itemname = ''' || itm || ''''; end get_item; Stored procedures typically help prevent SQL injection attacks by limiting the types of stateme"}
+{"text": "OWASP does not endorse or recommend commercial products or services, allowing our community to remain vendor neutral with the collective wisdom of the best minds in software security worldwide."}
+{"text": "prepareCall ( \"{call sp_updateAccountBalance(?,?)}\" ); statement ."}
+{"text": "In general, each separate web application that requires access to the database should have a designated database user account that the application will use to connect to the DB."}
+{"text": "Input Validation &para; Input validation complements parameter binding; it does not replace it."}
+{"text": "The query that this code intends to execute follows: SELECT * FROM items WHERE owner = AND itemname = ; However, because the query is constructed dynamically by concatenating a constant base query string and a user input string, the query only behaves correctly if itemName does not contain a single-"}
+{"text": "setString ( 1 , customerName ); ResultSet results = statement ."}
+{"text": "How to Bypass Web Application Firewalls with SQLi See the OWASP Article on using SQL Injection to bypass a WAF Description SQL injection attack occurs when: An unintended data enters a program from an untrusted source."}
+{"text": "A safe version of the above SQL statement could be coded in Java as: String firstname = req.getParameter(\"firstname\"); String lastname = req.getParameter(\"lastname\"); // FIXME: do your own validation to detect attacks String query = \"SELECT id, firstname, lastname FROM authors WHERE firstname = ?"}
+{"text": "If you adopt a policy where you use stored procedures everywhere, and don't allow application accounts to directly execute their own queries, then restrict those accounts to only be able to execute the stored procedures they need."}
+{"text": "A successful SQL injection exploit can read sensitive data from the database, modify database data (Insert/Update/Delete), execute administration operations on the database (such as shutdown the DBMS), recover the content of a given file present on the DBMS file system and in some cases issue comman"}
+{"text": "execute (); As below, the recommended implementation uses parameterized queries: CallableStatement statement = connection ."}
+{"text": "Relying on manually escaping dynamic inputs is error-prone and is strongly discouraged."}
+{"text": "Preparing the outer call is not evidence that a procedure's internal SQL is safe."}
+{"text": "For example, attackers can: Target fields that are not quoted Find ways to bypass the need for certain escaped meta-characters Use stored procedures to hide the injected meta-characters Manually escaping characters in input to SQL queries can help, but it will not make your application secure from S"}
+{"text": "Rarely, if ever, grant create or delete access to database accounts."}
+{"text": "Important Community Links Community Attacks (You are here) Vulnerabilities Controls Upcoming OWASP Global Events OWASP News & Opinions --> Corporate Supporters Become a corporate supporter HOME PROJECTS CHAPTERS EVENTS ABOUT PRIVACY SITEMAP CONTACT OWASP, the OWASP logo, and Global AppSec are regist"}
+{"text": "However, the sign-up page certainly requires insert privilege to that table; this restriction can only be enforced if these web apps use different DB users to connect to the database."}
+{"text": "Use static SQL with parameters, or separately bind data values in internal dynamic queries instead of concatenating them into SQL text."}
+{"text": "Start from the ground up to determine what access rights your application accounts require, rather than trying to figure out what access rights you need to take away."}
+{"text": "Microsoft's secure dynamic SQL guidance calls for reviewing procedures that construct SQL and parameterizing their commands."}
+{"text": "We understand that this is easy, and everything just \"works\" when you do it this way, but it is very dangerous."}
+{"text": "These controls apply regardless of whether data comes from an HTTP request, another service, or previously stored data."}
+{"text": "The flaw is easily detected, and easily exploited, and as such, any site or software package with even a minimal user base is likely to be subject to an attempted attack of this kind."}
+{"text": "Examples Example 1 In SQL: select id, firstname, lastname from authors If one provided: Firstname: evil'ex and Lastname: Newman the query string becomes: select id, firstname, lastname from authors where firstname = 'evil'ex' and lastname ='newman' which the database attempts to run as: Incorrect sy"}
+{"text": "When users need to select among them, map their selection to a small set of application-owned values allowed for that query and reject anything else."}
+{"text": "Store Donate Join This website uses cookies to analyze our traffic and only share that information with our analytics partners."}
+{"text": "It can fail and can allow SQL injections for several reasons: SQL escaping rules are not always straightforward; different SQL dialects have different rules; some databases have configuration which might affect the escaping behavior (such as MySQL NO_BACKSLASH_ESCAPES )."}
+{"text": "Each DB user will then have select access to only what it needs, and write-access as needed."}
+{"text": "prepareCall ( \"{call sp_updateAccountBalance('\" + customerName + \"' , \" + amount + \")}\" ); statement ."}
+{"text": "String query = \"SELECT account_balance FROM user_data WHERE user_name = '\" + request ."}
+{"text": "Hardening &para; We also recommend adopting all of these additional defenses to provide defense in depth to limit damage in case of successful SQL injection attacks."}
+{"text": "getParameter ( \"customerName\" ) + \"'\" ; Statement statement = connection ."}
+{"text": "Example 3 This example examines the effects of a different malicious value passed to the query constructed and executed in Example 1."}
+{"text": "Enhancing Least Privilege with SQL Views &para; You can use SQL views to further increase the granularity of access by limiting the read access to specific fields of a table or joins of tables."}
