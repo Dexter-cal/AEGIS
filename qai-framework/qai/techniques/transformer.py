@@ -470,6 +470,7 @@ class Transformer(Technique):
         norm_type: str = "layernorm",  # "layernorm" or "rmsnorm"
         activation: str = "gelu",  # "gelu", "relu", "silu"
         device: Optional[str] = None,
+        seed: Optional[int] = None,
         **params,
     ):
         """
@@ -507,6 +508,11 @@ class Transformer(Technique):
                 Used by Gemma 3 (1024), Mistral (4096), Qwen2 (32768).
                 0 = global attention (default, standard transformer).
             device: "cuda", "cpu", or None (auto-detect via qai.get_optimal_device()).
+            seed: Optional[int]. Seeds weight initialization (in _build_model)
+                AND the training run (in fit(): data shuffling, dropout masks).
+                Same seed + same data + same hyperparameters = bit-identical
+                model on the same machine/threads. None (default) keeps the
+                historical behavior of a fresh random init per build.
         """
         # Validate task_type early so qai.build() fails fast
         assert task_type in ("causal_lm", "classification"), \
@@ -547,6 +553,12 @@ class Transformer(Technique):
         self.initializer_range = initializer_range
         self.norm_type = norm_type  # "layernorm" or "rmsnorm"
         self.activation = activation  # "gelu", "relu", "silu"
+        # BUG-033 (framework side): the transformer previously never seeded
+        # init/train — only generate() accepted a seed. Every build drew a
+        # fresh random init, so experiments pairing "same arch, same data"
+        # (e.g. learn-brain gates) silently measured init luck. `seed` now
+        # pins init AND training deterministically.
+        self.seed = seed
 
         # Device resolution
         if device is None:
@@ -575,6 +587,12 @@ class Transformer(Technique):
         self.vocab_size = vocab_size
         if self.task_type == "classification":
             self.n_classes = n_classes or 2
+
+        # BUG-033: seed BEFORE network construction so weight init is
+        # reproducible (this is where the unseeded RNG used to bite).
+        if self.seed is not None:
+            torch.manual_seed(self.seed)
+            np.random.seed(self.seed)
 
         self.net = _TransformerLM(
             vocab_size=self.vocab_size,
@@ -643,6 +661,12 @@ class Transformer(Technique):
         """
         if tokenizer is not None:
             self.tokenizer = tokenizer
+
+        # BUG-033: seed the training run itself (batch shuffling, dropout
+        # masks) so fit() is reproducible end-to-end, not just init.
+        if getattr(self, "seed", None) is not None:
+            torch.manual_seed(self.seed)
+            np.random.seed(self.seed)
 
         # Coerce X to a list of token-id lists
         token_id_lists, vocab_size = self._prepare_inputs(X, tokenizer)

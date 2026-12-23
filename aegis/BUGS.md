@@ -553,4 +553,17 @@ three consecutive runs.
 `Technique.train`/`Transformer.__init__` — accept a `seed` param and
 seed init + training. Deferred to a dedicated QAI round so this round
 cannot silently change every framework consumer's behavior.
-**Status:** fixed 2026-12-22 (AEGIS side), `test_learnbrain.py` stable.
+**Framework debt PAID 2026-12-23:** `Transformer.__init__` now accepts
+`seed: Optional[int] = None` and seeds BOTH weight init (in
+`_build_model`, right before `_TransformerLM` construction) and the
+training run (in `fit()`: batch shuffling + dropout masks). Backward
+compatible: `seed=None` keeps the historical fresh-random-init behavior.
+Proof: 4 new tests in `qai-framework/tests/test_transformer.py::TestSeedReproducibility`
+(same seed → bit-identical init AND training; different seed → different
+init; None → still random) — full transformer suite 31/31 PASS;
+`learnbrain.seeded_build()` now ALSO passes the native `seed=LEARN_SEED`
+(belt-and-suspenders alongside its global-RNG pinning) and
+`test_learnbrain.py` holds 12/12. Default behavior of every existing
+consumer is unchanged (they never passed seed).
+**Status:** fixed 2026-12-22 (AEGIS side), `test_learnbrain.py` stable;
+framework-side fixed 2026-12-23, `test_transformer.py` 31/31.

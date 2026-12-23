@@ -81,14 +81,21 @@ def seeded_build(hp: dict, epochs: int):
 
     Brain and control deliberately share ONE seed: identical init +
     identical architecture means the gate measures exactly what the
-    topic DATA taught, not init luck (paired-experiment design)."""
+    topic DATA taught, not init luck (paired-experiment design).
+
+    BUG-033 framework debt now paid: the transformer technique accepts a
+    native `seed=` that pins BOTH init (in _build_model) and the training
+    run (in fit(): shuffling, dropout). We still seed the global RNGs
+    here as belt-and-suspenders for anything the technique doesn't cover
+    (e.g. tokenizer draws during data prep)."""
     pin_torch_threads()
     torch.manual_seed(LEARN_SEED)
     np.random.seed(LEARN_SEED)
     return qai.build(technique="transformer", task_type="causal_lm",
                      d_model=hp["d_model"], n_heads=4,
                      n_layers=hp["n_layers"], max_seq_len=128,
-                     epochs=epochs, lr=3e-4, dropout=0.1)
+                     epochs=epochs, lr=3e-4, dropout=0.1,
+                     seed=LEARN_SEED)
 
 BRAINS_DIR = os.path.join(AEGIS_DIR, "brains")
 REGISTRY = os.path.join(BRAINS_DIR, "registry.json")

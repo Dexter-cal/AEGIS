@@ -328,5 +328,51 @@ class TestTransformerIntegrationWithQai(unittest.TestCase):
         self.assertGreater(m.parameter_count(), 0)
 
 
+class TestSeedReproducibility(unittest.TestCase):
+    """BUG-033 (framework side): same seed -> same init AND same training.
+
+    Historically only generate() accepted a seed; init/train drew a fresh
+    random RNG state every time, so paired experiments ("same arch, same
+    data, only the DATA differs") silently measured init luck.
+    """
+
+    def _weights(self, seed, train=False):
+        """Build via the public qai.build path and return token-embedding weights."""
+        tok = qai.CharTokenizer()
+        tok.fit(CORPUS)
+        m = qai.build(technique="transformer", vocab_size=tok.vocab_size,
+                      d_model=16, n_heads=2, n_layers=1, max_seq_len=16,
+                      epochs=2, seed=seed)
+        tech = getattr(m, "technique", m)
+        if tech.net is None:  # lazy build until we know vocab_size
+            tech._build_model(vocab_size=tok.vocab_size)
+        if train:
+            m.train(CORPUS, tokenizer=tok, verbose=False)
+        return tech.net.token_embedding.weight.detach().numpy().copy()
+
+    def test_same_seed_same_init(self):
+        w1 = self._weights(42)
+        w2 = self._weights(42)
+        # init is deterministic: token embedding bit-identical
+        np.testing.assert_array_equal(w1, w2)
+
+    def test_same_seed_same_training(self):
+        h1 = self._weights(42, train=True)
+        h2 = self._weights(42, train=True)
+        # training is deterministic: identical final weights
+        np.testing.assert_array_equal(h1, h2)
+
+    def test_different_seed_different_init(self):
+        w1 = self._weights(42)
+        w2 = self._weights(7)
+        self.assertFalse(np.array_equal(w1, w2))
+
+    def test_seed_none_still_random(self):
+        # backward compatible: no seed -> fresh init per build
+        w1 = self._weights(None)
+        w2 = self._weights(None)
+        self.assertFalse(np.array_equal(w1, w2))
+
+
 if __name__ == "__main__":
     unittest.main()
