@@ -1,105 +1,105 @@
 {
- "ts": "2026-12-22 04:30:30",
+ "ts": "2026-12-23 08:51:53",
  "expert": "chat",
  "questions": 30,
  "answered": 30,
  "excluded_oov": 0,
- "accuracy": 0.267,
+ "accuracy": 0.233,
  "chance": 0.25,
  "gate": 0.4,
  "by_bucket": {
   "mastered": {
    "n": 10,
-   "acc": 0.6
+   "acc": 0.3
   },
   "weak": {
    "n": 20,
-   "acc": 0.1
+   "acc": 0.2
   }
  },
  "gate_pass": false,
- "why": "acc 0.267 vs chance 0.25; mastered 0.6 vs weak 0.1",
+ "why": "acc 0.233 vs chance 0.25; mastered 0.3 vs weak 0.2",
  "rows": [
   {
-   "word": "get",
+   "word": "there",
    "bucket": "weak",
-   "zipf": 6.28,
+   "zipf": 6.31,
    "pick": 1,
    "correct": 0,
    "verdict": "lose",
-   "best_nll": 7.176
+   "best_nll": 7.163
   },
   {
-   "word": "so",
+   "word": "but",
    "bucket": "weak",
-   "zipf": 6.52,
+   "zipf": 6.63,
    "pick": 3,
    "correct": 3,
    "verdict": "win",
-   "best_nll": 7.025
-  },
-  {
-   "word": "about",
-   "bucket": "weak",
-   "zipf": 6.4,
-   "pick": 3,
-   "correct": 2,
-   "verdict": "lose",
-   "best_nll": 4.557
+   "best_nll": 6.786
   },
   {
    "word": "like",
    "bucket": "weak",
    "zipf": 6.41,
    "pick": 3,
-   "correct": 3,
-   "verdict": "win",
-   "best_nll": 6.863
-  },
-  {
-   "word": "but",
-   "bucket": "mastered",
-   "zipf": 6.63,
-   "pick": 0,
-   "correct": 0,
-   "verdict": "win",
-   "best_nll": 6.786
+   "correct": 2,
+   "verdict": "lose",
+   "best_nll": 4.468
   },
   {
    "word": "will",
    "bucket": "weak",
    "zipf": 6.45,
+   "pick": 1,
+   "correct": 3,
+   "verdict": "lose",
+   "best_nll": 7.037
+  },
+  {
+   "word": "one",
+   "bucket": "mastered",
+   "zipf": 6.47,
+   "pick": 0,
+   "correct": 0,
+   "verdict": "win",
+   "best_nll": 6.669
+  },
+  {
+   "word": "so",
+   "bucket": "weak",
+   "zipf": 6.52,
    "pick": 3,
    "correct": 1,
    "verdict": "lose",
-   "best_nll": 5.421
+   "best_nll": 5.386
   },
   {
-   "word": "technology",
+   "word": "consumption",
    "bucket": "mastered",
-   "zipf": 5.09,
+   "zipf": 4.35,
    "pick": 2,
    "correct": 1,
    "verdict": "lose",
-   "best_nll": 5.057
+   "best_nll": 5.418
   },
   {
-   "word": "by",
+   "word": "he",
    "bucket": "weak",
-   "zipf": 6.66,
+   "zipf": 6.69,
    "pick": 0,
    "correct": 3,
    "verdict": "lose",
-   "best_nll": 5.122
+   "best_nll": 5.166
   },
   {
-   "word": "at",
+   "word": "all",
    "bucket": "mastered",
-   "zipf": 6.7,
-   "pick": 3,
+   "zipf": 6.52,
+   "pick": 0,
    "correct": 3,
-   "verdict": "win",
-   "best_nll": 5.243
+   "verdict": "lose",
+   "best_nll": 5.938
   },
   {
    "word": "a",
@@ -111,184 +111,184 @@
    "best_nll": 5.789
   },
   {
-   "word": "can",
+   "word": "an",
    "bucket": "weak",
-   "zipf": 6.46,
-   "pick": 3,
+   "zipf": 6.53,
+   "pick": 2,
    "correct": 2,
-   "verdict": "lose",
-   "best_nll": 5.743
+   "verdict": "win",
+   "best_nll": 5.543
   },
   {
-   "word": "all",
+   "word": "by",
    "bucket": "weak",
-   "zipf": 6.52,
+   "zipf": 6.66,
    "pick": 2,
    "correct": 1,
    "verdict": "lose",
-   "best_nll": 5.481
+   "best_nll": 5.468
+  },
+  {
+   "word": "in",
+   "bucket": "weak",
+   "zipf": 7.27,
+   "pick": 3,
+   "correct": 3,
+   "verdict": "win",
+   "best_nll": 7.006
   },
   {
    "word": "it",
    "bucket": "weak",
    "zipf": 6.95,
-   "pick": 0,
-   "correct": 3,
-   "verdict": "lose",
-   "best_nll": 7.111
-  },
-  {
-   "word": "on",
-   "bucket": "weak",
-   "zipf": 6.91,
    "pick": 3,
    "correct": 0,
    "verdict": "lose",
-   "best_nll": 6.136
-  },
-  {
-   "word": "are",
-   "bucket": "weak",
-   "zipf": 6.74,
-   "pick": 0,
-   "correct": 3,
-   "verdict": "lose",
-   "best_nll": 4.903
-  },
-  {
-   "word": "course",
-   "bucket": "mastered",
-   "zipf": 5.44,
-   "pick": 3,
-   "correct": 3,
-   "verdict": "win",
-   "best_nll": 7.478
+   "best_nll": 6.157
   },
   {
    "word": "be",
    "bucket": "weak",
    "zipf": 6.79,
    "pick": 0,
-   "correct": 1,
-   "verdict": "lose",
-   "best_nll": 6.696
-  },
-  {
-   "word": "in",
-   "bucket": "mastered",
-   "zipf": 7.27,
-   "pick": 0,
    "correct": 3,
    "verdict": "lose",
-   "best_nll": 6.488
-  },
-  {
-   "word": "do",
-   "bucket": "weak",
-   "zipf": 6.35,
-   "pick": 1,
-   "correct": 0,
-   "verdict": "lose",
-   "best_nll": 5.119
-  },
-  {
-   "word": "an",
-   "bucket": "mastered",
-   "zipf": 6.53,
-   "pick": 3,
-   "correct": 3,
-   "verdict": "win",
-   "best_nll": 5.543
-  },
-  {
-   "word": "have",
-   "bucket": "weak",
-   "zipf": 6.71,
-   "pick": 1,
-   "correct": 3,
-   "verdict": "lose",
-   "best_nll": 5.407
-  },
-  {
-   "word": "he",
-   "bucket": "weak",
-   "zipf": 6.69,
-   "pick": 3,
-   "correct": 0,
-   "verdict": "lose",
-   "best_nll": 5.822
-  },
-  {
-   "word": "time",
-   "bucket": "weak",
-   "zipf": 6.29,
-   "pick": 1,
-   "correct": 3,
-   "verdict": "lose",
-   "best_nll": 7.551
-  },
-  {
-   "word": "no",
-   "bucket": "weak",
-   "zipf": 6.35,
-   "pick": 2,
-   "correct": 3,
-   "verdict": "lose",
-   "best_nll": 6.72
-  },
-  {
-   "word": "more",
-   "bucket": "mastered",
-   "zipf": 6.36,
-   "pick": 1,
-   "correct": 1,
-   "verdict": "win",
-   "best_nll": 6.293
+   "best_nll": 4.932
   },
   {
    "word": "understanding",
    "bucket": "mastered",
    "zipf": 4.82,
-   "pick": 0,
-   "correct": 1,
-   "verdict": "lose",
-   "best_nll": 6.09
-  },
-  {
-   "word": "one",
-   "bucket": "mastered",
-   "zipf": 6.47,
-   "pick": 1,
-   "correct": 3,
-   "verdict": "lose",
-   "best_nll": 6.444
-  },
-  {
-   "word": "there",
-   "bucket": "weak",
-   "zipf": 6.31,
-   "pick": 2,
-   "correct": 0,
-   "verdict": "lose",
-   "best_nll": 6.014
-  },
-  {
-   "word": "example",
-   "bucket": "mastered",
-   "zipf": 5.27,
    "pick": 3,
    "correct": 3,
    "verdict": "win",
-   "best_nll": 6.862
+   "best_nll": 7.169
+  },
+  {
+   "word": "on",
+   "bucket": "weak",
+   "zipf": 6.91,
+   "pick": 0,
+   "correct": 1,
+   "verdict": "lose",
+   "best_nll": 6.679
+  },
+  {
+   "word": "at",
+   "bucket": "mastered",
+   "zipf": 6.7,
+   "pick": 3,
+   "correct": 3,
+   "verdict": "win",
+   "best_nll": 5.243
   },
   {
    "word": "up",
    "bucket": "weak",
    "zipf": 6.39,
+   "pick": 1,
+   "correct": 0,
+   "verdict": "lose",
+   "best_nll": 5.192
+  },
+  {
+   "word": "can",
+   "bucket": "mastered",
+   "zipf": 6.46,
+   "pick": 0,
+   "correct": 3,
+   "verdict": "lose",
+   "best_nll": 6.758
+  },
+  {
+   "word": "are",
+   "bucket": "weak",
+   "zipf": 6.74,
+   "pick": 1,
+   "correct": 3,
+   "verdict": "lose",
+   "best_nll": 5.315
+  },
+  {
+   "word": "have",
+   "bucket": "weak",
+   "zipf": 6.71,
+   "pick": 3,
+   "correct": 0,
+   "verdict": "lose",
+   "best_nll": 5.584
+  },
+  {
+   "word": "no",
+   "bucket": "weak",
+   "zipf": 6.35,
+   "pick": 1,
+   "correct": 3,
+   "verdict": "lose",
+   "best_nll": 7.569
+  },
+  {
+   "word": "more",
+   "bucket": "weak",
+   "zipf": 6.36,
+   "pick": 3,
+   "correct": 3,
+   "verdict": "win",
+   "best_nll": 6.293
+  },
+  {
+   "word": "technology",
+   "bucket": "mastered",
+   "zipf": 5.09,
    "pick": 3,
    "correct": 1,
    "verdict": "lose",
-   "best_nll": 5.967
+   "best_nll": 6.465
+  },
+  {
+   "word": "sustainability",
+   "bucket": "mastered",
+   "zipf": 3.77,
+   "pick": 0,
+   "correct": 1,
+   "verdict": "lose",
+   "best_nll": 6.179
+  },
+  {
+   "word": "course",
+   "bucket": "mastered",
+   "zipf": 5.44,
+   "pick": 1,
+   "correct": 3,
+   "verdict": "lose",
+   "best_nll": 6.414
+  },
+  {
+   "word": "do",
+   "bucket": "weak",
+   "zipf": 6.35,
+   "pick": 2,
+   "correct": 0,
+   "verdict": "lose",
+   "best_nll": 6.031
+  },
+  {
+   "word": "display",
+   "bucket": "mastered",
+   "zipf": 4.63,
+   "pick": 0,
+   "correct": 3,
+   "verdict": "lose",
+   "best_nll": 6.91
+  },
+  {
+   "word": "about",
+   "bucket": "weak",
+   "zipf": 6.4,
+   "pick": 3,
+   "correct": 1,
+   "verdict": "lose",
+   "best_nll": 5.891
   }
  ]
 }

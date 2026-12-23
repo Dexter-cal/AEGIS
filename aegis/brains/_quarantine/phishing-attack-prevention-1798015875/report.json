@@ -1,0 +1,276 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 822.93,
+ "ppl_control": 1894.02,
+ "quiz": [
+  {
+   "prefix": "They often spoof",
+   "target": "multi-factor",
+   "trained_nll": 6.859,
+   "control_nll": 7.553,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "A user with no",
+   "target": "technical",
+   "trained_nll": 7.4,
+   "control_nll": 7.036,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "These attacks can be especially costly to victims who use the same",
+   "target": "passwords",
+   "trained_nll": 7.825,
+   "control_nll": 7.144,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": true
+  },
+  {
+   "prefix": "Behind the scenes, operators distribute their",
+   "target": "infrastructure",
+   "trained_nll": 7.993,
+   "control_nll": 7.891,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Services Retainer On-demand access to",
+   "target": "crowdstrike",
+   "trained_nll": 7.799,
+   "control_nll": 7.35,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": true
+  },
+  {
+   "prefix": "If a phishing page includes malicious scripts,",
+   "target": "credential",
+   "trained_nll": 7.945,
+   "control_nll": 7.027,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": true
+  },
+  {
+   "prefix": "Agent Security Secure AI agents across the agentic lifecycle, from",
+   "target": "development",
+   "trained_nll": 6.733,
+   "control_nll": 7.627,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "For example, a",
+   "target": "phishing",
+   "trained_nll": 4.641,
+   "control_nll": 7.782,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "1 Because phishing scams",
+   "target": "manipulate",
+   "trained_nll": 8.365,
+   "control_nll": 7.651,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": true
+  },
+  {
+   "prefix": "Credential and Session Revocation Workflows : When phishing involves",
+   "target": "credentials",
+   "trained_nll": 5.218,
+   "control_nll": 7.813,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "For example,",
+   "target": "employees",
+   "trained_nll": 9.378,
+   "control_nll": 7.796,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": true
+  },
+  {
+   "prefix": "Author Matthew Kosinski Staff Editor IBM Think Link copied Report Cost of a Data",
+   "target": "attacks",
+   "trained_nll": 3.098,
+   "control_nll": 6.528,
+   "topk_hit": true,
+   "control_topk_hit": true,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "How To Spot a Phishing Email How to prevent a phishing attack To protect yoursel",
+   "target": "organization",
+   "trained_nll": 5.084,
+   "control_nll": 7.741,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "MitM is often used to capture credentials, inject payloads, or manipulate",
+   "target": "application",
+   "trained_nll": 7.585,
+   "control_nll": 7.899,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.434,
+  "ppl_pass": true,
+  "win_rate": 0.5,
+  "win_pass": true,
+  "hit_rate": 0.143,
+  "control_hit_rate": 0.071,
+  "hit_pass": false,
+  "pass": false,
+  "why": "failed: hit_pass",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass | attempt 2 (longer) failed: failed: hit_pass"
+ },
+ "topic": "phishing attack prevention",
+ "slug": "phishing-attack-prevention",
+ "ts": "2026-12-23 08:51:15",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [
+   {
+    "url": "https://www.fortinet.com/resources/cyberglossary/phishing",
+    "error": "ConnectionError: HTTPSConnectionPool(host='www.fortinet.com', port=443): Max retries exceeded with url: /re"
+   }
+  ],
+  "pages": [
+   {
+    "url": "https://www.ibm.com/topics/phishing",
+    "http": 200,
+    "bytes": 351928,
+    "chars": 29520
+   },
+   {
+    "url": "https://www.crowdstrike.com/cybersecurity-101/phishing/",
+    "http": 200,
+    "bytes": 371202,
+    "chars": 33536
+   },
+   {
+    "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-phishing",
+    "http": 200,
+    "bytes": 813452,
+    "chars": 70411
+   }
+  ]
+ },
+ "extract": {
+  "kept": 811,
+  "dropped_duplicate": 37,
+  "dropped_short": 165,
+  "dropped_boilerplate": 27,
+  "boilerplate_examples": [
+   "Join security leaders who rely on the Think Newsletter for curated news on AI, c",
+   "7 Quishing Quishing uses fake QR codes embedded in emails and text messages or p",
+   "Security Intelligence | 16 December, episode 64 Your weekly news podcast for cyb",
+   "Watch the latest podcast episode What are the signs of a phishing attack?",
+   "Any unsolicited email or text message can be spam: bulk marketing offers, newsle",
+   "Explore the playbook Guide The Resiliency Gap guidebook Download the guidebook t",
+   "Get the report Whitepaper IDC insights on AI-driven storage for IT leaders Learn",
+   "Read the white paper Assessment Cyber Resilience Assessment Evaluate your cyber "
+  ],
+  "sampled_to": 400
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 400,
+  "avg_doc_chars": 131.6
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 400,
+  "kept": 400,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 320,
+  "heldout_sents": 80,
+  "quiz_items": 14
+ },
+ "sources_used": 3,
+ "cross_verified_facts": 12,
+ "cross_verified_rate": 0.86,
+ "hp_arch": {
+  "d_model": 192,
+  "n_layers": 3
+ },
+ "persistence": "FAILED after 3/3 attempts in 191.9s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 28.049
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 2.0,
+   "seconds": 50.482
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 3.0,
+   "seconds": 113.415
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 221.3,
+ "merged": false
+}

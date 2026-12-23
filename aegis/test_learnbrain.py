@@ -163,6 +163,65 @@ def test_cross_verify_needs_two_sources():
     assert LB._cross_verify([a, c], a[0]) is False
 
 
+def test_cross_verify_fuzzy_recall_paraphrase():
+    # BUG-034: two sources stating the SAME fact in different wording
+    # share no exact 6-gram — strict tier says False, fuzzy tier says
+    # True. This is the recall fix that lifts cross_verified_rate off 0.0
+    # honestly (same fact, genuinely two independent phrasings).
+    a = ["Always use TLS 1.3 for all network transport connections"]
+    b = ["Deploy TLS 1.3 on every connection to protect data in transport"]
+    c = ["Sessions expire after thirty minutes of user inactivity"]
+    t = "Enable TLS 1.3 to protect transport between services"
+    # strict-only mode keeps the historical behavior (misses paraphrase)
+    assert LB._cross_verify([a, b], t, fuzzy=False) is False
+    # fuzzy mode catches the re-worded corroboration
+    assert LB._cross_verify([a, b], t, fuzzy=True) is True
+    # unrelated facts still fail even in fuzzy mode
+    assert LB._cross_verify([a, c], t, fuzzy=True) is False
+
+
+def test_cross_verify_fuzzy_no_boilerplate_false_positive():
+    # shared stopword-heavy boilerplate must NOT count as corroboration
+    a = ["in order to complete the process you should follow the steps"]
+    b = ["in order to begin the journey we must take the first step"]
+    t = "in order to finish the task one has to check the results"
+    assert LB._cross_verify([a, b], t) is False
+
+
+def test_cross_verify_fuzzy_needs_two_sources():
+    a = ["Always use TLS 1.3 for all network transport connections"]
+    t = "Enable TLS 1.3 to protect transport between services"
+    # even a perfect fuzzy match in ONE source is not corroboration
+    assert LB._cross_verify([a], t) is False
+
+
+def test_extract_sentences_drops_boilerplate():
+    # BUG-035: nav/CTA/marketing text must never reach a study stream
+    src = [{"url": "t", "title": "t", "http": 200, "bytes": 10, "chars": 100,
+            "text": (
+                "Secure Your Early Bird Rate Now --> Platform + Pricing "
+                "Limited Time Offer For Enterprise Customers Only\n\n"
+                "Filter by: Filter by: Mac, Windows, Android, iOS Devices "
+                "Supported Platforms Supported Versions\n\n"
+                "Phishing is a social engineering attack that tricks users "
+                "into revealing credentials to attackers over email.\n\n"
+                "Sign In | Subscribe | Privacy Policy | All Rights Reserved "
+                "Terms of Service | Contact Us | Follow Us On Social Media\n\n"
+                "A suspicious message asks the recipient to click a link and "
+                "enter their password on a fake login page controlled by "
+                "the attacker.\n"
+            )}]
+    sents, report = LB.extract_sentences(src)
+    joined = " ".join(sents).lower()
+    assert report["dropped_boilerplate"] >= 3
+    assert "early bird" not in joined
+    assert "filter by" not in joined
+    assert "privacy policy" not in joined
+    # real prose survives
+    assert any("social engineering attack" in s for s in sents)
+    assert any("fake login page" in s for s in sents)
+
+
 def test_categorize_shelves():
     assert LB.categorize("electronic ink display technology") == "technology"
     assert LB.categorize("learn the fundamentals of biology") == "science"

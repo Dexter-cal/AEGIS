@@ -120,7 +120,11 @@ STRATEGIES = {
 def _strip_html(html: str) -> str:
     t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html)
     t = re.sub(r"<[^>]+>", " ", t)
-    t = t.replace("&nbsp;", " ").replace("&amp;", "&")
+    # BUG-036: decode ALL HTML entities (&#39; -> ', &quot; -> ", &#x27;…).
+    # Partial handling leaked "target&#39;s" into the phishing study
+    # stream; entity garbage fragments the tokenizer vocab and quiz text.
+    import html as _html
+    t = _html.unescape(t)
     return re.sub(r"\s+", " ", t)
 
 
@@ -146,12 +150,50 @@ def fetch_internet(urls: list, timeout: int = 25) -> dict:
     return {"transport": "direct_http", "sources": sources, "errors": errors}
 
 
+# BUG-035: navigation/CTA/marketing boilerplate that poisons study streams.
+# The phishing round (2026-12-23) proved the need: quiz items came out as
+# "Secure Your Early Bird Rate Now --> Platform + Pricing" and
+# "Filter by: Filter by: Mac" — real gates correctly failed the brain, but
+# the waste was avoidable. These patterns never look like study prose.
+_BOILERPLATE_RE = re.compile(
+    r"(sign ?up|subscribe|newsletter|cookie|cookies|"
+    r"all rights reserved|privacy policy|terms of (service|use)|"
+    r"filter by|sort by|add to cart|buy now|free trial|early bird|"
+    r"get started|contact us|request a demo|book a (call|demo)|"
+    r"follow us|share this|posted in|leave a (comment|reply)|"
+    r"download (now|the|our|your)|watch now|listen now|"
+    r"\bpodcast\b|webinar|white ?paper|customer story|"
+    r"start your free|no credit card|money[- ]back|"
+    r"\bcopyright\b|\ball rights\b|page not found|breadcrumb|"
+    r"jump to content|skip to (main|content)|back to top)",
+    re.I,
+)
+
+
+def _looks_like_prose(s: str) -> bool:
+    """True when a sentence is studyable prose, not UI/nav/marketing text."""
+    if _BOILERPLATE_RE.search(s):
+        return False
+    if re.search(r"(-->|==>|>>|«|»|\|)", s):
+        return False
+    words = re.findall(r"[a-z0-9]+", s.lower())
+    if len(words) < 8:
+        return False
+    caps = sum(1 for w in words if w.isupper() and len(w) > 1)
+    if caps >= 3:  # nav items are often ALL CAPS ("PLATFORM OVERVIEW")
+        return False
+    return True
+
+
 def extract_sentences(sources: list) -> tuple:
     """Deduped, length-filtered sentences + an honest accounting of what
     was thrown away. Handles hard line-wraps (PDFs, Gutenberg books):
     single newlines are soft wraps inside a sentence, blank lines are
-    paragraph breaks — normalized before splitting."""
-    kept, seen, dup, short = [], set(), 0, 0
+    paragraph breaks — normalized before splitting. BUG-035: nav/CTA/
+    marketing boilerplate is dropped before it can reach a training
+    stream or a quiz."""
+    kept, seen, dup, short, boiler = [], set(), 0, 0, 0
+    boiler_examples = []
     for src in sources:
         raw = src["text"]
         # merge soft line wraps; keep paragraph breaks as boundaries
@@ -169,9 +211,16 @@ def extract_sentences(sources: list) -> tuple:
                 dup += 1
                 continue
             seen.add(key)
+            if not _looks_like_prose(s):
+                boiler += 1
+                if len(boiler_examples) < 8:
+                    boiler_examples.append(s[:80])
+                continue
             kept.append(s)
     return kept, {"kept": len(kept), "dropped_duplicate": dup,
-                  "dropped_short": short}
+                  "dropped_short": short,
+                  "dropped_boilerplate": boiler,
+                  "boilerplate_examples": boiler_examples}
 
 
 # --------------------------------------------------------------------------
@@ -911,19 +960,71 @@ def categorize(topic: str) -> str:
 
 
 def _cross_verify(sents_by_source: list, target_sentence: str,
-                  n_gram: int = 6) -> bool:
+                  n_gram: int = 6, fuzzy: bool = True) -> bool:
     """A fact is CROSS-VERIFIED when its content appears in >=2 distinct
     sources (shared 6-gram overlap = the same statement seen twice).
-    Wrong-single-source training is exactly what this defends against."""
+    Wrong-single-source training is exactly what this defends against.
+
+    BUG-034 (2026-12-23): exact 6-gram substring matching had a recall
+    problem — two sources stating the SAME fact in different wording
+    ("Use TLS 1.3 for all transport." vs "Deploy TLS 1.3 on every
+    connection.") share no 6-gram and scored as uncorroborated, which
+    pinned every brain's cross_verified_rate at 0.0. Tier 2 (fuzzy)
+    fixes recall while staying strict: a source corroborates a fact
+    when >=4 of the fact's stemmed content words appear in it AND that
+    covers >=50% of the fact's content vocabulary. Boilerplate and
+    unrelated text still fail (stopwords never count toward the match)."""
     words = re.findall(r"[a-z0-9]+", target_sentence.lower())
     if len(words) < n_gram:
         return False
-    grams = {tuple(words[i:i + n_gram])
-             for i in range(len(words) - n_gram + 1)}
+
+    def _grams(seq, n):
+        return [tuple(seq[i:i + n]) for i in range(len(seq) - n + 1)]
+
+    grams = _grams(words, n_gram)[:40]
     hits = 0
     for src_sents in sents_by_source:
         blob = " ".join(src_sents).lower()
-        if any(" ".join(g) in blob for g in list(grams)[:40]):
+        if any(" ".join(g) in blob for g in grams):
+            hits += 1
+    if hits >= 2:
+        return True
+    if not fuzzy:
+        return False
+
+    # Tier 2: fuzzy corroboration (sentence-level, order-free).
+    # Content words = non-stopword tokens, lightly stemmed (plural/
+    # singular folded: connections->connection, services->service) so
+    # re-worded facts still meet. A source corroborates the fact when
+    # >=4 of the fact's content words appear there AND that is >=50% of
+    # the fact's content vocabulary. Stopwords never count, so shared
+    # boilerplate ("in order to complete the process ...") cannot fake
+    # a match; and >=2 distinct sources must agree.
+    _STOP = {
+        "the", "a", "an", "of", "to", "in", "on", "for", "and", "or",
+        "is", "are", "be", "that", "this", "it", "with", "as", "at",
+        "by", "from", "should", "can", "may", "must", "will", "not",
+        "do", "does", "when", "if", "you", "your", "we", "they",
+        "always", "every", "all", "one", "two", "first", "use",
+    }
+
+    def _stem(w: str) -> str:
+        if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            return w[:-1]
+        return w
+
+    def _content(tokens):
+        return {_stem(t) for t in tokens if t not in _STOP}
+
+    t_content = _content(words)
+    if not t_content:
+        return False
+    hits = 0
+    for src_sents in sents_by_source:
+        src_content = _content(re.findall(
+            r"[a-z0-9]+", " ".join(src_sents).lower()))
+        matched = t_content & src_content
+        if len(matched) >= 4 and len(matched) / len(t_content) >= 0.5:
             hits += 1
     return hits >= 2
 

@@ -1,0 +1,400 @@
+{"text": "That attachment might install ransomware on the user's device."}
+{"text": "2 Scammers send emails about fake deals and payment problems to take advantage of people's lowered guards."}
+{"text": "Their tactics mirror the organization's communications and culture."}
+{"text": "The user believes they're logging into a legitimate service, but their credentials and session tokens are intercepted as they type."}
+{"text": "Attackers might impersonate a trusted contact, gain initial rapport, and then pivot to email or chat platforms to escalate the attack."}
+{"text": "If you clicked a suspicious link that took you to a fake website, exit the website immediately."}
+{"text": "But even these systems can be misled by highly customized campaigns, benign-looking redirects, or content loaded dynamically after page render."}
+{"text": "Urgency triggers: Language that implies a deadline, a penalty, or a missed opportunity forces fast action."}
+{"text": "The evolution of phishing attacks Phishing attacks have evolved significantly over the years, adapting to technological advancements and becoming more sophisticated."}
+{"text": "AI Security Services Secure AI systems and operationalize AI in the SOC with CrowdStrike Services."}
+{"text": "Despite years of investment in detection tools, many organizations still fail to stop phishing at the point of contact."}
+{"text": "Enterprises must audit and restrict third-party applications with API access to corporate data."}
+{"text": "Attackers exploit the authority and trust associated with these positions to deceive recipients into complying with their requests."}
+{"text": "The effectiveness of the bait depends on two things — believability and context."}
+{"text": "Types of Spear Phishing Attacks Examples of Spear Phishing Attacks How to Protect Yourself from Spear Phishing If You Fall Victim to Spear Phishing Spear Phishing FAQs What Is Brute Force?"}
+{"text": "Attackers will use old credentials as long as they continue to work."}
+{"text": "Harvested data fuels account takeover and access brokerage across targeted environments."}
+{"text": "Security scanners receive benign pages while targeted users see malicious content."}
+{"text": "Some campaigns generate one-time-use or victim-specific links."}
+{"text": "Read the redbook Report IBM X-Force Threat Intelligence Index 2026 Explore the 2026 X-Force Threat Intelligence Index to understand how cyberattacks are evolving."}
+{"text": "Attackers know this and architect phishing infrastructure to stay a step ahead, using just-in-time activation, IP gating, and ephemeral lifespans that expire before a URL can be blacklisted."}
+{"text": "Introduction of spear-phishing and whaling (mid-2000s) Phishing techniques became more sophisticated with new techniques like spear-phishing and whaling."}
+{"text": "Savvy scammers use subjects that the impersonated sender might actually address, such as \"Problem with your order\" or \"Your invoice is attached.\" The body of the email instructs the recipient to take a seemingly reasonable action that results in divulging sensitive information or downloading malware"}
+{"text": "Generally speaking, simply opening a suspicious email is not enough to compromise your accounts or devices."}
+{"text": "Remove any detected threats to ensure your devices are secure."}
+{"text": "Phishers can be lone scammers or sophisticated criminal gangs."}
+{"text": "The target is usually someone with privileged access to sensitive data or special authority that the scammer can exploit, such as a finance manager who can move money from company accounts."}
+{"text": "Employees can report suspicious emails to their organizations’ IT departments, and they can also be good internet citizens by forwarding the emails to the U.S."}
+{"text": "Out-of-Band Verification Protocols : Standardize how users confirm sensitive requests."}
+{"text": "Organizations that build immunity, however, will see phishing as a persistent test of trust, as well as an opportunity to make security a core business function."}
+{"text": "Phishing emails often use spoofed email addresses or names that resemble legitimate entities but have slight variations."}
+{"text": "They simulate real assets—such as login portals, file shares, or admin consoles—to gather threat intelligence, delay intrusion, or trigger alerts."}
+{"text": "Initial access brokers use phishing to compromise endpoints, then monetize those footholds by selling RDP credentials, VPN logins, or SSO access tokens."}
+{"text": "Modern sandboxes monitor API calls, memory manipulation, and evasion techniques to identify advanced malware that bypasses static scanning."}
+{"text": "We've all experienced the vortex, that incessant tug between devices, platforms, and tasks."}
+{"text": "Web filters prevent users from visiting known malicious websites and display alerts whenever users visit suspicious pages."}
+{"text": "Explore incident response services Learn more about IBM X-Force Footnotes 1 How Russian hackers pried into Clinton campaign emails , Associated Press, 4 November 2017."}
+{"text": "If one part of the operation is disrupted, another continues."}
+{"text": "Meanwhile, collaboration now spans more platforms — email, chat, cloud tools, browser apps — each with its own tone, interface, and trust signals."}
+{"text": "The actors care less about whom they hit and more about how many accounts they compromise."}
+{"text": "As a result, bad actors are able to create phishing messages that are more difficult to identify at a glance."}
+{"text": "Attackers sent deceptive messages that appeared to be from legitimate sources like banks or online services."}
+{"text": "Some scammers time their phishing campaigns to align with holidays and other events where people are more susceptible to pressure."}
+{"text": "Security teams must orchestrate detection, containment, and response across domains."}
+{"text": "BEC attacks can be among the costliest cyberattacks, with scammers often stealing millions of dollars at a time."}
+{"text": "Why Attackers Use Lateral Movement How Do Lateral Movement Attacks Work?"}
+{"text": "Tabletop Exercises : Run executive-level incident simulations that expose decision-making bottlenecks, escalation confusion, and legal ambiguities."}
+{"text": "Once attackers harvest credentials — especially through phishing — their goal is to move laterally, escalate privileges, and persist in silence."}
+{"text": "With CrowdStrike Falcon® Complete managed detection and response (MDR), you can stop breaches on endpoints , workloads, and identities with expert management, threat hunting , monitoring and remediation."}
+{"text": "Logos, stylesheets, and icons are often copied directly from real websites, sometimes loaded from the original source to avoid detection."}
+{"text": "GuLoader's use of encrypted shellcode and reflective DLL injection made it particularly difficult to isolate and remediate."}
+{"text": "Disconnect from the internet If you believe malware has been installed on your device, disconnect it from the internet to prevent further unauthorized access or data transmission."}
+{"text": "The message is often indistinguishable from legitimate internal communication."}
+{"text": "XSS Explained Evolution in Attack Complexity Anatomy of a Cross-Site Scripting Attack Integration in the Attack Lifecycle Widespread Exposure in the Wild Cross-Site Scripting Detection and Indicators Prevention and Mitigation Response and Recovery Post XSS Attack Strategic Cross-Site Scripting Risk "}
+{"text": "Smishing and vishing SMS phishing (smishing) and voice phishing (vishing) are phishing attacks conducted via SMS messages and voice calls, respectively."}
+{"text": "The Lead Play in Social Engineering Maneuvers Phishing operates as a subset of social engineering , which encompasses any tactic that manipulates human behavior to bypass security."}
+{"text": "They maintain stealth, move laterally, and create additional backdoors to preserve access long-term."}
+{"text": "Attackers impersonate IT staff, law enforcement, or executives, using scripts to coax victims into sharing credentials, authorizing access, or executing financial transfers."}
+{"text": "Language is phrased to match the tone and cadence of internal communications."}
+{"text": "When vigilance becomes background noise, even the best-trained employee will miss something."}
+{"text": "With AI, scammers can create even more convincing messages in only five minutes."}
+{"text": "If a malicious domain has been spotted, please send a takedown request to the domain service provider."}
+{"text": "Developers create phishing kits with interchangeable branding templates, fake login pages, and backend credential harvesters."}
+{"text": "Learn More Read this blog to learn how you can stop phishing attack with Falcon Next Gen SIEM and SOAR."}
+{"text": "It retains the psychological manipulations central to social engineering but amplifies reach through technology."}
+{"text": "In ransomware campaigns, phishing delivers the payload or initial loader that pivots into lateral movement and domain-wide encryption."}
+{"text": "Phishers can steal passwords, but they have a much harder time stealing a second factor like a fingerprint scan or one-time passcode."}
+{"text": "These attacks are highly tailored for their target victims to exploit trust and manipulate human behavior."}
+{"text": "Encourage a culture of vigilance where everyone is empowered to recognize, report, and avoid falling victim to phishing attempts."}
+{"text": "Culture as a Control Surface Resilient organizations don't just buy security."}
+{"text": "Attackers don't need to breach systems directly or outsmart cybersecurity tools."}
+{"text": "These methods cryptographically bind access to the device and eliminate shared secrets entirely."}
+{"text": "Consent Phishing: Exploiting OAuth Trust Consent phishing manipulates users into authorizing a rogue application rather than giving up their credentials directly."}
+{"text": "Recovery and damage control After taking immediate actions and reporting the attack, focus on recovery and limiting any potential damage: 1."}
+{"text": "To combat phishing, organizations must combine advanced threat detection tools with robust employee education to ensure that users can accurately identify and safely respond to scam attempts."}
+{"text": "Its low barrier to entry and high return on investment make it a preferred tool among adversaries of every sophistication level."}
+{"text": "It is vital to understand phishing and know how to spot these scams to safeguard corporate and personal data in today's digital age."}
+{"text": "It could be a thief using a voice clone, FTC warns , NPR, 22 March 2023."}
+{"text": "The request matched prior workflows and carried the executive's verbal authority."}
+{"text": "To report a phishing attempt, you can forward the suspicious email to your email provider’s abuse department (e.g., abuse@domain.com), notify your IT department if it's work-related, or use online reporting tools such as the Anti-Phishing Working Group (APWG) report phishing service."}
+{"text": "The attacker intercepts, alters, or relays traffic without either party’s awareness."}
+{"text": "These measures prevent automated scanners and web crawlers from retrieving the payload, leaving traditional URL-blocking tools blind."}
+{"text": "Nation-state actors use phishing to achieve strategic objectives — intellectual property theft, intelligence gathering, long-term access to supply chains, or disruption of critical infrastructure."}
+{"text": "Read Now Bart is Senior Product Marketing Manager of Threat Intelligence at CrowdStrike and holds +20 years of experience in threat monitoring, detection and intelligence."}
+{"text": "Figure 5: When leadership treats phishing as an operating condition, the organization becomes adaptive and proactive."}
+{"text": "AI Security Services Frontier AI Readiness and Resilience Service Reduce exploitable risk with ongoing scans, expert prioritization, and guided remediation."}
+{"text": "Spoofed messages may pass validation if the recipient’s domain lacks proper DMARC enforcement."}
+{"text": "As these technologies continue to develop, it will be crucial for organizations to stay ahead by implementing advanced security measures and continuously educating their employees about these evolving threats."}
+{"text": "Notify internet service providers (ISPs) Inform your ISP about the phishing attack."}
+{"text": "OAuth consent phishing grants persistent API access to calendars, email, and files — often without triggering MFA."}
+{"text": "Platform Services Fully operationalize the Falcon platform and accelerate the time to ROI."}
+{"text": "Spam is a broader term for any low-quality, unwanted message, whereas phishing is a malicious social engineering scam that uses fake messages to trick people."}
+{"text": "Attackers create fake login screens or malicious pop-up messages within legitimate applications to trick users into entering their login credentials or personal information."}
+{"text": "Frontier AI Readiness & Resilience Reduce frontier AI-driven risk as the time between patch and exploit continues to collapse."}
+{"text": "Report any suspicious activity to the respective institutions right away."}
+{"text": "NLP engines detect subtle phishing signals, such as urgency phrases or deviation from a known sender's typical patterns."}
+{"text": "Cross-Domain Attack Protection Detect and stop advanced threats with unified protection across security domains."}
+{"text": "Cloaking often pairs with device fingerprinting, where attackers gather information like browser type, screen resolution, and geolocation to serve phishing pages only to intended targets."}
+{"text": "The most common warning sign of a successful phishing scam is account activity—email accounts, social media accounts, bank accounts and others—that you do not recognize."}
+{"text": "Email account compromise (EAC) : The scammer compromises a lower-level employee's email account, such as the account of a manager in finance, sales or research and development."}
+{"text": "For example, in 2019, attackers used AI to clone the voice of an energy company CEO and scam a bank manager out of USD 243,000."}
+{"text": "Track potential data or personally identifiable information (PII) leakage If accounts have been compromised, use a digital risk protection solution to search the dark web, criminal forums, or underground communities for leaked credentials or private data."}
+{"text": "These messages often lead to malware-infected websites or fake login pages designed to steal users' credentials."}
+{"text": "Real-World Example of an APT Attack Advanced Persistent Threat FAQs What is an Exploit Kit?"}
+{"text": "Just opening an email attachment can be enough to trigger malicious scripts that drop malware or steal personal data."}
+{"text": "Beyond the Inbox Phishing no longer lives solely in the email inbox."}
+{"text": "They must support dynamic analysis, detonation environments, and AI-trained models that detect polymorphic payloads."}
+{"text": "The bait might refer to a recent meeting, ongoing litigation, or a shared platform like Microsoft 365 or Workday."}
+{"text": "Organizations must adopt redundant approval mechanisms for high-risk actions."}
+{"text": "Because phishing scales — not only automating deception but also adapting to new communications mediums — it accounts for most socially engineered attacks."}
+{"text": "Typical signs include: Urgent language that creates a sense of immediate action required Spelling and grammatical errors, which are often indicative of a hastily composed message Generic greetings like \"Dear User\" instead of personalized salutations Threats of consequences if action is not taken imm"}
+{"text": "Report the attack to the Federal Trade Commission (FTC) Visit the FTC’s website to file a report."}
+{"text": "AitB attacks hijack authenticated web sessions by manipulating the browser environment directly—often through injected scripts or malicious extensions."}
+{"text": "Data Pipeline Management Accelerate your agentic SOC transformation with clean, high-quality, real-time data."}
+{"text": "Identity-first security assumes that credentials will be stolen."}
+{"text": "Related Case Study: Barrett Steel assures business continuity during pandemic and strengthens long-term competitive position DNS Filtering and Domain Intelligence Phishing campaigns often rely on new, obscure, or impersonating domains."}
+{"text": "Endpoint Detection and Response (EDR) When phishing leads to malware installation or session hijacking, the endpoint becomes the battleground."}
+{"text": "Segregation of Duties : High-risk actions such as payment approvals, data exports, or system changes should require multiparty approval."}
+{"text": "Impossible Travel and Behavioral Anomaly Detection : Identity protection platforms (e.g., Azure AD Identity Protection, Okta ThreatInsight) detect sign-in patterns that deviate from user norms — flagging or blocking access in near real time."}
+{"text": "Familiarity exploitation: Most phishing emails feel routine rather than foreign."}
+{"text": "How to Spot a Smishing Attempt How to Avoid Being Smished Smishing FAQs What is Social Engineering?"}
+{"text": "That's what makes it a first-order cybersecurity problem — one that requires unified defenses across people, process, and technology."}
+{"text": "Phishing emails may be crafted after days of internal reconnaissance."}
+{"text": "These domains rarely live long enough to get blacklisted, and when they are blacklisted, the kit simply rotates to the next preloaded address."}
+{"text": "Breach as Business A more sophisticated tier of threat actor uses phishing as an initial access mechanism in coordinated, financially driven attacks."}
+{"text": "For example, if you receive an email requesting sensitive information, such as a password reset or financial details, contact the organization directly using contact information from a trusted source like their official website."}
+{"text": "For example, the US Federal Trade Commission (FTC) warned last year of a scam where criminals replace QR codes on public parking meters with their own codes that steal payment data."}
+{"text": "In phishing, the lures are fraudulent messages that appear credible and evoke strong emotions like fear, greed and curiosity."}
+{"text": "Properly deployed, they can neutralize basic spoofing attacks and make domain impersonation significantly more difficult."}
+{"text": "Threat Overview: Honeypot Honeypot Exploitation and Manipulation Techniques Positioning Honeypots in the Adversary Kill Chain Honeypots in Practice: Breaches, Deception, and Blowback Detecting Honeypot Manipulation and Adversary Tactics Safeguards Against Honeypot Abuse and Exposure Responding to Ho"}
+{"text": "Sophisticated operations use infrastructure randomization — rotating domains, link shorteners, and content delivery networks to avoid static detection."}
+{"text": "Attackers used multi-platform attacks to reach a wider audience and increase their success rates."}
+{"text": "Hacktivism Explained Origins and Definitions Forms and Methods Related Practices Who Do Hacktivists Target?"}
+{"text": "Phishing often bypasses filters through credential theft hosted on legitimate cloud services or by using social engineering with no malware at all."}
+{"text": "They structure their messages for skimming, not deep reading."}
+{"text": "For instance, an attacker might send an email to an employee pretending to be their manager, requesting sensitive financial information to complete a supposed urgent transaction."}
+{"text": "The objective may involve wire fraud, document exfiltration, or strategic access to sensitive systems."}
+{"text": "Phishing Adversaries and Motives Phishing isn't the work of a lone opportunist with a fake email and a lucky click."}
+{"text": "It commodifies phishing in the same way software-as-a-service leveraged scalability, ease of use, and automation to revolutionize legitimate tech."}
+{"text": "Attackers invest in pretext development, infrastructure hygiene, and evasion."}
+{"text": "A clicked email followed by a login from a new device is a red flag."}
+{"text": "Adopting robust security measures is essential in protecting yourself and your organization from these increasingly sophisticated attacks."}
+{"text": "Types of Phishing Phishing permeates every digital touchpoint, from mobile phones to SaaS platforms."}
+{"text": "Use multi-factor authentication (MFA) : MFA adds an extra layer of security by requiring a second form of verification, such as a code sent to a mobile device, to access sensitive accounts."}
+{"text": "Staying informed can help you recognize and avoid potential threats."}
+{"text": "They exploit the fragmentation of digital trust — where a link in Slack, Teams, or LinkedIn feels safer than one in an email."}
+{"text": "Human error becomes systemic compromise in a successful phishing attack."}
+{"text": "Brute Force Attacks : Systematically trying all possible combinations of usernames and passwords until the correct one is found."}
+{"text": "The hacker sends a message directing the victim to pay an invoice, open an attachment, click a link or take some other action."}
+{"text": "close The Evolution of Phishing Phishing has developed from broad, static campaigns into dynamic, evasive operations engineered to bypass traditional defenses and maximize success rates."}
+{"text": "For example, an email might impersonate a well-known bank, asking the recipient to update their account information by clicking on a link that leads to a fake login page designed to steal their credentials."}
+{"text": "It's that phishing operates in real time, adapts to its target, and weaponizes legitimate infrastructure."}
+{"text": "Cloaking allows attackers to deliver different content based on who's visiting the page."}
+{"text": "4 Other phishing techniques Smishing SMS phishing, or smishing , uses fake text messages to trick targets."}
+{"text": "Vishing uses phone calls to deceive victims into revealing sensitive information like passwords or credit card numbers."}
+{"text": "Phishing Simulations with Consequence : Effective simulations reflect real attacker techniques."}
+{"text": "The goal is to keep the target engaged long enough to lower suspicion and follow instructions."}
+{"text": "Phishing Playbooks in the IR Plan : Define structured responses for different phishing types — credential harvesting, malware delivery, consent phishing, business email compromise."}
+{"text": "SSL-encrypted phishing domains use valid TLS certificates to impersonate legitimate websites while delivering malicious payloads or harvesting credentials."}
+{"text": "Resilience begins when leadership treats phishing as an operational risk with financial, legal, and reputational implications."}
+{"text": "Attackers often register domains with Let's Encrypt or compromised certificate authorities to evade content filtering and build trust visually."}
+{"text": "Avoid shortened URLs : Avoid clicking on shortened URLs (e.g., bit.ly, t.co) that may redirect you to malicious websites."}
+{"text": "Get expert insights, a detailed report, and a roadmap to strengthen resilience across your organization."}
+{"text": "Defensive measures must employ a layered strategy that assumes compromise, detects early signals, limits blast radius, and closes the loop with automated response."}
+{"text": "5 The rise of vishing is partly due to the availability of voice over IP (VoIP) technology, which scammers can use to make millions of automated vishing calls per day."}
+{"text": "AI Detection & Response Secure AI adoption and development, from agents to models to prompts, across endpoints, cloud, and SaaS."}
+{"text": "Decoy credentials integrate with SIEM and identity platforms to provide early visibility into unauthorized access attempts."}
+{"text": "The sense of urgency created in these communications compels recipients to act quickly without verifying the authenticity of the request, playing directly into the hands of the attackers."}
+{"text": "Real-Time Phishing and Adversary-in-the-Browser Some of the most dangerous phishing tactics happen live."}
+{"text": "Understanding the mechanisms reframes phishing from a training problem to a behavioral and environmental challenge."}
+{"text": "Use an endpoint protection solution : Anti-malware tools scan devices to prevent, detect, and remove malware that enters the system through phishing attacks."}
+{"text": "They choose domains that visually mimic legitimate ones, often using Unicode characters or deliberate misspellings."}
+{"text": "Phishing vs Social Engineering What is BEC (Business Email Compromise)?"}
+{"text": "And once inside, they blend into routine workflows, likely using multiple layers of obfuscation to remain under the radar."}
+{"text": "You must pay it immediately, or we will shut off your service.\" \"We have an exciting investment opportunity for you."}
+{"text": "Whaling is a targeted form of spear phishing directed at high-level executives, legal counsel, or board members."}
+{"text": "Over the longer term, monitor your credit report for any signs of identity theft, such as new lines of credit you don’t recognize."}
+{"text": "Agentic SOAR Orchestrate agents, workflows and automation across your security ecosystem."}
+{"text": "An attacker can spin up a fake login page inside a shared document or embed a link behind a cloud-hosted PDF."}
+{"text": "Actions on the Objective: Cyber Attack Lifecycle FAQs What Is a Rootkit?"}
+{"text": "These tools use machine learning algorithms to identify patterns and anomalies that indicate phishing, providing faster and more accurate detection than traditional methods."}
+{"text": "Some common examples of phishing attacks include: Bulk email phishing In bulk email phishing, scammers indiscriminately send spam emails to as many people as possible, hoping that a fraction of the targets fall for the attack."}
+{"text": "Generative AI can also help scammers scale their operations."}
+{"text": "Vishing Voice phishing, or vishing, is phishing by phone call."}
+{"text": "Products Solutions Services Industries Partners Resources us Accounts & Support Demos and Trials Search All Tech Docs Close search modal Cyberpedia Threats Cyber Attack What Is Phishing?"}
+{"text": "They can monitor your accounts for suspicious activity and help protect your funds."}
+{"text": "QR Code Phishing (Quishing) Strikes at Conferences Timeframe : November 2023 onward At major industry events, attackers distributed printed materials embedded with malicious QR codes."}
+{"text": "A phishing site can display a trusted padlock while spoofing login pages for Microsoft, Google, Salesforce, or internal portals."}
+{"text": "Weaponizing the Communications Stack The chosen delivery channel reflects both the target's habits and the attacker's evasion strategy."}
+{"text": "Automated AI Security Testing Test every AI model, application, and agent for security weaknesses before deployment."}
+{"text": "Other signs Scammers might send files and attachments the target did not request for and does not expect."}
+{"text": "Even if the link is forwarded to a SOC analyst, the payload has already expired or self-destructed."}
+{"text": "In this state, we rely on heuristics — fast, intuitive judgments that prioritize efficiency over scrutiny."}
+{"text": "In the office, a strange request from the CFO might prompt a hallway confirmation or a quick Slack message to verify."}
+{"text": "Credential-Based Attack Overview How Credential-Based Attacks Work Variations on Credential-Based Attacks Preventing Credential-Based Attacks Credential-Based Attack FAQs What Is a Denial of Service (DoS) Attack?"}
+{"text": "These signs include: Strong emotions and pressure tactics Phishing scams try to make victims feel a sense of urgency so that they act quickly without thinking."}
+{"text": "tax filing deadline approached, Microsoft tracked a wave of phishing campaigns using subject lines like “IRS Audit” and “Verify Tax Information.” Messages often embedded QR codes or short links leading to malware such as Latrodectus and GuLoader, loaders engineered to bypass email security and deplo"}
+{"text": "It may redirect through multiple legitimate domains, exploiting open redirects or content delivery platforms to avoid reputation filtering."}
+{"text": "Email Phishing: The Ubiquitous Entry Point Email remains the primary delivery method for phishing campaigns."}
+{"text": "It's particularly valuable for high-risk roles, unmanaged endpoints, and BYOD scenarios."}
+{"text": "Why phishing is a major cyberthreat Phishing is popular among cybercriminals and highly effective."}
+{"text": "Most email phishing bypasses technical controls not by sophistication, but by simplicity."}
+{"text": "Track outcomes by business unit and job function to target education where it's most needed."}
+{"text": "These attacks typically occur through deceptive emails, text messages, phone calls, and other forms of communication that appear to come from trusted sources."}
+{"text": "A user might click “download” and see a fake “scanning this file” screen."}
+{"text": "Real-Time DNS Threat Intelligence : Platforms like Cisco Umbrella or Cloudflare Gateway inspect domain queries and block access to domains known for phishing, malware, or C2 h infrastructure."}
+{"text": "Figure 1: From human error to systemic compromise — where psychology and technology become cybercrime The Anatomy of a Phishing Attack Phishing attacks unfold with the precision of a well-engineered campaign — planned, staged, and executed to manipulate human behavior and extract value."}
+{"text": "Phishing Explained The Evolution of Phishing The Anatomy of a Phishing Attack Why Phishing Is Difficult to Detect Types of Phishing Phishing Adversaries and Motives The Psychology of Exploitation Lessons from Phishing Incidents Building a Modern Security Stack Against Phishing Building Organizationa"}
+{"text": "Defender Environment Protection Extend the power of agentic security across your defender stack."}
+{"text": "They map the organization, identify likely entry points, and choose targets based on value, access, or vulnerability."}
+{"text": "Enterprise cybersecurity solutions, such as security orchestration, automation and response (SOAR) and security information and event management (SIEM) platforms, use AI and automation to detect and respond to anomalous activity."}
+{"text": "Therefore, many phishing attempts contain grammatical errors and inconsistencies."}
+{"text": "Scammers often pose as users who need the target's help logging in to their account or winning a contest."}
+{"text": "The victim recognizes the message format, sender, and timing, which dramatically lowers suspicion."}
+{"text": "Some operations execute in real time, intercepting credentials and relaying them to login portals before multi-factor authentication can intervene."}
+{"text": "System Interaction Alerts : Notify users when sensitive actions occur on their accounts — OAuth consents, password changes, login attempts from new locations, etc.."}
+{"text": "Some smishers pose as the US Postal Service or another shipping company."}
+{"text": "Organizations must align detection thresholds, communications reviews, and user education to calendar-based risk cycles."}
+{"text": "Credential sets are aggregated for resale or used for lateral compromise."}
+{"text": "Whaling: Going After Executives Whaling is spear phishing directed at the highest levels of the organization — CFOs, CEOs, general counsel, or board members."}
+{"text": "The phishing may be indistinguishable from internal communication."}
+{"text": "For example, an attacker could create a deepfake video of a CEO instructing an employee to transfer funds to a fraudulent account, making the request seem authentic."}
+{"text": "Tools rotate IP addresses and mimic legitimate user behavior to avoid detection."}
+{"text": "Check for domain abuse : Criminals often abuse existing brand and domain names (e.g., amaz0n.com)."}
+{"text": "Listen to: 'What is phishing?' Follow Techsplainers: Spotify and Apple Podcasts Find more episodes Frequently asked questions about phishing What should I do if I clicked on a phishing link?"}
+{"text": "Never reply to spam : Responding to phishing emails lets cybercriminals know that your address is active."}
+{"text": "Verification techniques Verifying the authenticity of messages and senders is essential to avoid falling victim to phishing attempts."}
+{"text": "Phishing targets range from everyday people to major corporations and government agencies."}
+{"text": "If you shared financial information or sensitive personal information, such as a social security number, contact your bank and consider freezing your credit."}
+{"text": "Phishing exploits that speed through psychological levers: Authority bias: Messages that appear to come from a superior or institution are more likely to be trusted without verification."}
+{"text": "Cybercriminals go to great lengths to make phishing emails appear genuine."}
+{"text": "On the attacker’s side, AI is used to craft more convincing phishing emails by analyzing and mimicking the language patterns of native speakers."}
+{"text": "To resolve the issue, the target must call a phone number provided in the email, which connects them directly to the scammer."}
+{"text": "In the context of cyberattacks, threat actors deploy scripts, bots, or stealer malware to exfiltrate sensitive data from endpoints, browsers, cloud storage, or SaaS platforms."}
+{"text": "Modern defenses must go far beyond basic spam filters or signature-based scanning."}
+{"text": "For spear phishing , they zero in on individuals, maybe a finance director involved in M&A or a project lead with elevated GitHub access."}
+{"text": "Phishing-as-a-Service At the entry level, phishing has become a commoditized service."}
+{"text": "Defense Integration and Correlation No single tool solves phishing."}
+{"text": "Techniques like sandbox evasion ensure malicious content remains dormant until it reaches a live target."}
+{"text": "Threat actors now employ just-in-time delivery — sites go live for a few hours or only activate for a small pool of victims, and then disappear."}
+{"text": "It’s a systemic challenge that exploits the assumptions and delays built into most security stacks today."}
+{"text": "The Psychology of Exploitation Phishing works — not because users are ignorant, but because adversaries understand how humans process information under pressure."}
+{"text": "Reward Reporting : Recognize users who report suspected phishing, even when they've already clicked."}
+{"text": "Adversary-in-the-browser (AitB) attacks extend this further."}
+{"text": "A credential-based attack uses stolen or compromised login credentials (usernames and passwords) to gain unauthorized access to systems, networks, or accounts."}
+{"text": "When every vendor invoice follows the same authenticated process, and every executive request uses the same language and format, deviations are easier to spot."}
+{"text": "The target isn't tricked by something odd, but by something expected."}
+{"text": "The victim types in a legitimate URL, but lands on a counterfeit site."}
+{"text": "Attackers evolve their methods, bypassing technical controls and exploiting human trust."}
+{"text": "Deepfakes use AI to create highly realistic fake audio and video content."}
+{"text": "You must update it immediately to avoid losing access.\" \"We have detected illegal activity."}
+{"text": "Engineering the Hook Phishing bait is an engineered psychological artifact designed to provoke trust, urgency, or fear."}
+{"text": "The delivery mechanism can be email, SMS, voice call, direct message, or even a QR code."}
+{"text": "The following incidents reflect current adversarial tactics and expose gaps that remain in many organizational defenses."}
+{"text": "The goal might be credential harvesting, malware delivery, or initiating wire transfers."}
+{"text": "Phishing attacks use social engineering techniques — like canvassing your social media feeds — to gather personal details and craft convincing messages."}
+{"text": "Phishing prevention and mitigation Security awareness training and organizational policies Because phishing scams target people, employees are often an organization's first and last line of defense against these attacks."}
+{"text": "Unlike other cyberattacks that directly target networks and resources, social engineering attacks use human error, fake stories and pressure tactics to manipulate victims into unintentionally harming themselves or their organizations."}
+{"text": "Fake URLs and email addresses Scammers often use URLs and email addresses that appear legitimate at first glance."}
+{"text": "3 How this scammer used phishing emails to steal over USD 100 million from Google and Facebook , CNBC, 27 March 2019."}
+{"text": "Campaigns are tailored to individual victims, often informed by a data breach , open-source intelligence, or AI-generated personalization."}
+{"text": "Some recent developments include: AI phishing AI phishing uses generative artificial intelligence (AI) tools to create phishing messages."}
+{"text": "Smishing and Vishing: Mobile-First Manipulation Attackers now exploit the device closest to the user: the phone."}
+{"text": "Professional Services Incident Response 24/7 elite incident response to contain threats, restore order and mitigate breach impact."}
+{"text": "EDR is the final layer of defense when deception leads to execution."}
+{"text": "Some scammers reference hot-button issues to get victims riled up."}
+{"text": "API Threat Detection : Tools like web application firewalls and web application and API protection monitor API interactions to detect impersonation, session hijacking, and anomalous access to SaaS resources."}
+{"text": "Messages often spoof banks, delivery services, or government agencies."}
+{"text": "SharePoint, OneDrive, Dropbox, Google Drive, Box, and even Adobe Creative Cloud have all been used to deliver phishing payloads."}
+{"text": "By impersonating well-known brands, scammers increase the chances that their targets are customers of those brands."}
+{"text": "In one case, attackers used an audio deepfake of a CFO to instruct a financial controller to initiate a seven-figure wire transfer."}
+{"text": "XIoT Security Complete visibility and protection for mission-critical XIoT assets."}
+{"text": "Public profiles reveal org charts, project names, vendors, and internal lingo — ideal fuel for crafting convincing lures."}
+{"text": "Protecting from phishing attacks with CrowdStrike Protecting from a phishing attack starts with following the prevention tips listed above."}
+{"text": "Instead of relying on detection, it removes risk by executing web content in a remote container and streaming only safe visual output to the user's browser."}
+{"text": "The best protection against phishing attacks is understanding and identifying the common giveaways of a phishing email that may or may not look suspicious."}
+{"text": "Use an up-to-date browser and software: Regardless of system or browser, make sure to always use the latest version."}
+{"text": "Alert Fatigue and the Dulling of Awareness The more users are told to be vigilant, the more they normalize the presence of risk and deprioritize it."}
+{"text": "Phishing sites use this data to serve targeted payloads or block security scanners."}
+{"text": "Instead, they landed on cloned Microsoft login pages that harvested credentials and redirected victims to legitimate sites to avoid suspicion."}
+{"text": "Trust Signals Are No Longer Reliable The lock icon in the browser no longer means safety."}
+{"text": "This can include giving employees easy ways to report phishing attempts to the IT or security team."}
+{"text": "The \"m\" in \"Microsoft\" is actually an \"r\" and an \"n.\" Another common tactic is using a URL like \"bankingapp.scamsite.com.\" A user might think this links to bankingapp.com, but it actually points to a subdomain of scamsite.com."}
+{"text": "Risks, Examples, and Prevention Zero-Day Attacks Explained Zero-Day Vulnerability vs."}
+{"text": "At its core, phishing relies on psychological exploitation — urgency, fear, trust, curiosity — to provoke a response."}
+{"text": "The message contains a link to click or an attachment to download, but the address or filename seems unusual."}
+{"text": "Pretexting Explained Evolution of the Attack Technique How Pretexting Works Integration in the Attack Lifecycle Real-World Examples Pretexting Detection Tactics in Live Environments Prevention and Mitigation Pretexting FAQs What Is Cryptojacking?"}
+{"text": "Featured Articles Types of Cyberattacks Brute Force Attacks Spear Phishing vs."}
+{"text": "Antivirus and antimalware software can detect and neutralize malicious files or code carried by phishing emails."}
+{"text": "They might address customers by name, reference specific order numbers or explain precisely what the problem is."}
+{"text": "API security is key, given that attackers use stolen credentials to interact directly with APIs and cloud consoles — bypassing devices entirely."}
+{"text": "Evasion by Design Phishing campaigns no longer rely on static payloads or crude impersonation."}
+{"text": "These attacks bypass not only MFA, but also many of the behavioral cues users rely on to detect fraud."}
+{"text": "For example, a spear phisher might pose as the target's boss and send an email that reads: \"I know you're leaving tonight for vacation, but can you please pay this invoice before the close of business today?\" A spear phishing attack aimed at a C-level executive, wealthy individual or other high-valu"}
+{"text": "Tens of thousands of accounts were accessed using previously leaked credentials, leading to fraudulent withdrawals and sensitive data exposure."}
+{"text": "Emerging threats and innovations in phishing tactics As technology evolves, so do phishing tactics."}
+{"text": "Once the victim consents, the attacker gains persistent access — without needing the password."}
+{"text": "Phishing Explained Phishing is a business model, a cornerstone of the global cybercrime economy."}
+{"text": "The access may be used for data theft, account takeover, or resale."}
+{"text": "DNS filtering complements browser isolation by preventing the request in the first place."}
+{"text": "Attackers scrape LinkedIn, breach data, public filings, and internal documents to craft messages that feel native to the organization."}
+{"text": "Phishing wins because it mirrors those priorities better than security controls often do."}
+{"text": "Inform your organization If the phishing attack occurred at work, notify your IT department or security team immediately."}
+{"text": "Legitimate organizations typically do not ask for sensitive information via email or phone without prior arrangement."}
+{"text": "They can place fraud alerts on your credit file to prevent identity theft."}
+{"text": "Incident Response Many organizations treat phishing detection as a closed-loop event — the malicious email was blocked, the user reported it, or the message was deleted."}
+{"text": "Falcon Pro Comprehensive cybersecurity — deploy rapidly with simplified policy enforcement & comprehensive cybersecurity solutions."}
+{"text": "These attacks bypass MFA and leave minimal forensic traces, making them difficult to detect post-compromise."}
+{"text": "Exposure Management Unified exposure management with complete attack surface visibility and AI-powered vulnerability management."}
+{"text": "Granular policies allow high-risk categories (e.g., unknown domains, personal email, shortened links) to trigger isolation automatically, while known business traffic flows unimpeded."}
+{"text": "Intelligence Gathering and Target Selection Every phishing campaign begins with a decision — who to target and why."}
+{"text": "Social media phishing Social media phishing attacks target users on social networking platforms by sending direct messages or posts containing malicious links."}
+{"text": "Test drive Request demo Request executive briefing Attend event Account Log-in Platforms AI Security Network Security SASE Security Operations Cloud Security Identity Security Observabilty Services Unit 42 security services Frontier AI Incident Response Secure Browsers Prisma Browser Enterprise Pris"}
+{"text": "Social media and professional networking sites—where people publicly congratulate coworkers, endorse vendors and tend to overshare—are rich sources of information for spear phishing research."}
+{"text": "Phishing Explained Phishing Explained The Evolution of Phishing The Anatomy of a Phishing Attack Why Phishing Is Difficult to Detect Types of Phishing Phishing Adversaries and Motives The Psychology of Exploitation Lessons from Phishing Incidents Building a Modern Security Stack Against Phishing Bui"}
+{"text": "(Think: A fraudulent email “ad” campaign that sends people to a fake website masquerading as a trusted retailer.) However, not all spam is a phishing attack, nor do all phishing campaigns use spam."}
+{"text": "Phishing attacks are carefully crafted to mimic the tone and style of legitimate communications, making them difficult to distinguish from genuine messages."}
+{"text": "It's harder to detect the DNS attack because the user doesn't make a conscious decision to follow a suspicious link."}
+{"text": "Phishing resilience is built at the intersection of human intuition, process integrity, and leadership accountability."}
+{"text": "As technology evolves, so do phishing tactics, making these attacks increasingly sophisticated and difficult to detect."}
+{"text": "They often spoof multi-factor workflows or use real-time man-in-the-middle proxies to capture session tokens, not just credentials."}
+{"text": "A user with no technical skill can rent access to a hosted phishing panel for a monthly fee, often paying in cryptocurrency to maintain anonymity."}
+{"text": "These attacks can be especially costly to victims who use the same passwords across multiple accounts, an all-too-common practice."}
+{"text": "Behind the scenes, operators distribute their infrastructure across bulletproof hosting providers, fast-flux DNS, and ephemeral domains registered with stolen identities."}
+{"text": "Services Retainer On-demand access to CrowdStrike expertise, from rapid response to long term resilience."}
+{"text": "Seraphic Enterprise Browser Secure the modern workforce — protecting users, data and AI in the browser."}
+{"text": "If a phishing page includes malicious scripts, credential fields, or malware payloads, they're contained and can't reach the user's machine or network."}
+{"text": "Agent Security Secure AI agents across the agentic lifecycle, from development to adoption to runtime."}
+{"text": "The cloned message appears nearly identical to the original, reinforcing the illusion of safety."}
+{"text": "For example, a phishing attempt might use a domain like “www.amaz0n.com,” replacing the letter \"o\" with a zero Check for HTTPS : Ensure the site is secure by checking for \"https://\" in the URL."}
+{"text": "1 Because phishing scams manipulate human beings, standard network monitoring tools and techniques cannot always catch these attacks in progress."}
+{"text": "Credential and Session Revocation Workflows : When phishing involves credentials or tokens, automated playbooks should revoke sessions, reset passwords, and notify impacted users immediately."}
+{"text": "For example, employees can type a URL directly into their browser instead of clicking a link or call a colleague's office line instead of replying to a text from an unknown number."}
+{"text": "Author Matthew Kosinski Staff Editor IBM Think Link copied Report Cost of a Data Breach report 2026 The global average cost of a data breach reached USD 4.99M while AI-driven attacks increased 56%."}
+{"text": "How To Spot a Phishing Email How to prevent a phishing attack To protect yourself and your organization from phishing attacks, you must take proactive measures and stay vigilant."}
+{"text": "They might impose time limits and threaten unrealistic consequences, such as jail time."}
+{"text": "Adversaries range from low-skill actors running canned campaigns to state-aligned operators executing precision attacks that reshape geopolitical landscapes."}
+{"text": "MitM is often used to capture credentials, inject payloads, or manipulate application behavior in real time."}
+{"text": "Data is filtered, tagged, and exfiltrated — sometimes slowly over encrypted channels, other times in large batches during a single session."}
+{"text": "Sandboxing isolates code execution in a controlled, virtual environment to observe behavior without risking production systems."}
+{"text": "Read the guide Related solutions Incident response services Improve your organization’s incident response program, minimize the impact of a breach and experience rapid response to cybersecurity incidents."}
+{"text": "They might even copy a genuine email from the impersonated sender and modify it for malicious ends."}
+{"text": "Keylogging : Malware that records keystrokes to capture credentials as they are typed."}
+{"text": "HTTPS Phishing: The Illusion of Security Many phishing sites now use HTTPS and display the lock icon, which once signified a trusted indicator of legitimacy."}
+{"text": "Cybersecurity Welcome Caret right Introduction Overview Caret right Cyberattacks Overview Caret right Phishing and social engineering Overview Phishing Spear phishing Spear phishing versus standard phishing Smishing Business email compromise (BEC) Whale phishing (whaling) Pretexting Caret right Malw"}
+{"text": "The sender asks for your social security or tax identification number immediately."}
+{"text": "2023 Threat Hunting Report In the 2023 Threat Hunting Report , CrowdStrike’s Counter Adversary Operations team exposes the latest adversary tradecraft and provides knowledge and insights to help stop breaches."}
+{"text": "Some phishing sites display real-time error validation, multistep authentication prompts, or CAPTCHA challenges to appear legitimate."}
+{"text": "Successful whaling compromises not just systems, but strategic integrity."}
+{"text": "We've all encountered some of the classic phishing tactics: an urgent security alert from IT, a revised vacation policy from HR, or a request to share a document."}
+{"text": "The message looks unprofessional, but it is presented as communication from an executive or other influential person."}
+{"text": "At the upper echelons, it becomes surgical — executed by well-resourced operators who perform reconnaissance, craft bespoke lures, and target individuals based on access or influence."}
+{"text": "The attacker crafts the communication to match the executive's style and priorities."}
+{"text": "Spam filters and email security software use data on existing phishing scams and machine learning algorithms to identify phishing emails and other spam messages."}
+{"text": "In espionage scenarios, data is continuously siphoned — intellectual property, strategic plans, M&A details, or supply chain blueprints."}
+{"text": "Attackers gather information about their targets from various sources, such as social media profiles or company websites, to craft convincing messages."}
+{"text": "With AI, fraudsters can communicate more clearly, scale their attacks, and send messages in any language."}
+{"text": "Typo and Homograph Detection : Many phishing domains rely on visual deception — e.g., rnicrosoft.com vs."}
+{"text": "On the defensive side, cybersecurity professionals are leveraging AI to combat phishing."}
+{"text": "Use strong, unique passwords and consider using a password manager to keep track of them."}
+{"text": "Tokenization replaces sensitive data, such as credentials or session identifiers, with single-use or time-bound tokens."}
+{"text": "For example, organizations can forbid people from initiating monetary transfers over email."}
+{"text": "Read the report Ebook Maximizing IBM FlashSystem performance Gain expert techniques, best practices and real‑world guidance to fine‑tune IBM FlashSystem for peak speed, efficiency and data protection."}
+{"text": "3 Some BEC scammers are shifting away from these high-profile tactics in favor of launching small attacks against more targets."}
+{"text": "Cloud Security The most complete CNAPP with unified agent and agentless protection, from code to cloud."}
+{"text": "Tokenization prevents reanalysis and impedes detection by isolating payload access to intended targets only."}
+{"text": "Report the attack to an anti-phishing organization Use platforms like the Anti-Phishing Working Group (APWG) to report phishing attempts."}
+{"text": "How a Command and Control Attack Works Types of Command and Control Techniques Devices Targeted by C&C What Hackers Can Accomplish Through Command and Control Command and Control FAQs What Is an Advanced Persistent Threat?"}
+{"text": "Two of the most common include: CEO fraud : The scammer impersonates a C-level executive, often by hijacking the executive's email account."}
+{"text": "Threat Overview How Distributed Denial-of-Service Attacks Work DDoS in Multistage Attack Campaigns Real-World DDoS Incidents and Organizational Impact DDoS Attack Detection Indicators DDoS Prevention and Mitigation DDoS Response and Recovery Distributed Denial of Service FAQs Process Injection Expla"}
+{"text": "They disguise requests for information as notices to update payment or account information or reset a password."}
+{"text": "Building a Modern Security Stack Against Phishing Phishing breaks silos."}
+{"text": "Behavioral Detection Models : Between signature-based antivirus and EDRs , EDRs use machine learning and heuristics to detect tactics, techniques, and procedures (TTPs) used by phishing payloads and post-compromise actors."}
+{"text": "They’re meant to cause harm by spreading malware, stealing identities and hijacking accounts."}
+{"text": "The attack bypasses authentication by impersonating the user at the application layer."}
+{"text": "For example, a scammer might send an email purporting to come from the IRS."}
+{"text": "Every layer of delivery is built to bypass traditional controls: SPF/DKIM spoofing, SSL-encrypted phishing domains, benign-looking redirect chains, or custom-built payloads that trigger only under live-user conditions."}
+{"text": "Common Types of MitM Attack Vectors The Evolving Threat: AI-Driven MitM Attacks Detecting a Man-in-the-Middle Attack Best Practices for MITM Prevention and Mitigation Man-in-the-Middle Attack FAQs What Are SMB Null Sessions?"}
+{"text": "Vishing calls typically scare recipients with warnings of credit card processing problems, overdue payments or trouble with the law."}
+{"text": "Consider enrolling in an identity theft protection service for ongoing monitoring."}
+{"text": "Learn More Read this post to learn about the difference between a phishing attack and spoofing attack to stay informed on different ways adversaries can get to you."}
+{"text": "Many operations use affiliate models, where operators recruit phishing “affiliates” to run campaigns and share profits."}
+{"text": "A typical lure might reference an overdue invoice, a failed delivery, or an account alert — engineered to prompt a click before scrutiny sets in."}
+{"text": "Explore threat detection solutions IBM QRadar SOAR Solutions Optimize decision-making processes, improve SOC efficiency and accelerate incident response with an intelligent automation and orchestration solution."}
+{"text": "The effectiveness of phishing attacks stems from their use of social engineering techniques that exploit human psychology."}
+{"text": "Social media phishing Social media phishing employs social media platforms to trick people."}
+{"text": "Metrics should transcend incident counts and reflect resilience maturity."}
+{"text": "Pharming: Redirection at the Infrastructure Level Pharming subverts DNS or endpoint configurations to redirect users to malicious websites — without their awareness."}
+{"text": "The language appears incorrect, and the message lacks fluency, which is typical of a native speaker."}
+{"text": "Read the report Playbook The Storage Imperative for Cyber Resilience Discover why resilience is a business imperative—and how AI-driven detection, immutable recovery, and hybrid protection help organizations withstand attacks and recover faster."}
+{"text": "Key Takeaway : Physical trust vectors like QR codes have become phishing channels."}
+{"text": "Read: How to Implement Phishing Attack Awareness Training What to do if you fall victim to phishing Immediate actions If you fall victim to a phishing attack, it's crucial to act quickly to mitigate the damage."}
+{"text": "Breaches caused by phishing cost organizations an average of USD 4.88 million."}
+{"text": "Unsolicited or unexpected requests for payment or personal information can be signs of phishing attacks."}
+{"text": "Decoy credentials are synthetic usernames and passwords planted across systems to lure attackers and detect credential harvesting or lateral movement."}
+{"text": "The Limits of Detection URL filtering, domain reputation, and AI-based content scanning have value, but they were designed for a slower, more predictable threat landscape."}
+{"text": "Triggering the Payload or Gaining Access Once deception succeeds, exploitation begins."}
+{"text": "Credential stuffing automates the abuse of username-password pairs harvested from unrelated breaches."}
+{"text": "Importance of Payload-Based Signatures How Payload-Based Signatures Work Advantages of Payload-Based Signatures Use Cases of Payload-Based Signatures in Cybersecurity Payload-Based Signatures FAQs What is Spyware?"}
+{"text": "— to pivot into hardened environments through trusted channels."}

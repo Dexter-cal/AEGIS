@@ -1,0 +1,259 @@
+{
+ "strategy": "wider",
+ "hp": {
+  "d_model": 192,
+  "n_layers": 3,
+  "epochs": 60
+ },
+ "ppl_brain": 304.18,
+ "ppl_control": 626.16,
+ "quiz": [
+  {
+   "prefix": "Support a positive culture of",
+   "target": "security",
+   "trained_nll": 6.907,
+   "control_nll": 6.99,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Filter by: Filter by: Mac",
+   "target": "malware",
+   "trained_nll": 5.984,
+   "control_nll": 7.053,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "The NCSC is also warning about an increase in related",
+   "target": "phishing",
+   "trained_nll": 6.065,
+   "control_nll": 6.052,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Report a scam text message How to report",
+   "target": "suspicious",
+   "trained_nll": 5.8,
+   "control_nll": 6.642,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": true
+  },
+  {
+   "prefix": "Empower users with",
+   "target": "real-time",
+   "trained_nll": 5.329,
+   "control_nll": 6.184,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Why you should report phishing scams The National Cyber Security Centre (NCSC) i",
+   "target": "organisation",
+   "trained_nll": 6.372,
+   "control_nll": 5.537,
+   "topk_hit": false,
+   "control_topk_hit": true,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Make yourself a harder target Criminals use",
+   "target": "information",
+   "trained_nll": 6.068,
+   "control_nll": 6.876,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Hacked account Infected device Ransomware attack Suspicious",
+   "target": "messages",
+   "trained_nll": 5.509,
+   "control_nll": 6.202,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "InfoSec Protect your",
+   "target": "organization",
+   "trained_nll": 6.029,
+   "control_nll": 6.666,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Let's Get Going Get in touch with our team to discuss your unique",
+   "target": "human",
+   "trained_nll": 6.36,
+   "control_nll": 6.527,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Platform Overview Join 70,000+ Organizations That Protect Their People and Secur",
+   "target": "cybersecurity",
+   "trained_nll": 6.812,
+   "control_nll": 6.505,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Secure Your Early Bird Rate Now --> Platform + Pricing PLATFORM KnowBe4 Platform",
+   "target": "collaboration",
+   "trained_nll": 3.774,
+   "control_nll": 6.408,
+   "topk_hit": true,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Cruz, Manager IT Governance, Risk and",
+   "target": "compliance",
+   "trained_nll": 7.158,
+   "control_nll": 6.524,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": false,
+   "cross_verified": false
+  },
+  {
+   "prefix": "Explore ModStore Automated Security",
+   "target": "awareness",
+   "trained_nll": 5.26,
+   "control_nll": 6.672,
+   "topk_hit": false,
+   "control_topk_hit": false,
+   "win": true,
+   "cross_verified": false
+  }
+ ],
+ "gate": {
+  "ppl_ratio": 0.486,
+  "ppl_pass": true,
+  "win_rate": 0.571,
+  "win_pass": true,
+  "hit_rate": 0.071,
+  "control_hit_rate": 0.071,
+  "hit_pass": false,
+  "pass": false,
+  "why": "failed: hit_pass",
+  "seen_failure_notes": "attempt 1 (baseline) failed: failed: hit_pass | attempt 2 (longer) failed: failed: hit_pass"
+ },
+ "topic": "phishing attack prevention",
+ "slug": "phishing-attack-prevention",
+ "ts": "2026-12-23 08:36:17",
+ "fetch": {
+  "transport": "direct_http",
+  "errors": [],
+  "pages": [
+   {
+    "url": "https://www.ncsc.gov.uk/collection/phishing-scams",
+    "http": 200,
+    "bytes": 232816,
+    "chars": 6674
+   },
+   {
+    "url": "https://www.kaspersky.com/resource-center/threats/phishing",
+    "http": 200,
+    "bytes": 394054,
+    "chars": 6314
+   },
+   {
+    "url": "https://www.phishing.org/",
+    "http": 200,
+    "bytes": 203060,
+    "chars": 10223
+   }
+  ]
+ },
+ "extract": {
+  "kept": 88,
+  "dropped_duplicate": 3,
+  "dropped_short": 51
+ },
+ "audit": {
+  "accuracy": 0.98,
+  "completeness": 1.0,
+  "consistency": 0.95,
+  "validity": 0.96,
+  "uniqueness": 1.0,
+  "timeliness": 1.0,
+  "n_docs": 88,
+  "avg_doc_chars": 156.0
+ },
+ "audit_ok": true,
+ "contradiction_clip": {
+  "sents_in": 88,
+  "kept": 88,
+  "clipped": 0,
+  "corrections": 0,
+  "unverified_kept": 0,
+  "clip_rate": 0.0,
+  "detail_clipped": [],
+  "detail_flagged": []
+ },
+ "split": {
+  "train_sents": 71,
+  "heldout_sents": 17,
+  "quiz_items": 14
+ },
+ "sources_used": 3,
+ "cross_verified_facts": 1,
+ "cross_verified_rate": 0.07,
+ "hp_arch": {
+  "d_model": 192,
+  "n_layers": 3
+ },
+ "persistence": "FAILED after 3/3 attempts in 40.8s",
+ "attempts": [
+  {
+   "attempt": 1,
+   "strategy": "baseline",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 1.0,
+   "seconds": 7.281
+  },
+  {
+   "attempt": 2,
+   "strategy": "longer",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 2.0,
+   "seconds": 9.848
+  },
+  {
+   "attempt": 3,
+   "strategy": "wider",
+   "passed": false,
+   "detail": "failed: hit_pass",
+   "score": 3.0,
+   "seconds": 23.628
+  }
+ ],
+ "attempts_used": 3,
+ "elapsed_s": 43.6,
+ "merged": false
+}

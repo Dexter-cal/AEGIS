@@ -567,3 +567,58 @@ init; None → still random) — full transformer suite 31/31 PASS;
 consumer is unchanged (they never passed seed).
 **Status:** fixed 2026-12-22 (AEGIS side), `test_learnbrain.py` stable;
 framework-side fixed 2026-12-23, `test_transformer.py` 31/31.
+
+## BUG-034: cross-verification only counted exact 6-grams — every brain's cross_verified_rate pinned at 0.0
+**Symptom:** every learn-brain report showed `cross_verified_rate: 0.0`
+and the corroboration table showed 0 cross-brain corroboration, even for
+brains trained on 2+ sources that clearly restate the same facts.
+**Root cause:** `_cross_verify()` required a shared EXACT 6-gram substring
+in >=2 sources. Two sources stating the same fact in different wording
+("Use TLS 1.3 for all transport." vs "Deploy TLS 1.3 on every
+connection.") share no 6-gram, so no fact ever got the cross-verified
+label. Same failure class as BUG-027 (contradiction marker pairs too
+strict) — exact-match gates silently zero out recall.
+**Fix:** two-tier verification. Tier 1 (unchanged): exact shared 6-gram.
+Tier 2 (fuzzy, order-free): a source corroborates a fact when >=4 of the
+fact's stemmed content words (stopwords can never count) appear in it AND
+that covers >=50% of the fact's content vocabulary; >=2 distinct sources
+must agree. Light stemming folds plurals (connections->connection) so
+re-wording doesn't hide the match.
+**Proof:** 3 new tests in `test_learnbrain.py` — paraphrase across two
+sources is caught by fuzzy and missed by strict-only; stopword-heavy
+boilerplate does NOT corroborate; one matching source is NOT enough.
+Suite 15/15 PASS.
+**Status:** fixed 2026-12-23.
+
+## BUG-035: extractor admitted nav/CTA/marketing boilerplate — study streams and quizzes polluted
+**Symptom:** the first phishing round (NCSC + Kaspersky + phishing.org)
+kept only 88 sentences and quiz items came out as "Secure Your Early
+Bird Rate Now --> Platform + Pricing", "Filter by: Filter by: Mac",
+"Platform Overview Join 70,000+ Organizations...". The gates correctly
+failed the brain (hit_rate 0.071 = control), but the waste was
+avoidable: pure marketing/nav text was training.
+**Root cause:** extract_sentences() filtered only on length + dedup.
+Website chrome (menus, CTAs, footers) passes both.
+**Fix:** `_looks_like_prose()` gate in extract_sentences: blocklist
+regex for nav/CTA/footer patterns (early bird, filter by, privacy
+policy, subscribe, download now, ...), no CTA punctuation (`-->`,
+`|`), >=8 words, <3 ALL-CAPS words. Honest accounting added:
+`dropped_boilerplate` + 8 examples kept in every extract report.
+**Deliberate scope note:** "sign in"/"login" are NOT in the blocklist —
+the first draft had them and it killed every legitimate anti-phishing
+sentence ("fake login page"); short nav items are already removed by
+SENT_MIN=60.
+**Proof:** phishing round re-run on 4 dense vendor knowledge bases:
+kept 88 -> 814 sentences (9x real prose), 27 boilerplate dropped,
+quiz prefixes now real content ("The Phishing Kit Phishing kits have
+become more modular..."). Suite test_extract_sentences_drops_boilerplate
+PASS (16/16).
+**Status:** fixed 2026-12-23.
+
+## BUG-036: HTML entities leaked into study streams ("target&#39;s")
+**Symptom:** quiz target text contained `&#39;` fragments; entity
+garbage fragments the tokenizer vocab.
+**Root cause:** _strip_html only handled &nbsp; and &amp; by hand.
+**Fix:** `html.unescape()` over the whole text after tag stripping
+(after, so escaped `&lt;script&gt;` cannot become live script blocks).
+**Status:** fixed 2026-12-23.
