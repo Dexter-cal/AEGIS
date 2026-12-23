@@ -400,3 +400,4 @@ add more ideas and features."
 4. GSM8K capacity: plan expert is ~2.8M params; multi-step word problems
    need a bigger plan expert (d256/4L) or a dedicated arithmetic head —
    next growth round.
+| 2.9.5 | 0.000 | 0.067 | 0.100 | 0.050 | +0.600 | verification-law round (no GPU): BUG-033 framework seed param PAID (native seed= in Transformer init+fit, 31/31), BUG-034 cross-verify recall (fuzzy corroboration tier; cross_verified_rate 0.0 -> 0.86 LIVE), BUG-035 prose filter (88 -> 814 real sentences, boilerplate can no longer train), BUG-036 HTML entities decoded; 7th brain honest-failed gates -> quarantined; fluency 10/10, math PASS, firewall held |
